@@ -127,14 +127,10 @@
   },
   "prices": {
     "wti": {
-      "value": 102.07,
+      "value": 89.38,
       "unit": "US$/bbl",
-      "asOf": "2026-10",
+      "asOf": "2026-11",
       "history": [
-        {
-          "month": "2025-11",
-          "value": 60.06
-        },
         {
           "month": "2025-12",
           "value": 57.97
@@ -178,23 +174,23 @@
         {
           "month": "2026-10",
           "value": 102.07
+        },
+        {
+          "month": "2026-11",
+          "value": 89.38
         }
       ],
       "label": "WTI Cushing spot (monthly average)",
       "source": "U.S. EIA, series RWTC",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RWTC&f=M",
-      "fetchedAt": "2026-12-02T10:36:05.696Z",
+      "fetchedAt": "2026-12-04T20:37:37.612Z",
       "stale": false
     },
     "brent": {
-      "value": 123.93,
+      "value": 95.66,
       "unit": "US$/bbl",
-      "asOf": "2026-10",
+      "asOf": "2026-11",
       "history": [
-        {
-          "month": "2025-11",
-          "value": 63.8
-        },
         {
           "month": "2025-12",
           "value": 62.54
@@ -238,15 +234,19 @@
         {
           "month": "2026-10",
           "value": 123.93
+        },
+        {
+          "month": "2026-11",
+          "value": 95.66
         }
       ],
       "label": "Brent spot (monthly average)",
       "source": "U.S. EIA, series RBRTE",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=M",
-      "fetchedAt": "2026-12-02T10:36:05.696Z",
+      "fetchedAt": "2026-12-04T20:37:37.612Z",
       "stale": false,
-      "spreadToWti": 4.6,
-      "spreadMonth": "2026-11-02..2026-11-24"
+      "spreadToWti": 6.16,
+      "spreadMonth": "2026-11-02..2026-11-30"
     },
     "ans": {
       "value": 90.36,
@@ -305,7 +305,7 @@
       "label": "Alaska North Slope first purchase price",
       "source": "U.S. EIA, series F005071__3",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=F005071__3&f=M",
-      "fetchedAt": "2026-12-02T10:36:05.696Z",
+      "fetchedAt": "2026-12-04T20:37:37.612Z",
       "stale": false,
       "spreadToWti": -6.95,
       "spreadMonth": "2026-09"
@@ -333,7 +333,7 @@
       "label": "Crude oil imports by PADD of processing, annual (from Canada vs all countries)",
       "source": "U.S. EIA, PAD District Imports by Country of Origin",
       "sourceUrl": "",
-      "fetchedAt": "2026-12-02T10:36:05.696Z",
+      "fetchedAt": "2026-12-04T20:37:37.612Z",
       "stale": false
     }
   },
@@ -356,7 +356,7 @@
     "label": "USD/CAD (monthly average)",
     "source": "Bank of Canada, Valet API series FXMUSDCAD",
     "sourceUrl": "https://www.bankofcanada.ca/rates/exchange/monthly-exchange-rates/",
-    "fetchedAt": "2026-12-02T10:36:05.696Z",
+    "fetchedAt": "2026-12-04T20:37:37.612Z",
     "stale": false
   },
   "quality": {
@@ -370,7 +370,7 @@
     "label": "Western Canadian Select — most recent sample",
     "source": "Crude Quality Inc., CrudeMonitor.ca",
     "sourceUrl": "https://www.crudemonitor.ca/crudes/crude.php?acr=WCS",
-    "fetchedAt": "2026-12-02T10:36:05.696Z",
+    "fetchedAt": "2026-12-04T20:37:37.612Z",
     "stale": false
   },
   "throughput": {
@@ -562,7 +562,9 @@
       "source": "Canada Energy Regulator, Pipeline Throughput and Capacity open data",
       "sourceUrl": "https://www.cer-rec.gc.ca/open/energy/throughput-capacity/enbridge-mainline-throughput-and-capacity.csv",
       "fetchedAt": "2026-12-02T10:36:05.696Z",
-      "stale": false
+      "stale": true,
+      "error": "fetch failed",
+      "lastAttempt": "2026-12-04T20:37:37.612Z"
     },
     "tmx": {
       "history": [
@@ -717,22 +719,24 @@
       "source": "Canada Energy Regulator, Pipeline Throughput and Capacity open data",
       "sourceUrl": "https://www.cer-rec.gc.ca/open/energy/throughput-capacity/trans-mountain-throughput-and-capacity.csv",
       "fetchedAt": "2026-12-02T10:36:05.696Z",
-      "stale": false
+      "stale": true,
+      "error": "fetch failed",
+      "lastAttempt": "2026-12-04T20:37:37.612Z"
     }
   },
-  "generatedAt": "2026-12-02T10:36:05.696Z",
+  "generatedAt": "2026-12-04T20:37:37.612Z",
   "spreads": {
     "brentWti": {
-      "value": 4.6,
+      "value": 6.16,
       "unit": "US$/bbl",
-      "asOf": "2026-11-24",
+      "asOf": "2026-11-30",
       "from": "2026-11-02",
-      "to": "2026-11-24",
-      "days": 17,
-      "label": "Brent − WTI, average of 17 daily spreads 2026-11-02 to 2026-11-24",
+      "to": "2026-11-30",
+      "days": 20,
+      "label": "Brent − WTI, average of 20 daily spreads 2026-11-02 to 2026-11-30",
       "source": "U.S. EIA daily spot prices, series RBRTE − RWTC",
       "sourceUrl": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
-      "fetchedAt": "2026-12-02T10:36:05.696Z",
+      "fetchedAt": "2026-12-04T20:37:37.612Z",
       "stale": false
     }
   },
@@ -960,10 +964,16 @@
   "news": {
     "items": [
       {
+        "projectId": "pacific-link",
+        "title": "Enbridge may participate in Canada’s Pacific Link pipeline if numbers work, CEO says",
+        "outlet": "Seeking Alpha",
+        "date": "2026-12-02"
+      },
+      {
         "projectId": "tmx-opt",
-        "title": "THE IMPORTANCE OF TRANS MOUNTAIN: Trans Mountain’s $3 Billion in Payments to Canada Tell Only Part of the Pipeline’s Story",
+        "title": "THE IMPORTANCE OF TRANS MOUNTAIN: Trans Mountain’s $3 Billion in Payments to Canada Tells Only Part of the Pipeline’s Story",
         "outlet": "EnergyNow",
-        "date": "2026-11-29"
+        "date": "2026-11-30"
       },
       {
         "projectId": "tmx-opt",
@@ -979,8 +989,8 @@
       },
       {
         "projectId": "tmx-opt",
-        "title": "THE BIG ADD – Trans Mountain Adds 90,000 Barrels a Day of Pipeline Capacity Ahead of Schedule",
-        "outlet": "EnergyNow",
+        "title": "Canada's Trans Mountain to gauge shipping interest by early January in oil pipeline expansion",
+        "outlet": "Reuters",
         "date": "2026-11-27"
       },
       {
@@ -991,8 +1001,8 @@
       },
       {
         "projectId": "tmx-opt",
-        "title": "Canada's Trans Mountain to gauge shipping interest by early January in oil pipeline expansion",
-        "outlet": "Reuters",
+        "title": "THE BIG ADD – Trans Mountain Adds 90,000 Barrels a Day of Pipeline Capacity Ahead of Schedule",
+        "outlet": "EnergyNow",
         "date": "2026-11-27"
       },
       {
@@ -1000,12 +1010,6 @@
         "title": "Trans Mountain oil shipments jump as upgrades boost pipeline capacity",
         "outlet": "The Globe and Mail",
         "date": "2026-11-19"
-      },
-      {
-        "projectId": "tmx-opt",
-        "title": "Trans Mountain completes easy part of pipeline 'optimization'",
-        "outlet": "Vancouver Sun",
-        "date": "2026-11-17"
       },
       {
         "projectId": "pacific-link",
@@ -1027,13 +1031,19 @@
       },
       {
         "projectId": "pacific-link",
-        "title": "Canada approves Pacific Link pipeline; South Korea must wait until 2032 for more oil",
-        "outlet": "MSN",
+        "title": "Canada Approves Pacific Link Pipeline; South Korea Must Wait Until 2032 for More Oil",
+        "outlet": "techtimes",
         "date": "2026-10-05"
       },
       {
         "projectId": "pacific-link",
-        "title": "Pembina Says Pacific Link Oil Pipeline Named Project of National Interest by Canada",
+        "title": "West Coast ‘Pacific Link’ pipeline is in Canadian national interest: Carney, Smith",
+        "outlet": "Edmonton Journal",
+        "date": "2026-10-01"
+      },
+      {
+        "projectId": "pacific-link",
+        "title": "Pacific Link Welcomes Project of National Interest Listing as Next Step to Connect Canada to Global Energy Markets",
         "outlet": "Yahoo Finance",
         "date": "2026-10-01"
       },
@@ -1045,28 +1055,22 @@
       },
       {
         "projectId": "pacific-link",
-        "title": "West Coast ‘Pacific Link’ pipeline is in Canadian national interest: Carney, Smith",
-        "outlet": "Edmonton Journal",
+        "title": "QuickQuotes: Reaction to the Pacific Link pipeline project",
+        "outlet": "MSN",
         "date": "2026-10-01"
       },
       {
-        "projectId": "prairie-connector",
-        "title": "Trump floats reviving Keystone XL pipeline, drawing mixed reactions from Nebraskans",
-        "outlet": "KETV Omaha",
-        "date": "2026-08-22"
-      },
-      {
-        "projectId": "prairie-connector",
-        "title": "South Bow on track for mid-2027 decision on Prairie Connector investment",
-        "outlet": "MSN",
-        "date": "2026-08-06"
+        "projectId": "tmx-opt",
+        "title": "Trans Mountain toll deal wins approval from Canadian energy regulator, raising contracted capacity to 90%",
+        "outlet": "Seeking Alpha",
+        "date": "2026-09-29"
       }
     ],
-    "asOf": "2026-12-02",
+    "asOf": "2026-12-04",
     "label": "Recent headlines about proposed egress projects",
     "source": "Bing News search, filtered by project",
     "sourceUrl": "",
-    "fetchedAt": "2026-12-02T10:36:05.696Z",
+    "fetchedAt": "2026-12-04T20:37:37.612Z",
     "stale": false
   },
   "markets": {
