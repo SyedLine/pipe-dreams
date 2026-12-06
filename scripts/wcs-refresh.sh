@@ -17,7 +17,11 @@ git reset -q --hard origin/main
 
 wcs() { node -e "const d=require('./public/data.json').wcsDiff;console.log(d.value+' '+d.asOf)"; }
 before=$(wcs)
-node --env-file-if-exists="$MAIN/.env.local" scripts/refresh-data.mjs
+# Security: never execute code pulled from GitHub. Run the refresh script from the local
+# working copy (copied into the clone so it writes the clone's data.json); only data comes
+# from the remote. A compromised GitHub account therefore can't run code on this Mac.
+cp "$MAIN/scripts/refresh-data.mjs" "$CLONE/scripts/.trusted-refresh.mjs"
+node --env-file-if-exists="$MAIN/.env.local" scripts/.trusted-refresh.mjs
 after=$(wcs)
 
 if [ "$before" = "$after" ]; then
