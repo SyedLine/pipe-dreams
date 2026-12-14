@@ -9,7 +9,7 @@ export function sourceRows(d: Data): { what: string; s: Sourced }[] {
   return [
     { what: 'WTI (Cushing spot)', s: d.prices.wti },
     { what: 'Brent (monthly)', s: d.prices.brent },
-    ...(d.spreads?.brentWti ? [{ what: 'Brent − WTI spread (daily)', s: d.spreads.brentWti as Sourced }] : []),
+    ...(d.spreads?.brentWti ? [{ what: 'Brent − WTI spread (Dated Brent vs WTI, daily)', s: d.spreads.brentWti as Sourced }] : []),
     { what: 'ANS (spread to WTI)', s: d.prices.ans },
     { what: 'WTI–WCS differential', s: d.wcsDiff },
     { what: 'USD/CAD', s: d.fx },
@@ -22,6 +22,8 @@ export function sourceRows(d: Data): { what: string; s: Sourced }[] {
     { what: 'Toll: Keystone → Houston', s: d.tolls.keystoneUsgc },
     { what: 'Toll: Express → Wood River', s: d.tolls.expressWoodRiver },
     { what: 'Toll: TMX Edmonton → Westridge', s: d.tolls.tmxWestridge },
+    { what: 'Tanker freight (Aframax, Westridge)', s: d.assumptions.tanker },
+    ...(d.assumptions.railAllInUsd.source ? [{ what: 'Rail all-in Hardisty → USGC', s: d.assumptions.railAllInUsd as Sourced }] : []),
   ]
 }
 

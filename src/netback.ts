@@ -15,6 +15,8 @@ export interface Inputs {
   brentSpread: number
   /** Tanker rate, US$/bbl per 1,000 nm */
   tankerRate: number
+  /** Tanker fixed cost per barrel (port, canal-free voyage minimum), US$/bbl */
+  tankerFixed: number
   railCost: number
   /** Hardisty → Edmonton transfer to reach TMX (assumption) */
   transferCost: number
@@ -75,6 +77,7 @@ export function defaultInputs(d: Data): Inputs {
     wcsDiff: d.wcsDiff.value,
     brentSpread: d.prices.brent.spreadToWti ?? d.prices.brent.value - d.prices.wti.value,
     tankerRate: d.assumptions.tanker.usdPer1000nm,
+    tankerFixed: d.assumptions.tanker.fixedUsd,
     railCost: d.assumptions.railAllInUsd.value,
     transferCost: d.assumptions.hardistyToEdmontonUsd.value,
     freight: {},
@@ -83,8 +86,16 @@ export function defaultInputs(d: Data): Inputs {
   }
 }
 
-export function defaultTankerFreight(d: Data, nm: number, rate: number): number {
-  return d.assumptions.tanker.fixedUsd + (rate * nm) / 1000
+export function defaultTankerFreight(nm: number, inp: Pick<Inputs, 'tankerRate' | 'tankerFixed'>): number {
+  return inp.tankerFixed + (inp.tankerRate * nm) / 1000
+}
+
+/** Pre-spike freight and Gulf Coast discount (2024–25), used by the "Normal freight" preset. */
+export function normalFreight(d: Data): Pick<Inputs, 'tankerRate' | 'tankerFixed' | 'qualityAdj'> {
+  const qualityAdj: Record<string, number> = {}
+  for (const [id, q] of Object.entries(d.assumptions.qualityAdjUsd))
+    if (typeof q === 'object' && q.normal != null) qualityAdj[id] = q.normal
+  return { tankerRate: d.assumptions.tanker.normal.usdPer1000nm, tankerFixed: d.assumptions.tanker.normal.fixedUsd, qualityAdj }
 }
 
 const assumption = (label: string): Sourced => ({ ...ASSUMPTION, label })
@@ -140,12 +151,12 @@ export function computeLane(d: Data, lane: Lane, inp: Inputs): LaneResult {
   const isTmx = lane.id === 'tmx-uswc' || lane.id === 'tmx-asia'
   const dests = lane.destinations.map((dest): DestResult => {
     const { toll, source, note } = destToll(d, lane, dest, inp)
-    const q0 = d.assumptions.qualityAdjUsd[dest.id] as { value: number; benchmark: Benchmark }
+    const q0 = d.assumptions.qualityAdjUsd[dest.id] as { value: number; benchmark: Benchmark; normal?: number }
     const q = { ...q0, value: inp.qualityAdj[dest.id] ?? q0.value }
     const delivered = bench[q.benchmark] + q.value
     const freightKind = dest.seaNm != null ? 'tanker' : isRail ? 'rail' : 'none'
     const freight =
-      freightKind === 'tanker' ? (inp.freight[dest.id] ?? defaultTankerFreight(d, dest.seaNm!, inp.tankerRate)) : 0
+      freightKind === 'tanker' ? (inp.freight[dest.id] ?? defaultTankerFreight(dest.seaNm!, inp)) : 0
     const transfer = isTmx ? inp.transferCost : 0
     const netback = delivered - toll - transfer - freight
 
@@ -157,7 +168,14 @@ export function computeLane(d: Data, lane: Lane, inp: Inputs): LaneResult {
         source: benchSource,
         note: q.benchmark === 'wti' ? undefined : `WTI ${inp.brentSpread >= 0 && q.benchmark === 'brent' ? '+' : ''}${(bench[q.benchmark] - inp.wti).toFixed(2)}`,
       },
-      { label: 'Quality adj.', value: q.value, source: assumption(d.assumptions.qualityAdjUsd.label as string) },
+      {
+        label: 'Quality adj.',
+        value: q.value,
+        source:
+          q0.normal != null && inp.qualityAdj[dest.id] == null
+            ? { ...ASSUMPTION, source: 'BOE Report / Argus (WCS Houston)', label: d.assumptions.qualityAdjUsd.gulfCoastNote as string, asOf: d.assumptions.qualityAdjUsd.gulfCoastAsOf as string }
+            : assumption(d.assumptions.qualityAdjUsd.label as string),
+      },
       { label: isRail ? 'Rail all-in' : 'Pipeline toll', value: -toll, source, note },
     ]
     if (isTmx) steps.push({ label: 'Edmonton transfer', value: -transfer, source: assumption(d.assumptions.hardistyToEdmontonUsd.label) })
@@ -165,7 +183,7 @@ export function computeLane(d: Data, lane: Lane, inp: Inputs): LaneResult {
       steps.push({
         label: 'Tanker freight',
         value: -freight,
-        source: assumption(d.assumptions.tanker.label),
+        source: d.assumptions.tanker,
         note: `≈${dest.seaNm!.toLocaleString()} nm from Westridge`,
       })
 

@@ -249,7 +249,7 @@ async function brentWtiDaily() {
     from: sel[0].day,
     to: sel.at(-1).day,
     days: sel.length,
-    label: `Brent − WTI, average of ${sel.length} daily spreads ${sel[0].day} to ${sel.at(-1).day}`,
+    label: `Dated Brent − WTI Cushing spot, average of ${sel.length} daily spreads ${sel[0].day} to ${sel.at(-1).day}`,
     source: 'U.S. EIA daily spot prices, series RBRTE − RWTC',
     sourceUrl: 'https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm',
   }

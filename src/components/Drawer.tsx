@@ -94,7 +94,11 @@ export default function DrawerContent({ data, inputs, defaults, setInputs, prese
           </p>
         </div>
         <Slider
-          label="Brent − WTI spread"
+          label={
+            <>
+              Brent − WTI spread <span className="text-subtle">Dated vs Cushing spot</span>
+            </>
+          }
           value={inputs.brentSpread}
           min={-5}
           max={30}
@@ -116,13 +120,32 @@ export default function DrawerContent({ data, inputs, defaults, setInputs, prese
             </>
           }
           value={inputs.tankerRate}
-          min={0.4}
-          max={3}
+          min={0.25}
+          max={8}
           step={0.05}
           onChange={(v) => setInputs((i) => ({ ...i, tankerRate: v, freight: {} }))}
           defaultValue={defaults.tankerRate}
-          source={assume(data.assumptions.tanker.label)}
+          source={data.assumptions.tanker}
         />
+        <Slider
+          label={
+            <>
+              Tanker fixed cost <span className="text-subtle">per voyage, any distance</span>
+            </>
+          }
+          value={inputs.tankerFixed}
+          min={0}
+          max={10}
+          step={0.05}
+          onChange={(v) => setInputs((i) => ({ ...i, tankerFixed: v, freight: {} }))}
+          defaultValue={defaults.tankerFixed}
+          source={data.assumptions.tanker}
+        />
+        <p className="-mt-2 text-[12px] leading-snug text-muted">
+          Westridge → China ≈ <span className="num font-medium text-fg">{usd(inputs.tankerFixed + inputs.tankerRate * 5.207)}</span>,
+          → Los Angeles ≈ <span className="num font-medium text-fg">{usd(inputs.tankerFixed + inputs.tankerRate * 1.173)}</span> per
+          barrel. Pre-spike (2024–25) these were about $5 and $2.40: try the Normal freight scenario.
+        </p>
         <Slider
           label="Rail all-in to Gulf Coast"
           value={inputs.railCost}
@@ -131,7 +154,7 @@ export default function DrawerContent({ data, inputs, defaults, setInputs, prese
           step={0.25}
           onChange={set('railCost')}
           defaultValue={defaults.railCost}
-          source={assume(data.assumptions.railAllInUsd.label)}
+          source={data.assumptions.railAllInUsd.source ? (data.assumptions.railAllInUsd as typeof ASSUMPTION) : assume(data.assumptions.railAllInUsd.label)}
         />
         <Slider
           label="Hardisty → Edmonton transfer"
@@ -149,7 +172,7 @@ export default function DrawerContent({ data, inputs, defaults, setInputs, prese
       <section className="space-y-5">
         <div>
           <h2 className={header}>Quality adjustments</h2>
-          <p className="mt-1 text-[12px] leading-snug text-muted">Heavy-sour discount of delivered WCS vs each market&rsquo;s benchmark. Author estimates; set your own.</p>
+          <p className="mt-1 text-[12px] leading-snug text-muted">Heavy-sour discount of delivered WCS vs each market&rsquo;s benchmark. Gulf Coast uses the latest reported WCS Houston discount; the rest are author estimates. Set your own.</p>
         </div>
         {QUALITY_GROUPS.map((g) => {
           const def = (data.assumptions.qualityAdjUsd[g.ids[0]] as { value: number }).value
@@ -163,7 +186,7 @@ export default function DrawerContent({ data, inputs, defaults, setInputs, prese
                 </>
               }
               value={value}
-              min={-20}
+              min={-35}
               max={5}
               step={0.25}
               format={(n) => signedUsd(n)}

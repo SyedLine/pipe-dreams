@@ -1,8 +1,8 @@
 import type { Data } from './data'
 import type { LaneId } from './lanes'
-import { breakevens, computeAll, defaultInputs, type Inputs } from './netback'
+import { breakevens, computeAll, defaultInputs, normalFreight, type Inputs } from './netback'
 
-export type PresetId = 'today' | 'pipes-full-2023' | 'tmx-outage' | 'wide-diff'
+export type PresetId = 'today' | 'normal-freight' | 'pipes-full-2023' | 'tmx-outage' | 'wide-diff'
 
 export interface Preset {
   id: PresetId
@@ -27,10 +27,17 @@ export const PRESETS: Preset[] = [
     apply: (d) => defaultInputs(d),
   },
   {
+    id: 'normal-freight',
+    label: 'Normal freight',
+    blurb:
+      'Today’s prices with 2024–25 tanker rates (Vancouver → China ≈ $5, → California ≈ $2.40) and the Gulf Coast WCS discount back near its usual −$4.50.',
+    apply: (d) => ({ ...defaultInputs(d), ...normalFreight(d) }),
+  },
+  {
     id: 'pipes-full-2023',
     label: 'Pipes full (2023)',
-    blurb: '2023 averages, before the TMX expansion entered service in May 2024: WTI $77.58, Brent +$4.91, WCS diff −$18.66.',
-    apply: (d) => ({ ...defaultInputs(d), wti: 77.58, brentSpread: 4.91, wcsDiff: 18.66, offline: TMX }),
+    blurb: '2023 averages, before the TMX expansion entered service in May 2024: WTI $77.58, Brent +$4.91, WCS diff −$18.66, normal freight.',
+    apply: (d) => ({ ...defaultInputs(d), ...normalFreight(d), wti: 77.58, brentSpread: 4.91, wcsDiff: 18.66, offline: TMX }),
   },
   {
     id: 'tmx-outage',
@@ -55,14 +62,19 @@ export function matchPreset(d: Data, inp: Inputs): PresetId | null {
   for (const p of PRESETS) {
     const v = p.apply(d)
     const same =
-      (['wti', 'wcsDiff', 'brentSpread', 'tankerRate', 'railCost', 'transferCost'] as const).every(
+      (['wti', 'wcsDiff', 'brentSpread', 'tankerRate', 'tankerFixed', 'railCost', 'transferCost'] as const).every(
         (k) => Math.abs(v[k] - inp[k]) < 0.005,
       ) &&
       Object.keys(inp.freight).length === 0 &&
-      Object.keys(inp.qualityAdj).length === 0 &&
+      sameRecord(v.qualityAdj, inp.qualityAdj) &&
       v.offline.length === inp.offline.length &&
       v.offline.every((l) => inp.offline.includes(l))
     if (same) return p.id
   }
   return null
+}
+
+function sameRecord(a: Record<string, number>, b: Record<string, number>): boolean {
+  const ka = Object.keys(a)
+  return ka.length === Object.keys(b).length && ka.every((k) => b[k] != null && Math.abs(a[k] - b[k]) < 0.005)
 }

@@ -74,7 +74,7 @@ interface PanelProps {
   onClose: () => void
 }
 
-export function LanePanel({ r, theme, isBest, data, inputs, setInputs, onClose }: PanelProps) {
+export function LanePanel({ r, theme, isBest, inputs, setInputs, onClose }: PanelProps) {
   return (
     <aside
       aria-label={`${r.lane.name} details`}
@@ -104,7 +104,7 @@ export function LanePanel({ r, theme, isBest, data, inputs, setInputs, onClose }
 
       <div className="flex-1 space-y-2 overflow-y-auto p-3">
         {r.dests.map((d) => (
-          <DestBlock key={d.dest.id} d={d} best={r.dests.length > 1 && d === r.best} data={data} inputs={inputs} setInputs={setInputs} />
+          <DestBlock key={d.dest.id} d={d} best={r.dests.length > 1 && d === r.best} inputs={inputs} setInputs={setInputs} />
         ))}
       </div>
       <footer className="border-t border-line px-4 py-3 text-[12px] leading-snug text-subtle">
@@ -117,13 +117,11 @@ export function LanePanel({ r, theme, isBest, data, inputs, setInputs, onClose }
 function DestBlock({
   d,
   best,
-  data,
   inputs,
   setInputs,
 }: {
   d: DestResult
   best: boolean
-  data: Data
   inputs: Inputs
   setInputs: (fn: (i: Inputs) => Inputs) => void
 }) {
@@ -180,10 +178,10 @@ function DestBlock({
             label="Freight to here"
             value={d.freight}
             min={0}
-            max={15}
+            max={40}
             step={0.05}
             onChange={(v) => setInputs((i) => ({ ...i, freight: { ...i.freight, [d.dest.id]: v } }))}
-            defaultValue={defaultTankerFreight(data, d.dest.seaNm!, inputs.tankerRate)}
+            defaultValue={defaultTankerFreight(d.dest.seaNm!, inputs)}
           />
         </div>
       )}

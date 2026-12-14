@@ -65,12 +65,14 @@
         "benchmark": "wti"
       },
       "houston": {
-        "value": -4.5,
-        "benchmark": "wti"
+        "value": -23.0,
+        "benchmark": "wti",
+        "normal": -4.5
       },
       "port-arthur": {
-        "value": -4.5,
-        "benchmark": "wti"
+        "value": -23.0,
+        "benchmark": "wti",
+        "normal": -4.5
       },
       "puget": {
         "value": -6,
@@ -105,24 +107,42 @@
         "benchmark": "wti"
       },
       "houston-keystone": {
-        "value": -4.5,
-        "benchmark": "wti"
+        "value": -23.0,
+        "benchmark": "wti",
+        "normal": -4.5
       },
       "wood-river": {
         "value": -9,
         "benchmark": "wti"
-      }
+      },
+      "gulfCoastNote": "Gulf Coast default = WCS Houston vs WTI at its record ~−$23 (late Oct 2026, BOE Report/Argus), widened by tanker freight on re-exports; −$4.50 is the usual pre-spike level (used by the Normal freight preset).",
+      "gulfCoastAsOf": "2026-10"
     },
     "tanker": {
-      "fixedUsd": 0.5,
-      "usdPer1000nm": 1.2,
-      "label": "Aframax freight ≈ fixed port/dock cost + rate × distance from Westridge"
+      "fixedUsd": 5.25,
+      "usdPer1000nm": 4.1,
+      "label": "Aframax freight from Westridge ≈ fixed voyage cost + rate × distance, fitted to the latest public route assessments (Vancouver→China, Vancouver→US West Coast; ≈6.8 bbl per tonne of WCS)",
+      "asOf": "2026-10-19",
+      "source": "Commodity Scope Aframax 80,000 t assessments, 19 Oct 2026: Vancouver→China $181.25/t (≈$26.7/bbl), Vancouver→USWC $68.40/t (≈$10.1/bbl). Rates have eased from the Oct peak since.",
+      "sourceUrl": "https://commodityscope.com/freight/tankers/dirty",
+      "manual": true,
+      "normal": {
+        "fixedUsd": 1.6,
+        "usdPer1000nm": 0.7,
+        "asOf": "2024-11-05",
+        "source": "Argus: Vancouver→China Aframax $5.13/bbl (5 Nov 2024), Vancouver→USWC $2.39/bbl (29 Oct 2024)",
+        "sourceUrl": "https://www.argusmedia.com/en/news-and-insights/market-opinion-and-analysis-blog/tmx-spurs-new-aframax-vlcc-trade-in-pacific-basin"
+      }
     },
     "railAllInUsd": {
-      "value": 17.5,
-      "min": 15,
-      "max": 20,
-      "label": "All-in unit-train cost Hardisty → US Gulf Coast (loading, rail, unloading)"
+      "value": 17.26,
+      "min": 10,
+      "max": 25,
+      "label": "All-in unit-train cost Hardisty → US Gulf Coast (loading, rail, unloading)",
+      "asOf": "2026-11",
+      "source": "PFL Railcar Market Report, 1 Nov 2026: Alberta→USGC unit train $17.26/bbl (manifest $18.19)",
+      "sourceUrl": "https://pflpetroleum.com/reports/pfl-railcar-report-11-2-2026/",
+      "manual": true
     }
   },
   "prices": {

@@ -1,5 +1,10 @@
 /** Shape of public/data.json (written by scripts/refresh-data.mjs + hand-edited tolls/assumptions). */
 
+export interface TankerModel {
+  fixedUsd: number
+  usdPer1000nm: number
+}
+
 export interface Sourced {
   asOf: string
   label: string
@@ -119,9 +124,10 @@ export interface Data {
   assumptions: {
     note: string
     hardistyToEdmontonUsd: { value: number; label: string }
-    qualityAdjUsd: { label: string } & Record<string, { value: number; benchmark: Benchmark } | string>
-    tanker: { fixedUsd: number; usdPer1000nm: number; label: string }
-    railAllInUsd: { value: number; min: number; max: number; label: string }
+    qualityAdjUsd: { label: string } & Record<string, { value: number; benchmark: Benchmark; normal?: number } | string>
+    /** Tanker freight = fixedUsd + usdPer1000nm × nm / 1000, fitted to public route assessments */
+    tanker: TankerModel & Sourced & { normal: TankerModel & { asOf: string; source: string; sourceUrl: string } }
+    railAllInUsd: { value: number; min: number; max: number; label: string } & Partial<Sourced>
   }
 }
 

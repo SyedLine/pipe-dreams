@@ -119,7 +119,7 @@ export default function MethodTab({ data, inputs, bestR }: Props) {
                 <tr>
                   <td className="px-4 py-2.5 text-muted">Tanker freight</td>
                   <td className="num px-4 py-2.5 text-right text-fg">
-                    {usd(a.tanker.fixedUsd)} + {usd(inputs.tankerRate)} per 1,000 nm
+                    {usd(inputs.tankerFixed)} + {usd(inputs.tankerRate)} per 1,000 nm
                   </td>
                 </tr>
                 <tr>
@@ -131,7 +131,7 @@ export default function MethodTab({ data, inputs, bestR }: Props) {
                   <td className="num px-4 py-2.5 text-right text-fg">{usd(inputs.transferCost)}</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-2.5 text-muted">Brent − WTI spread</td>
+                  <td className="px-4 py-2.5 text-muted">Brent − WTI spread (Dated Brent vs WTI Cushing, daily spot)</td>
                   <td className="num px-4 py-2.5 text-right text-fg">{signedUsd(inputs.brentSpread)}</td>
                 </tr>
                 <tr>
