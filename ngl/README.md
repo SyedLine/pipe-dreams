@@ -75,3 +75,12 @@ From early December in the last three winters: 2023/24 +9.0, 2024/25 +8.9, 2025/
 - Freight, terminal fees and rail are illustrative assumptions from public reporting. The arb history uses dated public freight but holds fees and rail constant.
 - CER monthly data lags about two months. EIA weekly data is preliminary.
 - Map routes are schematic and use uniform widths (no public route-level volumes); some facility markers sit at the nearest town.
+
+## One-page brief
+
+`ngl/brief/make_brief.py` builds `Syed_Ahsan_NGL_Desk_Brief.pdf` from the current `public/ngl-data/` JSON (matplotlib chart, reportlab layout, site light-theme colours). The map image comes from the live site via `capture_map.mjs` (Playwright, light theme, overlays hidden). Re-run both after each data refresh:
+
+```sh
+node ngl/brief/capture_map.mjs http://localhost:4173/pipe-dreams/ngl ngl/brief/assets/map.png   # with `npx vite preview` running
+cd ngl/brief && ../.venv/bin/python make_brief.py
+```
