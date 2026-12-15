@@ -1,7 +1,7 @@
 {
  "source": "Derived: Saudi Aramco propane CP (public announcements) and EIA Mont Belvieu propane spot; freight, fees and rail from assumptions.json",
  "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
- "retrieved_at": "2026-12-15T00:26:50Z",
+ "retrieved_at": "2026-12-15T17:43:13Z",
  "units": "US$/bbl",
  "conversions": {
   "gal_per_bbl": 42,
@@ -161,13 +161,13 @@
   "belvieu_cpg": 96.4,
   "asia_usd_bbl": 58.871,
   "belvieu_usd_bbl": 40.488,
-  "a_netback": 29.59,
-  "a_spread": -10.898,
+  "a_netback": 28.76,
+  "a_spread": -11.728,
   "b_netback": 37.74,
   "b_domestic": 29.082,
   "b_spread": 8.658,
   "winner": "west_coast",
-  "margin": 19.556
+  "margin": 20.387
  },
  "history": [
   {
@@ -176,7 +176,7 @@
    "belvieu_cpg": 90.124,
    "freight_usgc_usd_t": 119.0,
    "freight_interpolated": false,
-   "a_spread": -1.246,
+   "a_spread": -2.076,
    "b_spread": 9.05,
    "winner": "west_coast"
   },
@@ -186,7 +186,7 @@
    "belvieu_cpg": 92.521,
    "freight_usgc_usd_t": 119.0,
    "freight_interpolated": false,
-   "a_spread": -1.446,
+   "a_spread": -2.277,
    "b_spread": 8.85,
    "winner": "west_coast"
   },
@@ -196,7 +196,7 @@
    "belvieu_cpg": 87.048,
    "freight_usgc_usd_t": 119.0,
    "freight_interpolated": false,
-   "a_spread": -0.76,
+   "a_spread": -1.591,
    "b_spread": 9.535,
    "winner": "west_coast"
   },
@@ -206,7 +206,7 @@
    "belvieu_cpg": 84.595,
    "freight_usgc_usd_t": 119.0,
    "freight_interpolated": false,
-   "a_spread": 0.27,
+   "a_spread": -0.561,
    "b_spread": 10.566,
    "winner": "west_coast"
   },
@@ -216,7 +216,7 @@
    "belvieu_cpg": 74.61,
    "freight_usgc_usd_t": 119.0,
    "freight_interpolated": false,
-   "a_spread": 4.061,
+   "a_spread": 3.23,
    "b_spread": 14.356,
    "winner": "west_coast"
   },
@@ -226,7 +226,7 @@
    "belvieu_cpg": 75.64,
    "freight_usgc_usd_t": 119.0,
    "freight_interpolated": false,
-   "a_spread": 2.822,
+   "a_spread": 1.991,
    "b_spread": 13.117,
    "winner": "west_coast"
   },
@@ -236,7 +236,7 @@
    "belvieu_cpg": 71.145,
    "freight_usgc_usd_t": 119.0,
    "freight_interpolated": false,
-   "a_spread": 2.693,
+   "a_spread": 1.863,
    "b_spread": 12.989,
    "winner": "west_coast"
   },
@@ -246,7 +246,7 @@
    "belvieu_cpg": 66.967,
    "freight_usgc_usd_t": 119.0,
    "freight_interpolated": false,
-   "a_spread": 0.013,
+   "a_spread": -0.818,
    "b_spread": 10.308,
    "winner": "west_coast"
   },
@@ -256,7 +256,7 @@
    "belvieu_cpg": 68.829,
    "freight_usgc_usd_t": 119.0,
    "freight_interpolated": false,
-   "a_spread": -0.769,
+   "a_spread": -1.6,
    "b_spread": 9.526,
    "winner": "west_coast"
   },
@@ -266,7 +266,7 @@
    "belvieu_cpg": 63.817,
    "freight_usgc_usd_t": 119.0,
    "freight_interpolated": false,
-   "a_spread": -0.681,
+   "a_spread": -1.511,
    "b_spread": 9.615,
    "winner": "west_coast"
   },
@@ -276,7 +276,7 @@
    "belvieu_cpg": 60.472,
    "freight_usgc_usd_t": 119.0,
    "freight_interpolated": false,
-   "a_spread": -0.889,
+   "a_spread": -1.719,
    "b_spread": 9.407,
    "winner": "west_coast"
   },
@@ -286,7 +286,7 @@
    "belvieu_cpg": 64.571,
    "freight_usgc_usd_t": 119.0,
    "freight_interpolated": false,
-   "a_spread": -0.997,
+   "a_spread": -1.828,
    "b_spread": 9.298,
    "winner": "west_coast"
   },
@@ -296,7 +296,7 @@
    "belvieu_cpg": 62.179,
    "freight_usgc_usd_t": 136.0,
    "freight_interpolated": false,
-   "a_spread": 1.056,
+   "a_spread": 0.225,
    "b_spread": 12.171,
    "winner": "west_coast"
   },
@@ -306,7 +306,7 @@
    "belvieu_cpg": 61.4,
    "freight_usgc_usd_t": 167.3,
    "freight_interpolated": true,
-   "a_spread": 0.472,
+   "a_spread": -0.359,
    "b_spread": 13.097,
    "winner": "west_coast"
   },
@@ -316,7 +316,7 @@
    "belvieu_cpg": 72.709,
    "freight_usgc_usd_t": 198.7,
    "freight_interpolated": true,
-   "a_spread": -6.81,
+   "a_spread": -7.641,
    "b_spread": 7.329,
    "winner": "west_coast"
   },
@@ -326,7 +326,7 @@
    "belvieu_cpg": 76.571,
    "freight_usgc_usd_t": 230.0,
    "freight_interpolated": false,
-   "a_spread": 5.576,
+   "a_spread": 4.745,
    "b_spread": 21.225,
    "winner": "west_coast"
   },
@@ -336,7 +336,7 @@
    "belvieu_cpg": 82.979,
    "freight_usgc_usd_t": 307.5,
    "freight_interpolated": false,
-   "a_spread": -3.366,
+   "a_spread": -4.196,
    "b_spread": 16.021,
    "winner": "west_coast"
   },
@@ -358,7 +358,7 @@
    "belvieu_cpg": 68.833,
    "freight_usgc_usd_t": 317.4,
    "freight_interpolated": true,
-   "a_spread": -8.707,
+   "a_spread": -9.537,
    "b_spread": 11.158,
    "winner": "west_coast"
   },
@@ -368,7 +368,7 @@
    "belvieu_cpg": 84.786,
    "freight_usgc_usd_t": 320.7,
    "freight_interpolated": false,
-   "a_spread": -15.27,
+   "a_spread": -16.1,
    "b_spread": 4.754,
    "winner": "west_coast"
   },
@@ -378,7 +378,7 @@
    "belvieu_cpg": 106.273,
    "freight_usgc_usd_t": 305.7,
    "freight_interpolated": false,
-   "a_spread": -18.649,
+   "a_spread": -19.48,
    "b_spread": 0.651,
    "winner": "west_coast"
   },
@@ -388,7 +388,7 @@
    "belvieu_cpg": 105.635,
    "freight_usgc_usd_t": 311.0,
    "freight_interpolated": false,
-   "a_spread": -15.583,
+   "a_spread": -16.413,
    "b_spread": 3.973,
    "winner": "west_coast"
   },
@@ -398,7 +398,7 @@
    "belvieu_cpg": 98.4,
    "freight_usgc_usd_t": 311.0,
    "freight_interpolated": false,
-   "a_spread": -11.738,
+   "a_spread": -12.568,
    "b_spread": 7.818,
    "winner": "west_coast"
   }

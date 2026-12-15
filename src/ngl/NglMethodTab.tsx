@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { header } from '../components/ui'
 import { bbl, cpg, cpgToBbl, fmtDate, fmtMonth, tToBbl, type ArbInputs, type ArbResult, type NglData } from './data'
-import { Markdown } from './text'
 
 function Section({ title, children, open }: { title: string; children: ReactNode; open?: boolean }) {
   return (
@@ -35,10 +34,6 @@ export default function NglMethodTab({ d, arb, inputs }: { d: NglData; arb: ArbR
           </p>
         </header>
 
-        <Section title="Drivers to watch" open>
-          <Markdown text={d.content.drivers} />
-        </Section>
-
         <Section title="How the stock projection works" open>
           <p>Each week from now to the end of March the balance identity is rolled forward:</p>
           <p className="num rounded-md bg-sunken px-3 py-2 text-[12.5px] text-fg">stocks(t+1) = stocks(t) + 7 × (production + imports − exports − product supplied)</p>
@@ -49,8 +44,16 @@ export default function NglMethodTab({ d, arb, inputs }: { d: NglData; arb: ArbR
             safe to iterate.
           </p>
           <p>
-            Tight and Loose scale the base flows: {a.projection.tight.label.toLowerCase()}; {a.projection.loose.label.toLowerCase()}. The 5-year band
-            uses the {p.band_seasons} seasons (April to March).
+            <strong className="text-fg">Weather.</strong> Demand sensitivity comes from a regression of weekly product supplied on NOAA heating degree
+            days for households that heat with propane (October to March, {p.weather.seasons}, 2-week averages, linear trend): each extra degree day
+            in a week adds about <span className="num text-fg">{p.weather.b_kbd_per_hdd.toFixed(1)} kb/d</span> of demand that week (R²{' '}
+            {p.weather.r2.toFixed(2)}, n = {p.weather.n}). Base assumes normal weather ({p.weather.normal_seasons} average).
+          </p>
+          <p>
+            <strong className="text-fg">Scenarios.</strong> Tight: {p.scenarios.tight.label.toLowerCase()}. Loose: {p.scenarios.loose.label.toLowerCase()}.
+            At the end of March, weather moves stocks {p.scenarios.tight.weather_mmb.toFixed(1)} / +{p.scenarios.loose.weather_mmb.toFixed(1)} million bbl and
+            exports {p.scenarios.tight.exports_mmb.toFixed(1)} / +{p.scenarios.loose.exports_mmb.toFixed(1)}: trade, not weather, is the bigger swing. Exports
+            move only 5% because Gulf docks run near capacity. The 5-year band uses the {p.band_seasons} seasons (April to March).
           </p>
         </Section>
 
@@ -84,10 +87,10 @@ export default function NglMethodTab({ d, arb, inputs }: { d: NglData; arb: ArbR
             </table>
           </div>
           <p>
-            The largest miss, 2025/26, was a demand miss. From early December to the end of March, product supplied ran about 177 kb/d below its
-            5-year pattern (a mild winter), while production and exports both ran about 400 kb/d above theirs and roughly cancelled out. Weaker
-            demand alone left about 20 million bbl more in storage than the seasonal path implied. Weather is the input a pattern-based model
-            cannot see, which is why the Tight and Loose cases bracket it.
+            The largest miss, 2025/26, was a demand miss but not a weather miss. From early December to the end of March, product supplied ran about
+            177 kb/d below its 5-year pattern even though degree days were close to normal; production and exports both ran about 400 kb/d above
+            theirs and roughly cancelled out. The regression&rsquo;s trend term ({p.weather.trend_kbd_per_year.toFixed(0)} kb/d a year at normal weather)
+            says winter demand has been sliding, and a 5-year average lags that.
           </p>
           <p>Three methods compared over five winters and four start dates each (early November, December, January and February):</p>
           <div className="overflow-x-auto">
@@ -101,7 +104,7 @@ export default function NglMethodTab({ d, arb, inputs }: { d: NglData; arb: ArbR
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
-                {(['anomaly', 'naive', 'ratio'] as const).map((k) => (
+                {(['anomaly', 'hindsight_weather', 'naive', 'ratio'] as const).map((k) => (
                   <tr key={k}>
                     <td className="py-1.5">{mc[k].label}</td>
                     <td className="num py-1.5 text-right text-fg">{mc[k].runs}</td>
@@ -115,14 +118,16 @@ export default function NglMethodTab({ d, arb, inputs }: { d: NglData; arb: ArbR
           <p>
             The first draft (last four weeks × a seasonal ratio) compounded noise in four short-run averages and missed by{' '}
             {mc.ratio.mae_mmb.toFixed(1)} million bbl. The published method roughly matches the naive benchmark while keeping a flow balance, so a
-            cold winter or an export outage can be modelled as a change to one flow.
+            cold winter or an export outage can be modelled as a change to one flow. Telling it the actual weather afterwards only cuts the error to{' '}
+            {mc.hindsight_weather.mae_mmb.toFixed(1)} million bbl: most forecast error comes from trade flows, not temperature.
           </p>
         </Section>
 
         <Section title="Export arb: formula and a worked example">
           <p>
             <strong className="text-fg">Route A, US Gulf to Japan.</strong> Netback at Mont Belvieu = Asian price − US terminal fee − freight (USGC to
-            Japan). Spread = netback − Mont Belvieu spot.
+            Japan) − Panama Canal toll − slot-auction premium. The freight benchmark is quoted before canal tolls, so the toll is a separate line.
+            Spread = netback − Mont Belvieu spot.
           </p>
           <p>
             <strong className="text-fg">Route B, Canadian West Coast to Japan.</strong> Netback at Edmonton = Asian price − freight (Prince Rupert to
@@ -135,7 +140,8 @@ export default function NglMethodTab({ d, arb, inputs }: { d: NglData; arb: ArbR
               Asian price: (${inputs.cp_usd_t} + ${inputs.asian_premium_usd_t})/t ÷ {a.conversions.bbl_per_tonne_propane} = {bbl(asia)}/bbl
             </div>
             <div>
-              Route A: {bbl(asia)} − {inputs.us_terminal_fee_cpg}¢ × 0.42 − ${inputs.freight_usgc_japan_usd_t}/12.4 = {bbl(arb.gulf.netback)}; minus
+              Route A: {bbl(asia)} − {inputs.us_terminal_fee_cpg}¢ × 0.42 − ${inputs.freight_usgc_japan_usd_t}/12.4 − $
+              {(inputs.panama_toll_usd_t + inputs.panama_auction_usd_t).toFixed(1)}/12.4 = {bbl(arb.gulf.netback)}; minus
               Belvieu {inputs.belvieu_cpg}¢ × 0.42 = {bbl(cpgToBbl(inputs.belvieu_cpg))} → spread {bbl(arb.gulf.spread)}
             </div>
             <div>
@@ -174,6 +180,9 @@ export default function NglMethodTab({ d, arb, inputs }: { d: NglData; arb: ArbR
 
         <Section title="Sources">
           <ul className="space-y-1.5">
+            <li>NOAA Climate Prediction Center: daily heating degree days weighted by households heating with bottled/tank LP gas (CONUS).</li>
+            <li>Statistics Canada: marketable natural gas production (25-10-0086-01) and propane from gas processing plants (25-10-0036-01).</li>
+            <li>Panama Canal costs: GoShips (toll), Panama Canal Authority auction results via Maritime Executive and OPIS.</li>
             <li>U.S. EIA, Weekly Petroleum Status Report: propane/propylene stocks (WPRSTUS1, WPRSTP21, WPRSTP31), production, imports, exports, product supplied. Retrieved {when('propane_weekly.json')}, data to {fmtDate(d.weekly.as_of)}.</li>
             <li>U.S. EIA, spot prices: Mont Belvieu propane (EER_EPLLPA_PF4_Y44MB_DPG). Retrieved {when('propane_prices.json')}, data to {fmtDate(d.prices.as_of)}.</li>
             <li>Canada Energy Regulator, Commodity Statistics: propane export volume by transport mode and by destination. Retrieved {when('canada_exports.json')}, data to {fmtMonth(d.exports.as_of)}.</li>

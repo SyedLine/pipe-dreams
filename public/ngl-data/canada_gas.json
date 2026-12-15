@@ -1,0 +1,767 @@
+{
+ "source": "Statistics Canada, tables 25-10-0086-01 (marketable natural gas production) and 25-10-0036-01 (propane from gas processing plants)",
+ "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510008601",
+ "retrieved_at": "2026-12-15T17:43:13Z",
+ "units": "gas: billion cubic feet per day; propane: thousand barrels per day",
+ "as_of": "2026-09",
+ "gas": [
+  {
+   "month": "2019-10",
+   "bcfd": 16.19
+  },
+  {
+   "month": "2019-11",
+   "bcfd": 17.04
+  },
+  {
+   "month": "2019-12",
+   "bcfd": 17.16
+  },
+  {
+   "month": "2020-01",
+   "bcfd": 16.49
+  },
+  {
+   "month": "2020-02",
+   "bcfd": 16.84
+  },
+  {
+   "month": "2020-03",
+   "bcfd": 16.7
+  },
+  {
+   "month": "2020-04",
+   "bcfd": 16.35
+  },
+  {
+   "month": "2020-05",
+   "bcfd": 16.03
+  },
+  {
+   "month": "2020-06",
+   "bcfd": 15.76
+  },
+  {
+   "month": "2020-07",
+   "bcfd": 15.47
+  },
+  {
+   "month": "2020-08",
+   "bcfd": 15.42
+  },
+  {
+   "month": "2020-09",
+   "bcfd": 15.4
+  },
+  {
+   "month": "2020-10",
+   "bcfd": 15.96
+  },
+  {
+   "month": "2020-11",
+   "bcfd": 16.42
+  },
+  {
+   "month": "2020-12",
+   "bcfd": 16.47
+  },
+  {
+   "month": "2021-01",
+   "bcfd": 16.46
+  },
+  {
+   "month": "2021-02",
+   "bcfd": 16.34
+  },
+  {
+   "month": "2021-03",
+   "bcfd": 16.7
+  },
+  {
+   "month": "2021-04",
+   "bcfd": 16.6
+  },
+  {
+   "month": "2021-05",
+   "bcfd": 16.19
+  },
+  {
+   "month": "2021-06",
+   "bcfd": 16.1
+  },
+  {
+   "month": "2021-07",
+   "bcfd": 16.71
+  },
+  {
+   "month": "2021-08",
+   "bcfd": 17.08
+  },
+  {
+   "month": "2021-09",
+   "bcfd": 16.97
+  },
+  {
+   "month": "2021-10",
+   "bcfd": 16.95
+  },
+  {
+   "month": "2021-11",
+   "bcfd": 17.71
+  },
+  {
+   "month": "2021-12",
+   "bcfd": 17.5
+  },
+  {
+   "month": "2022-01",
+   "bcfd": 17.57
+  },
+  {
+   "month": "2022-02",
+   "bcfd": 17.83
+  },
+  {
+   "month": "2022-03",
+   "bcfd": 17.88
+  },
+  {
+   "month": "2022-04",
+   "bcfd": 18.25
+  },
+  {
+   "month": "2022-05",
+   "bcfd": 17.78
+  },
+  {
+   "month": "2022-06",
+   "bcfd": 17.52
+  },
+  {
+   "month": "2022-07",
+   "bcfd": 17.98
+  },
+  {
+   "month": "2022-08",
+   "bcfd": 17.91
+  },
+  {
+   "month": "2022-09",
+   "bcfd": 17.93
+  },
+  {
+   "month": "2022-10",
+   "bcfd": 18.31
+  },
+  {
+   "month": "2022-11",
+   "bcfd": 18.64
+  },
+  {
+   "month": "2022-12",
+   "bcfd": 18.5
+  },
+  {
+   "month": "2023-01",
+   "bcfd": 18.9
+  },
+  {
+   "month": "2023-02",
+   "bcfd": 18.81
+  },
+  {
+   "month": "2023-03",
+   "bcfd": 18.97
+  },
+  {
+   "month": "2023-04",
+   "bcfd": 18.87
+  },
+  {
+   "month": "2023-05",
+   "bcfd": 17.03
+  },
+  {
+   "month": "2023-06",
+   "bcfd": 17.46
+  },
+  {
+   "month": "2023-07",
+   "bcfd": 18.42
+  },
+  {
+   "month": "2023-08",
+   "bcfd": 18.42
+  },
+  {
+   "month": "2023-09",
+   "bcfd": 18.08
+  },
+  {
+   "month": "2023-10",
+   "bcfd": 18.56
+  },
+  {
+   "month": "2023-11",
+   "bcfd": 19.08
+  },
+  {
+   "month": "2023-12",
+   "bcfd": 19.44
+  },
+  {
+   "month": "2024-01",
+   "bcfd": 18.78
+  },
+  {
+   "month": "2024-02",
+   "bcfd": 19.43
+  },
+  {
+   "month": "2024-03",
+   "bcfd": 19.13
+  },
+  {
+   "month": "2024-04",
+   "bcfd": 18.9
+  },
+  {
+   "month": "2024-05",
+   "bcfd": 18.24
+  },
+  {
+   "month": "2024-06",
+   "bcfd": 18.42
+  },
+  {
+   "month": "2024-07",
+   "bcfd": 18.0
+  },
+  {
+   "month": "2024-08",
+   "bcfd": 18.56
+  },
+  {
+   "month": "2024-09",
+   "bcfd": 17.76
+  },
+  {
+   "month": "2024-10",
+   "bcfd": 18.88
+  },
+  {
+   "month": "2024-11",
+   "bcfd": 19.92
+  },
+  {
+   "month": "2024-12",
+   "bcfd": 19.96
+  },
+  {
+   "month": "2025-01",
+   "bcfd": 19.91
+  },
+  {
+   "month": "2025-02",
+   "bcfd": 19.62
+  },
+  {
+   "month": "2025-03",
+   "bcfd": 19.91
+  },
+  {
+   "month": "2025-04",
+   "bcfd": 19.33
+  },
+  {
+   "month": "2025-05",
+   "bcfd": 19.32
+  },
+  {
+   "month": "2025-06",
+   "bcfd": 18.64
+  },
+  {
+   "month": "2025-07",
+   "bcfd": 19.21
+  },
+  {
+   "month": "2025-08",
+   "bcfd": 18.82
+  },
+  {
+   "month": "2025-09",
+   "bcfd": 18.5
+  },
+  {
+   "month": "2025-10",
+   "bcfd": 19.49
+  },
+  {
+   "month": "2025-11",
+   "bcfd": 20.64
+  },
+  {
+   "month": "2025-12",
+   "bcfd": 20.37
+  },
+  {
+   "month": "2026-01",
+   "bcfd": 21.18
+  },
+  {
+   "month": "2026-02",
+   "bcfd": 21.37
+  },
+  {
+   "month": "2026-03",
+   "bcfd": 21.01
+  },
+  {
+   "month": "2026-04",
+   "bcfd": 20.63
+  },
+  {
+   "month": "2026-05",
+   "bcfd": 19.67
+  },
+  {
+   "month": "2026-06",
+   "bcfd": 20.1
+  },
+  {
+   "month": "2026-07",
+   "bcfd": 20.01
+  },
+  {
+   "month": "2026-08",
+   "bcfd": 20.24
+  },
+  {
+   "month": "2026-09",
+   "bcfd": 20.06
+  }
+ ],
+ "propane": [
+  {
+   "month": "2019-10",
+   "canada_kbd": 255.5,
+   "alberta_kbd": 165.0
+  },
+  {
+   "month": "2019-11",
+   "canada_kbd": 265.5,
+   "alberta_kbd": 170.0
+  },
+  {
+   "month": "2019-12",
+   "canada_kbd": 273.3,
+   "alberta_kbd": 171.9
+  },
+  {
+   "month": "2020-01",
+   "canada_kbd": 262.2,
+   "alberta_kbd": 157.2
+  },
+  {
+   "month": "2020-02",
+   "canada_kbd": 280.8,
+   "alberta_kbd": 181.1
+  },
+  {
+   "month": "2020-03",
+   "canada_kbd": 264.9,
+   "alberta_kbd": 171.3
+  },
+  {
+   "month": "2020-04",
+   "canada_kbd": 241.8,
+   "alberta_kbd": 154.7
+  },
+  {
+   "month": "2020-05",
+   "canada_kbd": 248.2,
+   "alberta_kbd": 142.2
+  },
+  {
+   "month": "2020-06",
+   "canada_kbd": 253.9,
+   "alberta_kbd": 162.0
+  },
+  {
+   "month": "2020-07",
+   "canada_kbd": 256.3,
+   "alberta_kbd": 165.8
+  },
+  {
+   "month": "2020-08",
+   "canada_kbd": 233.6,
+   "alberta_kbd": 145.0
+  },
+  {
+   "month": "2020-09",
+   "canada_kbd": 243.6,
+   "alberta_kbd": 146.1
+  },
+  {
+   "month": "2020-10",
+   "canada_kbd": 268.4,
+   "alberta_kbd": 163.6
+  },
+  {
+   "month": "2020-11",
+   "canada_kbd": 274.1,
+   "alberta_kbd": 162.0
+  },
+  {
+   "month": "2020-12",
+   "canada_kbd": 270.0,
+   "alberta_kbd": 165.0
+  },
+  {
+   "month": "2021-01",
+   "canada_kbd": 289.3,
+   "alberta_kbd": 178.0
+  },
+  {
+   "month": "2021-02",
+   "canada_kbd": 277.4,
+   "alberta_kbd": 174.1
+  },
+  {
+   "month": "2021-03",
+   "canada_kbd": 272.4,
+   "alberta_kbd": 175.9
+  },
+  {
+   "month": "2021-04",
+   "canada_kbd": 261.2,
+   "alberta_kbd": 161.3
+  },
+  {
+   "month": "2021-05",
+   "canada_kbd": 267.8,
+   "alberta_kbd": 170.2
+  },
+  {
+   "month": "2021-06",
+   "canada_kbd": 277.0,
+   "alberta_kbd": 165.3
+  },
+  {
+   "month": "2021-07",
+   "canada_kbd": 274.7,
+   "alberta_kbd": 186.4
+  },
+  {
+   "month": "2021-08",
+   "canada_kbd": 254.7,
+   "alberta_kbd": 172.5
+  },
+  {
+   "month": "2021-09",
+   "canada_kbd": 240.9,
+   "alberta_kbd": 160.1
+  },
+  {
+   "month": "2021-10",
+   "canada_kbd": 267.8,
+   "alberta_kbd": 176.5
+  },
+  {
+   "month": "2021-11",
+   "canada_kbd": 286.6,
+   "alberta_kbd": 185.7
+  },
+  {
+   "month": "2021-12",
+   "canada_kbd": 298.0,
+   "alberta_kbd": 192.2
+  },
+  {
+   "month": "2022-01",
+   "canada_kbd": 292.4,
+   "alberta_kbd": 202.8
+  },
+  {
+   "month": "2022-02",
+   "canada_kbd": 287.2,
+   "alberta_kbd": 203.7
+  },
+  {
+   "month": "2022-03",
+   "canada_kbd": 292.4,
+   "alberta_kbd": 185.1
+  },
+  {
+   "month": "2022-04",
+   "canada_kbd": 285.7,
+   "alberta_kbd": 178.7
+  },
+  {
+   "month": "2022-05",
+   "canada_kbd": 296.7,
+   "alberta_kbd": 185.1
+  },
+  {
+   "month": "2022-06",
+   "canada_kbd": 295.4,
+   "alberta_kbd": 199.3
+  },
+  {
+   "month": "2022-07",
+   "canada_kbd": 296.2,
+   "alberta_kbd": 199.3
+  },
+  {
+   "month": "2022-08",
+   "canada_kbd": 270.4,
+   "alberta_kbd": 176.3
+  },
+  {
+   "month": "2022-09",
+   "canada_kbd": 264.7,
+   "alberta_kbd": 160.4
+  },
+  {
+   "month": "2022-10",
+   "canada_kbd": 303.5,
+   "alberta_kbd": 181.5
+  },
+  {
+   "month": "2022-11",
+   "canada_kbd": 300.7,
+   "alberta_kbd": 180.9
+  },
+  {
+   "month": "2022-12",
+   "canada_kbd": 305.9,
+   "alberta_kbd": 175.2
+  },
+  {
+   "month": "2023-01",
+   "canada_kbd": 307.7,
+   "alberta_kbd": 200.3
+  },
+  {
+   "month": "2023-02",
+   "canada_kbd": 275.4,
+   "alberta_kbd": 185.4
+  },
+  {
+   "month": "2023-03",
+   "canada_kbd": 303.5,
+   "alberta_kbd": 198.9
+  },
+  {
+   "month": "2023-04",
+   "canada_kbd": 285.9,
+   "alberta_kbd": 190.7
+  },
+  {
+   "month": "2023-05",
+   "canada_kbd": 226.4,
+   "alberta_kbd": 163.5
+  },
+  {
+   "month": "2023-06",
+   "canada_kbd": 275.3,
+   "alberta_kbd": 166.6
+  },
+  {
+   "month": "2023-07",
+   "canada_kbd": 284.0,
+   "alberta_kbd": 177.6
+  },
+  {
+   "month": "2023-08",
+   "canada_kbd": 303.6,
+   "alberta_kbd": 187.6
+  },
+  {
+   "month": "2023-09",
+   "canada_kbd": 273.6,
+   "alberta_kbd": 172.7
+  },
+  {
+   "month": "2023-10",
+   "canada_kbd": 318.3,
+   "alberta_kbd": 208.4
+  },
+  {
+   "month": "2023-11",
+   "canada_kbd": 319.8,
+   "alberta_kbd": 209.4
+  },
+  {
+   "month": "2023-12",
+   "canada_kbd": 328.8,
+   "alberta_kbd": 215.7
+  },
+  {
+   "month": "2024-01",
+   "canada_kbd": 309.6,
+   "alberta_kbd": 205.8
+  },
+  {
+   "month": "2024-02",
+   "canada_kbd": 333.9,
+   "alberta_kbd": 212.6
+  },
+  {
+   "month": "2024-03",
+   "canada_kbd": 319.8,
+   "alberta_kbd": 204.3
+  },
+  {
+   "month": "2024-04",
+   "canada_kbd": 316.5,
+   "alberta_kbd": 202.4
+  },
+  {
+   "month": "2024-05",
+   "canada_kbd": 291.7,
+   "alberta_kbd": 189.4
+  },
+  {
+   "month": "2024-06",
+   "canada_kbd": 319.1,
+   "alberta_kbd": 205.2
+  },
+  {
+   "month": "2024-07",
+   "canada_kbd": 304.2,
+   "alberta_kbd": 189.9
+  },
+  {
+   "month": "2024-08",
+   "canada_kbd": 309.4,
+   "alberta_kbd": 200.4
+  },
+  {
+   "month": "2024-09",
+   "canada_kbd": 278.0,
+   "alberta_kbd": 165.0
+  },
+  {
+   "month": "2024-10",
+   "canada_kbd": 312.7,
+   "alberta_kbd": 208.7
+  },
+  {
+   "month": "2024-11",
+   "canada_kbd": 345.9,
+   "alberta_kbd": 220.7
+  },
+  {
+   "month": "2024-12",
+   "canada_kbd": 350.5,
+   "alberta_kbd": 223.7
+  },
+  {
+   "month": "2025-01",
+   "canada_kbd": 353.3,
+   "alberta_kbd": 234.8
+  },
+  {
+   "month": "2025-02",
+   "canada_kbd": 350.3,
+   "alberta_kbd": 225.7
+  },
+  {
+   "month": "2025-03",
+   "canada_kbd": 354.5,
+   "alberta_kbd": 230.5
+  },
+  {
+   "month": "2025-04",
+   "canada_kbd": 340.5,
+   "alberta_kbd": 230.6
+  },
+  {
+   "month": "2025-05",
+   "canada_kbd": 324.8,
+   "alberta_kbd": 205.8
+  },
+  {
+   "month": "2025-06",
+   "canada_kbd": 312.6,
+   "alberta_kbd": 198.2
+  },
+  {
+   "month": "2025-07",
+   "canada_kbd": 347.1,
+   "alberta_kbd": 230.6
+  },
+  {
+   "month": "2025-08",
+   "canada_kbd": 337.0,
+   "alberta_kbd": 229.6
+  },
+  {
+   "month": "2025-09",
+   "canada_kbd": 290.7,
+   "alberta_kbd": 212.8
+  },
+  {
+   "month": "2025-10",
+   "canada_kbd": 322.5,
+   "alberta_kbd": 208.1
+  },
+  {
+   "month": "2025-11",
+   "canada_kbd": 374.4,
+   "alberta_kbd": 243.9
+  },
+  {
+   "month": "2025-12",
+   "canada_kbd": 352.4,
+   "alberta_kbd": 234.8
+  },
+  {
+   "month": "2026-01",
+   "canada_kbd": 360.6,
+   "alberta_kbd": 242.9
+  },
+  {
+   "month": "2026-02",
+   "canada_kbd": 365.7,
+   "alberta_kbd": 246.7
+  },
+  {
+   "month": "2026-03",
+   "canada_kbd": 354.6,
+   "alberta_kbd": 242.8
+  },
+  {
+   "month": "2026-04",
+   "canada_kbd": 343.9,
+   "alberta_kbd": 230.1
+  },
+  {
+   "month": "2026-05",
+   "canada_kbd": 319.9,
+   "alberta_kbd": 211.9
+  },
+  {
+   "month": "2026-06",
+   "canada_kbd": 348.4,
+   "alberta_kbd": 235.0
+  },
+  {
+   "month": "2026-07",
+   "canada_kbd": 336.9,
+   "alberta_kbd": 229.9
+  },
+  {
+   "month": "2026-08",
+   "canada_kbd": 319.7,
+   "alberta_kbd": 212.5
+  },
+  {
+   "month": "2026-09",
+   "canada_kbd": 276.7,
+   "alberta_kbd": 169.5
+  }
+ ]
+}

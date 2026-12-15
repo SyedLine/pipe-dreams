@@ -14,7 +14,11 @@ winters x 4 start dates it missed end-of-March stocks by 12.1 MMbbl on average; 
 misses by ~7.4, about the same as a naive "5-year average draw" benchmark, while keeping the
 flow structure that the Tight / Loose scenarios need. Both comparisons are published.
 
-Tight / Loose scale exports and product supplied by the percentages in assumptions.json.
+Tight / Loose are WEATHER scenarios. Demand sensitivity comes from a regression of weekly product
+supplied on NOAA heating degree days for propane-heating households (Oct to Mar, last 5 winters,
+2-week smoothing, linear trend). Tight = the coldest rest-of-winter on record since 2018/19 relative
+to normal, Loose = the mildest; the difference in degree days times the sensitivity is added to
+product supplied each week. Exports stay at base (Gulf docks run near capacity).
 The weekly EIA balance closes to within a few kb per week (product supplied is derived), so the
 identity is safe to iterate.
 """
@@ -26,6 +30,10 @@ from datetime import date, timedelta
 import pandas as pd
 
 from common import CONTENT, now_iso, read_json, write_json
+
+import numpy as np
+
+WEATHER_WEEKS = (26, 51)  # about 1 Oct to end of March
 
 FLOWS = ["production", "imports", "exports", "product_supplied"]
 
@@ -59,7 +67,7 @@ def load_frame() -> pd.DataFrame:
 
 
 def project(df: pd.DataFrame, t0: pd.Timestamp, pct: dict[str, float] | None = None, decay: float = 0.8,
-            method: str = "anomaly") -> pd.Series:
+            method: str = "anomaly", ps_add: dict[int, float] | None = None) -> pd.Series:
     """Project stocks from week t0 (inclusive, actual) to end of March, using only data up to t0.
     method: "anomaly" (published), "ratio" (spec's first method) or "naive" (5-yr average draw)."""
     pct = pct or {}
@@ -89,6 +97,8 @@ def project(df: pd.DataFrame, t0: pd.Timestamp, pct: dict[str, float] | None = N
         f = f.copy()
         for key, p in pct.items():
             f[key] *= 1 + p
+        if ps_add and w in ps_add:
+            f["product_supplied"] += ps_add[w]
         stocks += 7 * (f.production + f.imports - f.exports - f.product_supplied)
         out[t] = stocks
     return pd.Series(out)
@@ -116,22 +126,104 @@ def band(df: pd.DataFrame, season: int) -> pd.DataFrame:
     return pd.DataFrame({"min": g.min(), "max": g.max(), "avg": g.mean(), "n": g.count()})
 
 
+HDD: pd.DataFrame | None = None  # NOAA weekly HDD with its own (longer) season/week index
+
+
+def add_hdd(df: pd.DataFrame) -> int:
+    """Attach weekly HDD to the EIA frame; keep NOAA's longer history for normals. Returns first full season."""
+    global HDD
+    src = read_json("hdd.json")
+    if not src:
+        raise RuntimeError("hdd.json missing: run noaa_hdd.py first")
+    s = pd.Series({pd.Timestamp(x["period"]): x["value"] for x in src["weekly"]}).sort_index()
+    h = pd.DataFrame({"hdd": s})
+    h["season"] = [season_of(d) for d in h.index]
+    h["week"] = [(d - season_start(se)).days // 7 for d, se in zip(h.index, h["season"])]
+    HDD = h
+    df["hdd"] = s.reindex(df.index)
+    return int(h.season.min()) + 1
+
+
+def hdd_normal(df: pd.DataFrame, season: int, first: int) -> pd.Series:
+    """Normal weekly HDD = average of up to 10 prior seasons in NOAA's record."""
+    prior = HDD[(HDD.season >= max(first, season - 10)) & (HDD.season < season)]
+    return prior.groupby("week").hdd.mean()
+
+
+def fit_weather(df: pd.DataFrame, season: int) -> dict:
+    """product_supplied (2-wk avg) = a + b * HDD (2-wk avg) + c * trend, Oct to Mar, last 5 winters."""
+    d = df.assign(ps2=df.product_supplied.rolling(2).mean(), hdd2=df.hdd.rolling(2).mean())
+    s = d[(d.week >= WEATHER_WEEKS[0]) & (d.week <= WEATHER_WEEKS[1]) & (d.season >= season - 5) & (d.season < season)].dropna(subset=["ps2", "hdd2"])
+    X = np.c_[np.ones(len(s)), s.hdd2, s.season - (season - 5)]
+    y = s.ps2.to_numpy()
+    coef = np.linalg.lstsq(X, y, rcond=None)[0]
+    pred = X @ coef
+    r2 = 1 - ((y - pred) ** 2).sum() / ((y - y.mean()) ** 2).sum()
+    return {"b_kbd_per_hdd": round(float(coef[1]), 2), "trend_kbd_per_year": round(float(coef[2]), 1), "r2": round(float(r2), 2), "n": int(len(s)),
+            "seasons": f"{season - 5}/{str(season - 4)[2:]} to {season - 1}/{str(season)[2:]}"}
+
+
 def build() -> dict:
     a = json.loads((CONTENT / "assumptions.json").read_text())["projection"]
     decay = float(a["anomaly_decay"])
-    scen = {
-        "base": {},
-        "tight": {"exports": a["tight"]["exports_pct"] / 100, "product_supplied": a["tight"]["product_supplied_pct"] / 100},
-        "loose": {"exports": a["loose"]["exports_pct"] / 100, "product_supplied": a["loose"]["product_supplied_pct"] / 100},
-    }
     df = load_frame()
+    first = add_hdd(df)
     t0 = df.index[-1]
     season = season_of(t0)
     b = band(df, season)
     cur = df[df.season == season]
-
-    paths = {k: project(df, t0, p, decay) for k, p in scen.items()}
     eom_week = (end_of_march(season) - season_start(season)).days // 7
+    w_now = int(df.loc[t0, "week"])
+
+    # Weather scenarios: rest-of-winter HDD ratio to normal in each past winter since `first`
+    wx = fit_weather(df, season)
+    B = wx["b_kbd_per_hdd"]
+    normal = hdd_normal(df, season, first)
+    ratios = {}
+    # Rank the last 10 winters against one fixed normal (the same 10-year average used for Base)
+    rest = range(w_now + 1, eom_week + 1)
+    for ss in range(max(first, season - 10), season):
+        act = HDD[(HDD.season == ss) & (HDD.week > w_now) & (HDD.week <= eom_week)].hdd
+        if len(act) >= len(rest) - 1:
+            ratios[ss] = float(act.sum() / normal.reindex(rest).sum())
+    cold_s = max(ratios, key=ratios.get)
+    mild_s = min(ratios, key=ratios.get)
+    adds = {
+        "base": None,
+        "tight": {w: B * (ratios[cold_s] - 1) * float(normal.get(w, 0)) for w in range(w_now + 1, eom_week + 1)},
+        "loose": {w: B * (ratios[mild_s] - 1) * float(normal.get(w, 0)) for w in range(w_now + 1, eom_week + 1)},
+    }
+    xpct = {"base": None, "tight": {"exports": a["tight"]["exports_pct"] / 100}, "loose": {"exports": a["loose"]["exports_pct"] / 100}}
+    paths = {k: project(df, t0, xpct[k], decay, ps_add=v) for k, v in adds.items()}
+    # Decomposition: weather alone and exports alone, end-of-March change vs Base (MMbbl)
+    base_end = float(paths["base"].iloc[-1])
+    parts = {}
+    for k in ("tight", "loose"):
+        w_only = float(project(df, t0, None, decay, ps_add=adds[k]).iloc[-1])
+        x_only = float(project(df, t0, xpct[k], decay).iloc[-1])
+        parts[k] = {"weather_mmb": round((w_only - base_end) / 1000, 1), "exports_mmb": round((x_only - base_end) / 1000, 1)}
+    lbl = lambda ss: f"{ss}/{str(ss + 1)[2:]}"  # noqa: E731
+    scen = {
+        "base": {"label": "Normal weather (10-year average degree days)"},
+        "tight": {"label": f"Coldest rest-of-winter of the last {len(ratios)} ({lbl(cold_s)}, {ratios[cold_s] - 1:+.0%} degree days) and exports {a['tight']['exports_pct']:+d}%",
+                  "hdd_ratio": round(ratios[cold_s], 3), "exports_pct": a["tight"]["exports_pct"], **parts["tight"]},
+        "loose": {"label": f"Mildest rest-of-winter of the last {len(ratios)} ({lbl(mild_s)}, {ratios[mild_s] - 1:+.0%} degree days) and exports {a['loose']['exports_pct']:+d}%",
+                  "hdd_ratio": round(ratios[mild_s], 3), "exports_pct": a["loose"]["exports_pct"], **parts["loose"]},
+    }
+    # Season-to-date weather vs normal (from about 1 October)
+    std = cur[(cur.week >= WEATHER_WEEKS[0])].dropna(subset=["hdd"])
+    std_norm = float(normal.reindex(std.week).sum())
+    weather = {
+        **wx,
+        "normal_seasons": f"{lbl(max(first, season - 10))} to {lbl(season - 1)}",
+        "season_to_date": {"from": std.index[0].strftime("%Y-%m-%d") if len(std) else None, "to": std.index[-1].strftime("%Y-%m-%d") if len(std) else None,
+                           "hdd": round(float(std.hdd.sum())), "normal": round(std_norm), "pct_vs_normal": round((float(std.hdd.sum()) / std_norm - 1) * 100, 1) if std_norm else None},
+        "rest_of_winter_normal_hdd": round(float(normal.reindex(range(w_now + 1, eom_week + 1)).sum())),
+        "weekly": [{"week": int(w), "date": d.strftime("%Y-%m-%d"), "hdd": float(h), "normal": round(float(normal.get(w, np.nan)), 1)}
+                   for d, w, h in zip(std.index, std.week, std.hdd)],
+        "normal_rest": [{"week": int(w), "normal": round(float(normal[w]), 1)} for w in range(w_now + 1, eom_week + 1) if w in normal.index],
+        "winters": [{"season": lbl(ss), "ratio": round(r, 3)} for ss, r in sorted(ratios.items())],
+    }
     eom_avg = float(b.loc[eom_week, "avg"]) if eom_week in b.index else None
 
     # Back-test 1: same start week in each of the last 3 completed winters (published table).
@@ -147,6 +239,16 @@ def build() -> dict:
                      ("naive", "Naive benchmark (5-year average draw)")]:
         e = [x["error_mmb"] for x in backtest(df, season, grid, decay, m)]
         compare[m] = {"label": label, "runs": len(e), "mae_mmb": round(sum(map(abs, e)) / len(e), 1), "bias_mmb": round(sum(e) / len(e), 1)}
+    # Hindsight: the published method told the actual weather that followed (shows how much error weather explains)
+    hs = []
+    for x in backtest(df, season, grid, decay, "anomaly"):
+        ss, wk0 = x["season"], x["week"]
+        n = hdd_normal(df, ss, first)
+        win = HDD[(HDD.season == ss) & (HDD.week > wk0) & (HDD.week <= (end_of_march(ss) - season_start(ss)).days // 7)]
+        dh = float(np.nansum(win.hdd.to_numpy() - n.reindex(win.week).to_numpy()))
+        hs.append(x["error_mmb"] - 7 * B * dh / 1000)
+    compare["hindsight_weather"] = {"label": "Published method, told the actual weather afterwards", "runs": len(hs),
+                                    "mae_mmb": round(sum(map(abs, hs)) / len(hs), 1), "bias_mmb": round(sum(hs) / len(hs), 1)}
 
     def wk(ts: pd.Timestamp) -> int:
         return (ts - season_start(season)).days // 7
@@ -179,6 +281,7 @@ def build() -> dict:
             **{k: round(float(p.iloc[-1]) / 1000, 2) for k, p in paths.items()},
         },
         "anomaly_decay": decay,
+        "weather": weather,
         "backtest": recent,
         "backtest_mean_abs_error_mmb": round(sum(abs(x["error_mmb"]) for x in recent) / len(recent), 2) if recent else None,
         "method_comparison": compare,

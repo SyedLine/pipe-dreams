@@ -65,7 +65,7 @@ def inventory_chart(p: dict, path: Path) -> None:
     fig, ax = plt.subplots(figsize=(7.3, 2.3), dpi=300)
     ax.fill_between([b["week"] for b in band], [b["min"] for b in band], [b["max"] for b in band], color=MUTED, alpha=0.16, lw=0, label="5-year range")
     ax.plot([b["week"] for b in band], [b["avg"] for b in band], color=MUTED, lw=1.1, ls=(0, (1.5, 2.5)), label="5-year average")
-    for k, col, lab in [("loose", BLUE, "Loose (mild)"), ("tight", ORANGE, "Tight (cold)"), ("base", FG, "Base projection")]:
+    for k, col, lab in [("loose", BLUE, "Loose (mild, exports -5%)"), ("tight", ORANGE, "Tight (cold, exports +5%)"), ("base", FG, "Base (normal weather)")]:
         s = p["projection"][k]
         ax.plot([x["week"] for x in s], [x["value"] for x in s], color=col, lw=1.6, ls=(0, (4, 2.5)), label=lab)
     cur = p["current"]
@@ -82,7 +82,7 @@ def inventory_chart(p: dict, path: Path) -> None:
     ax.grid(axis="y", color=LINE, lw=0.6)
     for s in ax.spines.values():
         s.set_visible(False)
-    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=6.5, ncol=6, frameon=False, labelcolor=MUTED, handlelength=2.2, borderaxespad=0.2, columnspacing=1.4)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=6.5, ncol=3, frameon=False, labelcolor=MUTED, handlelength=2.2, borderaxespad=0.2, columnspacing=1.4)
     fig.tight_layout(pad=0.3)
     fig.savefig(path, dpi=300)
     plt.close(fig)
@@ -95,18 +95,23 @@ def main() -> None:
     params = arbmod.defaults()
     r = arbmod.arb(L["cp_usd_t"], L["belvieu_cpg"], params)
     eom = p["end_of_march"]
+    wx = p["weather"]
+    sc = p["scenarios"]
     vd = c["assumptions"]["voyage_days"]
     west = r["winner"] == "west_coast"
     above = p["vs_5yr_avg_mmb"] >= 0
 
     bullets = [
         f"<b>US propane stocks are {'long' if above else 'short'} going into winter.</b> {p['latest_mmb']:.1f} million bbl on {fdate(p['as_of'])}, "
-        f"<b>{abs(p['vs_5yr_avg_mmb']):.1f} million bbl {'above' if above else 'below'}</b> the 5-year average for that week.",
-        f"<b>The base case ends March at {eom['base']:.1f} million bbl</b>, against a 5-year average of {eom['five_year_avg_mmb']:.1f}. "
-        f"A cold winter (Tight) takes it to {eom['tight']:.1f}; a mild one (Loose) leaves {eom['loose']:.1f}.",
+        f"<b>{abs(p['vs_5yr_avg_mmb']):.1f} million bbl {'above' if above else 'below'}</b> the 5-year average, helped by a heating season "
+        f"{abs(wx['season_to_date']['pct_vs_normal']):.0f}% {'milder' if wx['season_to_date']['pct_vs_normal'] < 0 else 'colder'} than normal so far.",
+        f"<b>The base case ends March at {eom['base']:.1f} million bbl</b> (normal weather), against a 5-year average of {eom['five_year_avg_mmb']:.1f}. "
+        f"Tight {eom['tight']:.1f} / Loose {eom['loose']:.1f}: the coldest or mildest of the last 10 winters moves it {abs(sc['tight']['weather_mmb']):.0f} to "
+        f"{abs(sc['loose']['weather_mmb']):.0f} million bbl, a 5% export swing {abs(sc['tight']['exports_mmb']):.0f}. Trade matters more than weather.",
         f"<b>The {'Canadian West Coast' if west else 'US Gulf'} route wins the export arb by ${r['margin']:.2f}/bbl.</b> "
         f"Prince Rupert propane nets <b>{money(r['b_spread'], True)}/bbl</b> over rail to Conway; US Gulf exports net "
-        f"<b>{money(r['a_spread'], True)}/bbl</b> against Mont Belvieu, with VLGC freight to Japan at ${params['freight_usgc_japan_usd_t']:.0f}/t.",
+        f"<b>{money(r['a_spread'], True)}/bbl</b> against Mont Belvieu after ${params['freight_usgc_japan_usd_t']:.0f}/t VLGC freight and "
+        f"${params['panama_toll_usd_t'] + params['panama_auction_usd_t']:.0f}/t in Panama Canal tolls.",
         f"<b>Distance is the West Coast edge:</b> about {vd['prince_rupert_japan']['value']} days to Japan, against "
         f"{vd['usgc_japan_panama']['value']} from the US Gulf via Panama (voyage times are assumptions).",
     ]
@@ -174,7 +179,8 @@ def main() -> None:
     y -= ch_h + 4
     y = para(
         f"Source: U.S. EIA Weekly Petroleum Status Report (WPRSTUS1 stocks; production, imports, exports, product supplied). Band: {p['band_seasons']} seasons. "
-        f"Projection: 5-year seasonal flows plus today's deviation, fading weekly; Tight/Loose move demand ±10% and exports ±5%. "
+        f"Projection: 5-year seasonal flows plus today's deviation, fading weekly. Weather: NOAA degree days for propane-heating households, "
+        f"{wx['b_kbd_per_hdd']:.1f} kb/d of demand per degree day (R² {wx['r2']:.2f}); Tight/Loose = coldest/mildest of the last 10 winters and exports ±5%. "
         f"Back-tested over 20 runs, mean end-of-March error {p['method_comparison']['anomaly']['mae_mmb']:.1f} million bbl.",
         st(6.8, SUBTLE, 8.6), M, y, W - 2 * M,
     )
@@ -200,7 +206,7 @@ def main() -> None:
     cv.rect(M, yl - map_h - 2, left_w, map_h, stroke=1, fill=0)
     yl -= map_h + 4
     yl = para(
-        "Green: winning West Coast routes (rail with ties, marine dotted). Grey: losing US Gulf route via Panama and the Cape. "
+        f"Green: Canadian West Coast routes; blue: US Gulf via Panama (dotted) and the Cape (dashed); grey: rail to Conway. The glowing route wins. "
         "Uniform line widths: no public route-level volumes. Source: Pipe Dreams; facilities from Port of Prince Rupert, Pembina, AltaGas, "
         "Phillips 66 public reports; some markers at the nearest town. Basemap © OpenStreetMap contributors © CARTO.",
         st(6.6, SUBTLE, 8.3), M, yl, left_w,
@@ -226,6 +232,7 @@ def main() -> None:
         ["Asian price (CP)", money(asia), money(asia)],
         ["Terminal fee", money(-arbmod.cpg_to_bbl(params["us_terminal_fee_cpg"])), money(-arbmod.cpg_to_bbl(params["ca_terminal_fee_cpg"]))],
         ["Freight to Japan", money(-arbmod.t_to_bbl(params["freight_usgc_japan_usd_t"])), money(-arbmod.t_to_bbl(params["freight_prince_rupert_japan_usd_t"]))],
+        ["Panama Canal toll + slot", money(-arbmod.t_to_bbl(params["panama_toll_usd_t"] + params["panama_auction_usd_t"])), "none"],
         ["Rail Edmonton to coast", "none", money(-params["rail_edmonton_coast_usd_bbl"])],
         ["Netback", money(r["a_netback"]), money(r["b_netback"])],
         ["   at", "Mont Belvieu", "Edmonton"],
@@ -242,18 +249,18 @@ def main() -> None:
                 ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 7.5),
                 ("TEXTCOLOR", (0, 0), (-1, -1), colors.HexColor(FG)),
                 ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor(MUTED)),
-                ("TEXTCOLOR", (0, 6), (-1, 6), colors.HexColor(SUBTLE)),
-                ("TEXTCOLOR", (0, 8), (-1, 8), colors.HexColor(SUBTLE)),
-                ("FONT", (0, 6), (-1, 6), "Helvetica", 6.8),
-                ("FONT", (0, 8), (-1, 8), "Helvetica", 6.8),
-                ("FONT", (0, 5), (-1, 5), "Helvetica-Bold", 7.8),
-                ("FONT", (0, 9), (-1, 9), "Helvetica-Bold", 8.6),
-                ("TEXTCOLOR", (1, 9), (1, 9), colors.HexColor("#c62828" if r["a_spread"] < 0 else "#15803d")),
-                ("TEXTCOLOR", (2, 9), (2, 9), colors.HexColor("#c62828" if r["b_spread"] < 0 else "#15803d")),
+                ("TEXTCOLOR", (0, 7), (-1, 7), colors.HexColor(SUBTLE)),
+                ("TEXTCOLOR", (0, 9), (-1, 9), colors.HexColor(SUBTLE)),
+                ("FONT", (0, 7), (-1, 7), "Helvetica", 6.8),
+                ("FONT", (0, 9), (-1, 9), "Helvetica", 6.8),
+                ("FONT", (0, 6), (-1, 6), "Helvetica-Bold", 7.8),
+                ("FONT", (0, 10), (-1, 10), "Helvetica-Bold", 8.6),
+                ("TEXTCOLOR", (1, 10), (1, 10), colors.HexColor("#c62828" if r["a_spread"] < 0 else "#15803d")),
+                ("TEXTCOLOR", (2, 10), (2, 10), colors.HexColor("#c62828" if r["b_spread"] < 0 else "#15803d")),
                 ("ALIGN", (1, 0), (-1, -1), "RIGHT"),
                 ("LINEBELOW", (0, 0), (-1, 0), 0.6, colors.HexColor(LINE)),
-                ("LINEABOVE", (0, 5), (-1, 5), 0.6, colors.HexColor(LINE)),
-                ("LINEABOVE", (0, 9), (-1, 9), 0.8, colors.HexColor(FG)),
+                ("LINEABOVE", (0, 6), (-1, 6), 0.6, colors.HexColor(LINE)),
+                ("LINEABOVE", (0, 10), (-1, 10), 0.8, colors.HexColor(FG)),
                 ("BACKGROUND", (win_col, 0), (win_col, -1), colors.HexColor("#fdf3e3")),
                 ("TOPPADDING", (0, 0), (-1, -1), 2.2),
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 2.2),
@@ -273,7 +280,7 @@ def main() -> None:
     yr -= 5
     yr = para("<b>Method</b>", st(8, FG), xr, yr, right_w)
     yr = para(
-        "Netback = Asian price − terminal fee − ocean freight (− rail to the coast for Canada). Asian price = Saudi Aramco propane CP, "
+        "Netback = Asian price − terminal fee − ocean freight (− Panama tolls for the Gulf; − rail to the coast for Canada). Asian price = Saudi Aramco propane CP, "
         "a public proxy for the Far East Index. Mont Belvieu from EIA; Conway = Belvieu − 9.3¢/gal. 1 t = 12.4 bbl; ¢/gal × 0.42 = $/bbl. "
         "Freight, terminal fees and rail are labelled assumptions from public reporting (OPIS and Baltic via RBN, AltaGas, Hedge Solutions). "
         "Canadian exports: CER Commodity Statistics.",

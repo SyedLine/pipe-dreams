@@ -1,0 +1,21 @@
+{
+  "note": "Hand-curated. Each fact is a public report with its date. Review monthly.",
+  "mideast": [
+    { "date": "2026-03", "text": "Argus Far East Index propane rose 18.3% ($175/t) in one session after attacks on Gulf oil and gas facilities.", "source": "Argus International LPG, 19 Mar 2026" },
+    { "date": "2026-04", "text": "Saudi Aramco raised the April propane CP by $205/t (38%) to $750/t.", "source": "Argaam, Aramco CP announcement" },
+    { "date": "2026-05", "text": "US Gulf to Japan VLGC freight hit a record $305 to $307.5/t as Asian buyers replaced lost Middle East cargoes with US supply.", "source": "Argus; RBN Energy" },
+    { "date": "2026-11", "text": "Houston to Chiba freight was still about $311/t on 19 Nov (OPIS), against a 2025 average of $119/t (Clarksons).", "source": "RBN Energy; Splash247" }
+  ],
+  "panama": [
+    { "date": "2026-04", "text": "Wanhua paid $4 million for a VLGC transit slot, about $90/t on a 44,000 t cargo.", "source": "OPIS" },
+    { "date": "2026-09", "text": "SK Gas paid a record $5.3 million auction premium for a 1 Sep transit, on top of the normal toll (about $455,000 laden).", "source": "Maritime Executive; GoShips" },
+    { "date": "2026-09", "text": "From 3 Sep, LNG and LPG carriers share the first group in the daily slot auction as drought limits transits.", "source": "Panama Canal Authority via Maritime Executive" },
+    { "date": "2026", "text": "The Cape of Good Hope took about 43% of US to Asia LPG voyages.", "source": "Hellenic Shipping News" }
+  ],
+  "other": [
+    { "text": "Asian petchem: propane dehydrogenation (PDH) plants in China set much of Asia's marginal demand; their margins decide run rates.", "source": "Industry reporting" },
+    { "text": "Trade policy: Chinese tariffs on US LPG redirect US cargoes to Japan, Korea and India and pull Canadian West Coast supply into China.", "source": "Industry reporting" },
+    { "text": "Outages: Gulf export docks run near capacity, so a terminal or fractionator outage backs propane into Mont Belvieu storage.", "source": "RBN Energy; OPIS" },
+    { "text": "Canadian West Coast capacity: AltaGas and Vopak took FID on the REEF expansion (about 65,000 bbl/d, early 2030).", "source": "AltaGas, 8 Dec 2026" }
+  ]
+}

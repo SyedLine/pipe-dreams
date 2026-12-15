@@ -94,6 +94,8 @@ export default function NglDrawer({ d, inputs, defaults, setInputs }: Props) {
           <p className="mt-1 text-[12px] leading-snug text-muted">{ASSUME}. Hover a value for its basis.</p>
         </div>
         <Slider label="Freight US Gulf to Japan" value={inputs.freight_usgc_japan_usd_t} min={40} max={450} step={1} format={usdT} onChange={set('freight_usgc_japan_usd_t')} defaultValue={defaults.freight_usgc_japan_usd_t} source={tip('freight_usgc_japan_usd_t')} />
+        <Slider label="Panama Canal toll" value={inputs.panama_toll_usd_t} min={0} max={30} step={0.5} format={usdT} onChange={set('panama_toll_usd_t')} defaultValue={defaults.panama_toll_usd_t} source={tip('panama_toll_usd_t')} />
+        <Slider label="Panama slot-auction premium" value={inputs.panama_auction_usd_t} min={0} max={130} step={1} format={usdT} onChange={set('panama_auction_usd_t')} defaultValue={defaults.panama_auction_usd_t} source={tip('panama_auction_usd_t')} />
         <Slider label="Freight Prince Rupert to Japan" value={inputs.freight_prince_rupert_japan_usd_t} min={15} max={250} step={1} format={usdT} onChange={set('freight_prince_rupert_japan_usd_t')} defaultValue={defaults.freight_prince_rupert_japan_usd_t} source={tip('freight_prince_rupert_japan_usd_t')} />
         <Slider label="US Gulf terminal fee" value={inputs.us_terminal_fee_cpg} min={0} max={50} step={0.5} format={cg} onChange={set('us_terminal_fee_cpg')} defaultValue={defaults.us_terminal_fee_cpg} source={tip('us_terminal_fee_cpg')} />
         <Slider label="Canadian terminal fee" value={inputs.ca_terminal_fee_cpg} min={0} max={40} step={0.5} format={cg} onChange={set('ca_terminal_fee_cpg')} defaultValue={defaults.ca_terminal_fee_cpg} source={tip('ca_terminal_fee_cpg')} />

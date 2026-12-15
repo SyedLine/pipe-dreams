@@ -1,7 +1,7 @@
 """Shared conversions and the Gulf vs West Coast propane export arb.
 
 Route A, US Gulf Coast to Japan (netback at Mont Belvieu):
-    netback_A = Asian price - US terminal fee - freight (USGC to Japan)
+    netback_A = Asian price - US terminal fee - freight (USGC to Japan) - Panama toll - Panama slot premium
     spread_A  = netback_A - Mont Belvieu spot            (positive = arb open)
 Route B, Canadian West Coast to Japan (netback at the Edmonton hub):
     netback_B = Asian price - freight (Prince Rupert to Japan) - Canadian terminal fee - rail (Edmonton to coast)
@@ -41,7 +41,8 @@ def defaults() -> dict:
 def arb(cp_usd_t: float, belvieu_cpg: float, p: dict) -> dict:
     asia = t_to_bbl(cp_usd_t + p["asian_premium_usd_t"])
     belvieu = cpg_to_bbl(belvieu_cpg)
-    a_net = asia - cpg_to_bbl(p["us_terminal_fee_cpg"]) - t_to_bbl(p["freight_usgc_japan_usd_t"])
+    a_net = (asia - cpg_to_bbl(p["us_terminal_fee_cpg"]) - t_to_bbl(p["freight_usgc_japan_usd_t"])
+             - t_to_bbl(p["panama_toll_usd_t"] + p["panama_auction_usd_t"]))
     b_net = (asia - t_to_bbl(p["freight_prince_rupert_japan_usd_t"]) - cpg_to_bbl(p["ca_terminal_fee_cpg"])
              - p["rail_edmonton_coast_usd_bbl"])
     conway = belvieu + cpg_to_bbl(p["conway_vs_belvieu_cpg"])

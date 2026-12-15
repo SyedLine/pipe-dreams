@@ -16,8 +16,8 @@ export default function BalanceTab({ d, theme }: { d: NglData; theme: Theme }) {
 
   const series: Series[] = [
     { key: 'avg', label: '5-year average', color: c.muted, dash: '2 4', width: 1.5, points: p.band.map((b) => [b.week, b.avg]) },
-    { key: 'loose', label: 'Loose (mild)', color: c.loose, dash: '5 4', points: p.projection.loose.map((x) => [x.week, x.value]) },
-    { key: 'tight', label: 'Tight (cold)', color: c.tight, dash: '5 4', points: p.projection.tight.map((x) => [x.week, x.value]) },
+    { key: 'loose', label: 'Loose (mild, exports −5%)', color: c.loose, dash: '5 4', points: p.projection.loose.map((x) => [x.week, x.value]) },
+    { key: 'tight', label: 'Tight (cold, exports +5%)', color: c.tight, dash: '5 4', points: p.projection.tight.map((x) => [x.week, x.value]) },
     { key: 'base', label: 'Base projection', color: c.accent, dash: '5 4', points: p.projection.base.map((x) => [x.week, x.value]) },
     { key: 'cur', label: `${p.season} season`, color: c.accent, width: 2.5, points: p.current.map((x) => [x.week, x.value]) },
   ]
@@ -52,15 +52,15 @@ export default function BalanceTab({ d, theme }: { d: NglData; theme: Theme }) {
           }
           units="Million barrels, week ending Friday"
           asOf={fmtDate(p.as_of)}
-          source={`U.S. EIA Weekly Petroleum Status Report (series WPRSTUS1 and weekly supply flows). Band: ${p.band_seasons} seasons. Projection: author's model (see Method).`}
+          source={`U.S. EIA Weekly Petroleum Status Report (series WPRSTUS1 and weekly supply flows). Band: ${p.band_seasons} seasons. Weather: NOAA CPC degree days for propane-heating households. Projection: author's model (see Method).`}
           footer={
             <div className="mt-3 space-y-3">
               <Legend
                 items={[
                   { label: `${p.season} season`, color: c.accent },
                   { label: 'Base projection', color: c.accent, dash: '5 4' },
-                  { label: 'Tight (cold)', color: c.tight, dash: '5 4' },
-                  { label: 'Loose (mild)', color: c.loose, dash: '5 4' },
+                  { label: 'Tight (cold, exports +5%)', color: c.tight, dash: '5 4' },
+                  { label: 'Loose (mild, exports −5%)', color: c.loose, dash: '5 4' },
                   { label: '5-year average', color: c.muted, dash: '2 4' },
                   { label: '5-year range', color: c.band, box: true },
                 ]}
@@ -78,7 +78,10 @@ export default function BalanceTab({ d, theme }: { d: NglData; theme: Theme }) {
                   <tbody className="divide-y divide-line">
                     {(['tight', 'base', 'loose'] as const).map((k) => (
                       <tr key={k}>
-                        <td className="py-1.5 text-muted">{k === 'base' ? 'Base' : k === 'tight' ? 'Tight (cold winter)' : 'Loose (mild winter)'}</td>
+                        <td className="py-1.5 text-muted">
+                          {k === 'base' ? 'Base (normal weather)' : k === 'tight' ? 'Tight' : 'Loose'}
+                          {k !== 'base' && <div className="text-[11px] text-subtle">{p.scenarios[k].label}</div>}
+                        </td>
                         <td className="num py-1.5 text-right text-fg">{eom[k].toFixed(1)}</td>
                         <td className="num py-1.5 text-right text-fg">{vs(eom[k])}</td>
                       </tr>

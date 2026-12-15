@@ -4,6 +4,7 @@ import type { Theme } from '../hooks'
 import { bbl, cpg, fmtDate, sbbl, type ArbResult, type NglData, type RouteResult } from './data'
 import NglMapView, { type Padding } from './NglMapView'
 import { PAL } from './palette'
+import { laneById } from '../lanes'
 import { NGL_ROUTES, ROUTE_GROUP_LABEL, type RouteGroup } from './routes'
 import { Markdown } from './text'
 
@@ -19,6 +20,7 @@ export default function NglMapTab({ d, theme, arb, isPhone }: Props) {
   const [hover, setHover] = useState<RouteGroup | null>(null)
   const [node, setNode] = useState<string | null>(null)
   const c = PAL[theme]
+  const railGrey = laneById['rail-usgc'].color[theme]
   const winner = arb.winner === 'west_coast' ? 'west' : 'gulf'
   const v = d.content.assumptions.voyage_days
   const padding: Padding = useMemo(
@@ -85,31 +87,34 @@ export default function NglMapTab({ d, theme, arb, isPhone }: Props) {
       {isPhone && !selected && !node && (
         <div className={`${floating} absolute bottom-9 left-3 flex items-center gap-3 px-2.5 py-1.5 text-[11px] text-muted`}>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-[3px] w-4 rounded" style={{ background: westWins ? c.west : c.gulf }} />
-            Winning route
+            <span className="inline-block h-[3px] w-4 rounded" style={{ background: c.west }} />
+            West Coast
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-[3px] w-4 rounded bg-line-strong" />
-            Losing
+            <span className="inline-block h-[3px] w-4 rounded" style={{ background: c.gulf }} />
+            US Gulf
           </span>
-          <span>Tap a route</span>
+          <span>Glow = winner</span>
         </div>
       )}
       {!isPhone && (
         <div className={`${floating} absolute bottom-3 left-3 px-3 py-2 text-[11.5px] text-muted md:bottom-4 md:left-4`}>
-          <div className="flex items-center gap-2">
-            <span className="inline-block h-[3px] w-5 rounded" style={{ background: westWins ? c.west : c.gulf, boxShadow: `0 0 6px ${westWins ? c.west : c.gulf}` }} />
-            Winning export route
-          </div>
-          <div className="mt-1 flex items-center gap-2">
-            <span className="inline-block h-[3px] w-5 rounded bg-line-strong" />
-            Losing route (muted)
-          </div>
-          <div className="mt-1 flex items-center gap-2">
-            <span className="inline-block h-[3px] w-5 rounded" style={{ background: 'repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 6px)' }} />
-            Marine (dotted), rail with ties
-          </div>
-          <div className="mt-1 text-[11px] text-subtle">Uniform widths: no public route volumes. Tap a route or a dot.</div>
+          {(
+            [
+              ['west', 'Canadian West Coast to Asia', c.west],
+              ['gulf', 'US Gulf to Asia (Panama; dashed: Cape)', c.gulf],
+              ['domestic', 'Domestic flows (rail to Conway)', railGrey],
+            ] as const
+          ).map(([g, label, col]) => (
+            <div key={g} className="mt-1 flex items-center gap-2 first:mt-0">
+              <span
+                className="inline-block h-[3px] w-5 rounded"
+                style={{ background: col, boxShadow: g === winner ? `0 0 6px ${col}` : undefined }}
+              />
+              <span className={g === winner ? 'font-semibold text-fg' : ''}>{label}{g === winner ? ' · wins' : ''}</span>
+            </div>
+          ))}
+          <div className="mt-1.5 text-[11px] text-subtle">Solid pipe · ties rail · dotted tanker. Uniform widths: no public route volumes.</div>
         </div>
       )}
 

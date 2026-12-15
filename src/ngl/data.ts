@@ -29,12 +29,29 @@ export interface Projection {
   band: { week: number; min: number; max: number; avg: number }[]
   current: { week: number; date: string; value: number }[]
   projection: Record<'base' | 'tight' | 'loose', { week: number; date: string; value: number }[]>
-  scenarios: Record<'base' | 'tight' | 'loose', Record<string, number>>
+  scenarios: {
+    base: { label: string }
+    tight: { label: string; hdd_ratio: number; exports_pct: number; weather_mmb: number; exports_mmb: number }
+    loose: { label: string; hdd_ratio: number; exports_pct: number; weather_mmb: number; exports_mmb: number }
+  }
+  weather: {
+    b_kbd_per_hdd: number
+    trend_kbd_per_year: number
+    r2: number
+    n: number
+    seasons: string
+    normal_seasons: string
+    season_to_date: { from: string | null; to: string | null; hdd: number; normal: number; pct_vs_normal: number | null }
+    rest_of_winter_normal_hdd: number
+    weekly: { week: number; date: string; hdd: number; normal: number }[]
+    normal_rest: { week: number; normal: number }[]
+    winters: { season: string; ratio: number }[]
+  }
   end_of_march: { date: string; five_year_avg_mmb: number | null; base: number; tight: number; loose: number }
   anomaly_decay: number
   backtest: { season: string; start: string; start_stocks_mmb: number; projected_mmb: number; actual_mmb: number; error_mmb: number }[]
   backtest_mean_abs_error_mmb: number | null
-  method_comparison: Record<'anomaly' | 'ratio' | 'naive', { label: string; runs: number; mae_mmb: number; bias_mmb: number }>
+  method_comparison: Record<'anomaly' | 'ratio' | 'naive' | 'hindsight_weather', { label: string; runs: number; mae_mmb: number; bias_mmb: number }>
   retrieved_at: string
 }
 export interface Exports {
@@ -48,6 +65,8 @@ export interface Exports {
 export interface ArbParams {
   asian_premium_usd_t: number
   freight_usgc_japan_usd_t: number
+  panama_toll_usd_t: number
+  panama_auction_usd_t: number
   freight_prince_rupert_japan_usd_t: number
   us_terminal_fee_cpg: number
   ca_terminal_fee_cpg: number
@@ -98,6 +117,31 @@ export interface Meta {
   built_at: string
   sources: Record<string, { ok: boolean; updated_at: string | null; error?: string }>
 }
+export interface Fact {
+  date?: string
+  text: string
+  source: string
+}
+export interface Drivers {
+  retrieved_at: string
+  crop_drying: {
+    harvest: { season: string; start: string; end: string; change_mmb: number }[]
+    prior_avg_change_mmb: number | null
+    band: { week: number; min: number; max: number; avg: number }[]
+    current: { week: number; date: string; value: number }[]
+    season_start: string
+    source: string
+  }
+  mideast: { monthly: { month: string; cp_usd_t?: number; belvieu_usd_t?: number; premium_usd_t: number | null }[]; source: string }
+  canada: {
+    gas_last: { month: string; bcfd: number; yoy_pct: number | null }
+    propane_last: { month: string; kbd: number; yoy_pct: number | null }
+    gas: { month: string; bcfd: number }[]
+    propane: { month: string; canada_kbd: number; alberta_kbd: number }[]
+    source: string
+  }
+  facts: { mideast: Fact[]; panama: Fact[]; other: Fact[] }
+}
 export interface NglData {
   weekly: Weekly
   prices: Prices
@@ -106,6 +150,7 @@ export interface NglData {
   arb: ArbFile
   content: Content
   meta: Meta
+  drivers: Drivers
 }
 
 const BASE = `${import.meta.env.BASE_URL}ngl-data/`
@@ -115,7 +160,7 @@ async function get<T>(f: string): Promise<T> {
   return r.json()
 }
 export async function loadNgl(): Promise<NglData> {
-  const [weekly, prices, projection, exports, arb, content, meta] = await Promise.all([
+  const [weekly, prices, projection, exports, arb, content, meta, drivers] = await Promise.all([
     get<Weekly>('propane_weekly.json'),
     get<Prices>('propane_prices.json'),
     get<Projection>('propane_projection.json'),
@@ -123,8 +168,9 @@ export async function loadNgl(): Promise<NglData> {
     get<ArbFile>('arb.json'),
     get<Content>('content.json'),
     get<Meta>('meta.json'),
+    get<Drivers>('drivers.json'),
   ])
-  return { weekly, prices, projection, exports, arb, content, meta }
+  return { weekly, prices, projection, exports, arb, content, meta, drivers }
 }
 
 // ── Conversions (one place; mirrored in ngl/scripts/arb.py) ──────────────────
@@ -168,6 +214,7 @@ export function computeArb(i: ArbInputs): ArbResult {
     { label: 'Asian price (CP + premium)', usdBbl: asia },
     { label: 'US Gulf terminal fee', usdBbl: -cpgToBbl(i.us_terminal_fee_cpg) },
     { label: 'Freight USGC to Japan', usdBbl: -tToBbl(i.freight_usgc_japan_usd_t) },
+    { label: 'Panama Canal toll + slot', usdBbl: -tToBbl(i.panama_toll_usd_t + i.panama_auction_usd_t) },
   ]
   const westLegs: Leg[] = [
     { label: 'Asian price (CP + premium)', usdBbl: asia },

@@ -8,14 +8,13 @@
    "anomaly_decay_label": "How fast today's deviation from the 5-year flow pattern fades each week (0.8 = about a 3-week half-life)",
    "tight": {
     "exports_pct": 5,
-    "product_supplied_pct": 10,
-    "label": "Cold winter: demand 10% above base; exports 5% above (Gulf docks run near capacity, so exports have less room to rise)"
+    "label": "Cold winter: the coldest rest-of-winter of the last 10 (NOAA degree days for propane-heating households) and exports 5% above base"
    },
    "loose": {
     "exports_pct": -5,
-    "product_supplied_pct": -10,
-    "label": "Mild winter: demand 10% below base; exports 5% below"
-   }
+    "label": "Mild winter: the mildest rest-of-winter of the last 10 and exports 5% below base"
+   },
+   "weather_note": "Demand sensitivity to weather from a regression of weekly product supplied on degree days (Oct to Mar, last 5 winters). Exports are capped near Gulf dock capacity, so they move only 5%."
   },
   "conversions": {
    "gal_per_bbl": 42,
@@ -29,10 +28,24 @@
    },
    "freight_usgc_japan_usd_t": {
     "value": 311,
-    "label": "VLGC Houston to Chiba via Panama",
+    "label": "VLGC Houston to Chiba via Panama, freight only (benchmark quoted before canal tolls)",
     "source": "OPIS Houston-Chiba $311/t on 19 Nov 2026, as reported by RBN Energy",
     "source_url": "https://rbnenergy.com/daily-posts/analyst-insight/propane-and-butane-vlgc-freight-rates-still-soaring",
     "as_of": "2026-11-19"
+   },
+   "panama_toll_usd_t": {
+    "value": 10.3,
+    "label": "Panama Canal toll for a laden VLGC, per tonne (about $455,100 per transit over a 44,000 t cargo)",
+    "source": "GoShips analysis of the Sep 2026 VLGC transit (normal laden toll plus services, separate from the freight benchmark)",
+    "source_url": "https://www.gosships.com/p/why-bid-a-record-53-million-to-cross",
+    "as_of": "2026-08"
+   },
+   "panama_auction_usd_t": {
+    "value": 0,
+    "label": "Panama slot-auction premium per tonne (0 = booked slot; a record $5.3M bid is about $120/t)",
+    "source": "Panama Canal Authority auction results via Maritime Executive and OPIS: median about $55,000 (Oct 2025 to Feb 2026), $4M in April 2026, record $5.3M on 1 Sep 2026",
+    "source_url": "https://maritime-executive.com/article/korean-lpg-carrier-sets-record-with-5-3m-panama-canal-slot-auction",
+    "as_of": "2026-09"
    },
    "freight_prince_rupert_japan_usd_t": {
     "value": 125,

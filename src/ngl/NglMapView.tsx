@@ -5,6 +5,7 @@ import type { ExpressionSpecification } from '@maplibre/maplibre-gl-style-spec'
 import type { FeatureCollection, LineString, Point } from 'geojson'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { smooth } from '../geo'
+import { laneById } from '../lanes'
 import type { Theme } from '../hooks'
 import type { NglNode } from './data'
 import { PAL } from './palette'
@@ -56,7 +57,7 @@ function routeFeatures(): FeatureCollection<LineString> {
     features: NGL_ROUTES.map((r) => ({
       type: 'Feature',
       properties: { id: r.id, group: r.group, mode: r.mode, alt: r.alt ? 1 : 0 },
-      geometry: { type: 'LineString', coordinates: r.mode === 'marine' ? smooth(r.path) : r.path },
+      geometry: { type: 'LineString', coordinates: smooth(r.path) },
     })),
   }
 }
@@ -88,19 +89,12 @@ export default function NglMapView({ theme, nodes, winner, active, world, paddin
     const c = PAL[theme]
     const ink = INK[theme]
     const g = ['get', 'group'] as ExpressionSpecification
-    // Winning export route in its colour with a glow; the losing route muted; domestic flows neutral.
-    const color: ExpressionSpecification = [
-      'match',
-      g,
-      'west',
-      winner === 'west' ? c.west : ink.muted,
-      'gulf',
-      winner === 'gulf' ? c.gulf : ink.muted,
-      theme === 'dark' ? '#8e8e93' : '#7a7a80',
-    ]
-    const focus = active ?? null
-    const opacity: ExpressionSpecification = focus ? ['case', ['==', g, focus], 1, 0.3] : ['match', g, 'domestic', 0.75, 0.95]
-    const width: ExpressionSpecification = ['case', ['==', g, focus ?? '-'], 3.4, ['==', g, winner], 2.8, 2]
+    // Same rules as the crude map: every route keeps its own colour, the winning export route glows,
+    // and a hovered or selected route stands out while the rest step back.
+    const rail = laneById['rail-usgc'].color[theme]
+    const color: ExpressionSpecification = ['match', g, 'west', c.west, 'gulf', c.gulf, rail]
+    const opacity: ExpressionSpecification = ['case', ['==', g, active ?? '-'], 1, active ? 0.4 : 0.95]
+    const width: ExpressionSpecification = ['case', ['==', g, active ?? '-'], 3.6, ['==', g, winner], 2.8, 2]
     for (const id of ['r-rail', 'r-pipe', 'r-marine', 'r-alt']) {
       map.setPaintProperty(id, 'line-color', color)
       map.setPaintProperty(id, 'line-opacity', opacity)
@@ -120,7 +114,7 @@ export default function NglMapView({ theme, nodes, winner, active, world, paddin
     map.addSource('routes', { type: 'geojson', data: routeFeatures() })
     map.addSource('nodes', { type: 'geojson', data: nodeFeatures(latest.current.nodes) })
     const base = { source: 'routes', type: 'line' as const, layout: { 'line-cap': 'round' as const, 'line-join': 'round' as const } }
-    map.addLayer({ ...base, id: 'r-glow', paint: { 'line-width': 9, 'line-blur': 6, 'line-opacity': 0.45 } })
+    map.addLayer({ ...base, id: 'r-glow', paint: { 'line-width': 10, 'line-blur': 8, 'line-opacity': 0.35 } })
     map.addLayer({ ...base, id: 'r-pipe', filter: ['==', ['get', 'mode'], 'pipe'] })
     map.addLayer({ ...base, id: 'r-rail', filter: ['==', ['get', 'mode'], 'rail'] })
     // Railroad cross-ties, as on the crude map
@@ -129,17 +123,17 @@ export default function NglMapView({ theme, nodes, winner, active, world, paddin
       type: 'line',
       id: 'r-ties',
       filter: ['==', ['get', 'mode'], 'rail'],
-      layout: { 'line-cap': 'butt' },
-      paint: { 'line-width': 7, 'line-dasharray': [0.25, 2.2] },
+      layout: { 'line-cap': 'butt', 'line-join': 'round' },
+      paint: { 'line-width': 7, 'line-dasharray': [0.18, 1.6] },
     })
-    map.addLayer({ ...base, id: 'r-marine', filter: ['all', ['==', ['get', 'mode'], 'marine'], ['==', ['get', 'alt'], 0]], paint: { 'line-dasharray': [0.6, 1.8] } })
-    map.addLayer({ source: 'routes', type: 'line', id: 'r-alt', filter: ['==', ['get', 'alt'], 1], layout: { 'line-cap': 'butt' }, paint: { 'line-dasharray': [3, 2.5] } })
-    map.addLayer({ source: 'routes', type: 'line', id: 'r-hit', paint: { 'line-width': 16, 'line-opacity': 0 } })
+    map.addLayer({ source: 'routes', type: 'line', id: 'r-marine', filter: ['all', ['==', ['get', 'mode'], 'marine'], ['==', ['get', 'alt'], 0]], layout: { 'line-cap': 'butt', 'line-join': 'round' }, paint: { 'line-dasharray': [0.6, 1.8] } })
+    map.addLayer({ source: 'routes', type: 'line', id: 'r-alt', filter: ['==', ['get', 'alt'], 1], layout: { 'line-cap': 'butt', 'line-join': 'round' }, paint: { 'line-dasharray': [2, 2] } })
+    map.addLayer({ source: 'routes', type: 'line', id: 'r-hit', paint: { 'line-color': '#000', 'line-width': 18, 'line-opacity': 0 } })
     map.addLayer({
       id: 'n-circle',
       type: 'circle',
       source: 'nodes',
-      paint: { 'circle-radius': ['match', ['get', 'kind'], 'demand', 5, 'p66', 5.5, 4.5], 'circle-stroke-width': 2 },
+      paint: { 'circle-radius': ['match', ['get', 'kind'], 'p66', 4.5, 'hub', 4.5, 3.2], 'circle-stroke-width': 1.5 },
     })
     map.addLayer({
       id: 'n-label',

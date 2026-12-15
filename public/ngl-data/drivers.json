@@ -1,0 +1,1102 @@
+{
+ "source": "Derived from EIA, Saudi Aramco CP, Statistics Canada; facts hand-curated with sources",
+ "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
+ "retrieved_at": "2026-12-15T17:43:13Z",
+ "units": "see each block",
+ "crop_drying": {
+  "harvest": [
+   {
+    "season": "2021/22",
+    "start": "2021-09-03",
+    "end": "2021-11-26",
+    "change_mmb": 1.24
+   },
+   {
+    "season": "2022/23",
+    "start": "2022-09-02",
+    "end": "2022-11-25",
+    "change_mmb": 4.3
+   },
+   {
+    "season": "2023/24",
+    "start": "2023-09-01",
+    "end": "2023-11-24",
+    "change_mmb": 1.49
+   },
+   {
+    "season": "2024/25",
+    "start": "2024-09-06",
+    "end": "2024-11-29",
+    "change_mmb": 0.3
+   },
+   {
+    "season": "2025/26",
+    "start": "2025-09-05",
+    "end": "2025-11-28",
+    "change_mmb": 1.58
+   },
+   {
+    "season": "2026/27",
+    "start": "2026-09-04",
+    "end": "2026-11-27",
+    "change_mmb": -2.63
+   }
+  ],
+  "prior_avg_change_mmb": 1.78,
+  "band": [
+   {
+    "week": 0,
+    "min": 8.72,
+    "max": 12.49,
+    "avg": 10.25
+   },
+   {
+    "week": 1,
+    "min": 9.05,
+    "max": 12.54,
+    "avg": 10.57
+   },
+   {
+    "week": 2,
+    "min": 8.67,
+    "max": 13.38,
+    "avg": 10.91
+   },
+   {
+    "week": 3,
+    "min": 8.77,
+    "max": 13.96,
+    "avg": 11.11
+   },
+   {
+    "week": 4,
+    "min": 9.22,
+    "max": 14.79,
+    "avg": 11.6
+   },
+   {
+    "week": 5,
+    "min": 9.38,
+    "max": 15.68,
+    "avg": 12.27
+   },
+   {
+    "week": 6,
+    "min": 9.87,
+    "max": 16.83,
+    "avg": 13.01
+   },
+   {
+    "week": 7,
+    "min": 10.98,
+    "max": 17.99,
+    "avg": 14.0
+   },
+   {
+    "week": 8,
+    "min": 11.69,
+    "max": 19.44,
+    "avg": 14.92
+   },
+   {
+    "week": 9,
+    "min": 13.12,
+    "max": 20.14,
+    "avg": 16.08
+   },
+   {
+    "week": 10,
+    "min": 14.27,
+    "max": 20.93,
+    "avg": 16.93
+   },
+   {
+    "week": 11,
+    "min": 15.29,
+    "max": 22.3,
+    "avg": 18.09
+   },
+   {
+    "week": 12,
+    "min": 16.22,
+    "max": 23.36,
+    "avg": 19.17
+   },
+   {
+    "week": 13,
+    "min": 16.74,
+    "max": 23.43,
+    "avg": 19.94
+   },
+   {
+    "week": 14,
+    "min": 17.46,
+    "max": 23.56,
+    "avg": 20.7
+   },
+   {
+    "week": 15,
+    "min": 18.03,
+    "max": 23.73,
+    "avg": 21.07
+   },
+   {
+    "week": 16,
+    "min": 18.65,
+    "max": 24.48,
+    "avg": 21.61
+   },
+   {
+    "week": 17,
+    "min": 19.34,
+    "max": 24.12,
+    "avg": 22.04
+   },
+   {
+    "week": 18,
+    "min": 19.91,
+    "max": 24.65,
+    "avg": 22.39
+   },
+   {
+    "week": 19,
+    "min": 20.75,
+    "max": 25.42,
+    "avg": 22.99
+   },
+   {
+    "week": 20,
+    "min": 21.02,
+    "max": 26.04,
+    "avg": 23.62
+   },
+   {
+    "week": 21,
+    "min": 21.51,
+    "max": 25.96,
+    "avg": 24.27
+   },
+   {
+    "week": 22,
+    "min": 22.08,
+    "max": 26.67,
+    "avg": 24.91
+   },
+   {
+    "week": 23,
+    "min": 22.8,
+    "max": 26.97,
+    "avg": 25.37
+   },
+   {
+    "week": 24,
+    "min": 23.55,
+    "max": 27.53,
+    "avg": 25.82
+   },
+   {
+    "week": 25,
+    "min": 24.35,
+    "max": 28.04,
+    "avg": 26.29
+   },
+   {
+    "week": 26,
+    "min": 24.46,
+    "max": 28.29,
+    "avg": 26.52
+   },
+   {
+    "week": 27,
+    "min": 24.81,
+    "max": 28.71,
+    "avg": 26.63
+   },
+   {
+    "week": 28,
+    "min": 24.58,
+    "max": 28.53,
+    "avg": 26.61
+   },
+   {
+    "week": 29,
+    "min": 24.71,
+    "max": 28.7,
+    "avg": 26.75
+   },
+   {
+    "week": 30,
+    "min": 24.47,
+    "max": 28.9,
+    "avg": 26.68
+   },
+   {
+    "week": 31,
+    "min": 25.09,
+    "max": 28.77,
+    "avg": 26.8
+   },
+   {
+    "week": 32,
+    "min": 24.86,
+    "max": 28.62,
+    "avg": 26.71
+   },
+   {
+    "week": 33,
+    "min": 24.81,
+    "max": 27.71,
+    "avg": 26.56
+   },
+   {
+    "week": 34,
+    "min": 24.39,
+    "max": 27.91,
+    "avg": 26.49
+   },
+   {
+    "week": 35,
+    "min": 23.7,
+    "max": 28.7,
+    "avg": 26.34
+   },
+   {
+    "week": 36,
+    "min": 23.25,
+    "max": 28.53,
+    "avg": 25.66
+   },
+   {
+    "week": 37,
+    "min": 22.08,
+    "max": 25.77,
+    "avg": 23.59
+   },
+   {
+    "week": 38,
+    "min": 21.84,
+    "max": 24.44,
+    "avg": 22.89
+   },
+   {
+    "week": 39,
+    "min": 21.09,
+    "max": 23.74,
+    "avg": 22.34
+   },
+   {
+    "week": 40,
+    "min": 20.32,
+    "max": 22.68,
+    "avg": 21.33
+   },
+   {
+    "week": 41,
+    "min": 18.14,
+    "max": 22.29,
+    "avg": 20.0
+   },
+   {
+    "week": 42,
+    "min": 16.16,
+    "max": 21.4,
+    "avg": 18.23
+   },
+   {
+    "week": 43,
+    "min": 14.97,
+    "max": 20.94,
+    "avg": 16.81
+   },
+   {
+    "week": 44,
+    "min": 13.91,
+    "max": 19.65,
+    "avg": 15.67
+   },
+   {
+    "week": 45,
+    "min": 12.55,
+    "max": 17.87,
+    "avg": 14.4
+   },
+   {
+    "week": 46,
+    "min": 11.12,
+    "max": 17.08,
+    "avg": 13.43
+   },
+   {
+    "week": 47,
+    "min": 10.41,
+    "max": 15.84,
+    "avg": 12.64
+   },
+   {
+    "week": 48,
+    "min": 9.04,
+    "max": 13.88,
+    "avg": 11.81
+   },
+   {
+    "week": 49,
+    "min": 8.71,
+    "max": 14.01,
+    "avg": 11.58
+   },
+   {
+    "week": 50,
+    "min": 8.68,
+    "max": 14.52,
+    "avg": 11.64
+   },
+   {
+    "week": 51,
+    "min": 8.73,
+    "max": 14.58,
+    "avg": 11.56
+   },
+   {
+    "week": 52,
+    "min": 11.82,
+    "max": 11.82,
+    "avg": 11.82
+   }
+  ],
+  "current": [
+   {
+    "week": 0,
+    "date": "2026-04-03",
+    "value": 14.95
+   },
+   {
+    "week": 1,
+    "date": "2026-04-10",
+    "value": 14.74
+   },
+   {
+    "week": 2,
+    "date": "2026-04-17",
+    "value": 15.03
+   },
+   {
+    "week": 3,
+    "date": "2026-04-24",
+    "value": 15.58
+   },
+   {
+    "week": 4,
+    "date": "2026-05-01",
+    "value": 16.24
+   },
+   {
+    "week": 5,
+    "date": "2026-05-08",
+    "value": 17.33
+   },
+   {
+    "week": 6,
+    "date": "2026-05-15",
+    "value": 17.74
+   },
+   {
+    "week": 7,
+    "date": "2026-05-22",
+    "value": 18.3
+   },
+   {
+    "week": 8,
+    "date": "2026-05-29",
+    "value": 18.77
+   },
+   {
+    "week": 9,
+    "date": "2026-06-05",
+    "value": 19.46
+   },
+   {
+    "week": 10,
+    "date": "2026-06-12",
+    "value": 20.17
+   },
+   {
+    "week": 11,
+    "date": "2026-06-19",
+    "value": 20.7
+   },
+   {
+    "week": 12,
+    "date": "2026-06-26",
+    "value": 21.42
+   },
+   {
+    "week": 13,
+    "date": "2026-07-03",
+    "value": 22.07
+   },
+   {
+    "week": 14,
+    "date": "2026-07-10",
+    "value": 22.93
+   },
+   {
+    "week": 15,
+    "date": "2026-07-17",
+    "value": 23.52
+   },
+   {
+    "week": 16,
+    "date": "2026-07-24",
+    "value": 24.03
+   },
+   {
+    "week": 17,
+    "date": "2026-07-31",
+    "value": 24.63
+   },
+   {
+    "week": 18,
+    "date": "2026-08-07",
+    "value": 25.01
+   },
+   {
+    "week": 19,
+    "date": "2026-08-14",
+    "value": 26.15
+   },
+   {
+    "week": 20,
+    "date": "2026-08-21",
+    "value": 26.64
+   },
+   {
+    "week": 21,
+    "date": "2026-08-28",
+    "value": 26.18
+   },
+   {
+    "week": 22,
+    "date": "2026-09-04",
+    "value": 26.56
+   },
+   {
+    "week": 23,
+    "date": "2026-09-11",
+    "value": 26.26
+   },
+   {
+    "week": 24,
+    "date": "2026-09-18",
+    "value": 26.09
+   },
+   {
+    "week": 25,
+    "date": "2026-09-25",
+    "value": 25.64
+   },
+   {
+    "week": 26,
+    "date": "2026-10-02",
+    "value": 25.68
+   },
+   {
+    "week": 27,
+    "date": "2026-10-09",
+    "value": 25.68
+   },
+   {
+    "week": 28,
+    "date": "2026-10-16",
+    "value": 26.08
+   },
+   {
+    "week": 29,
+    "date": "2026-10-23",
+    "value": 25.21
+   },
+   {
+    "week": 30,
+    "date": "2026-10-30",
+    "value": 25.1
+   },
+   {
+    "week": 31,
+    "date": "2026-11-06",
+    "value": 24.6
+   },
+   {
+    "week": 32,
+    "date": "2026-11-13",
+    "value": 25.09
+   },
+   {
+    "week": 33,
+    "date": "2026-11-20",
+    "value": 24.59
+   },
+   {
+    "week": 34,
+    "date": "2026-11-27",
+    "value": 23.93
+   },
+   {
+    "week": 35,
+    "date": "2026-12-04",
+    "value": 23.52
+   }
+  ],
+  "season_start": "2026-04-03",
+  "source": "U.S. EIA Weekly Petroleum Status Report, Midwest (PADD 2) propane/propylene stocks (WPRSTP21)"
+ },
+ "mideast": {
+  "monthly": [
+   {
+    "month": "2025-01",
+    "cp_usd_t": 625.0,
+    "belvieu_usd_t": 469.4,
+    "premium_usd_t": 155.6
+   },
+   {
+    "month": "2025-02",
+    "cp_usd_t": 635.0,
+    "belvieu_usd_t": 481.8,
+    "premium_usd_t": 153.2
+   },
+   {
+    "month": "2025-03",
+    "cp_usd_t": 615.0,
+    "belvieu_usd_t": 453.3,
+    "premium_usd_t": 161.7
+   },
+   {
+    "month": "2025-04",
+    "cp_usd_t": 615.0,
+    "belvieu_usd_t": 440.6,
+    "premium_usd_t": 174.4
+   },
+   {
+    "month": "2025-05",
+    "cp_usd_t": 610.0,
+    "belvieu_usd_t": 388.6,
+    "premium_usd_t": 221.4
+   },
+   {
+    "month": "2025-06",
+    "cp_usd_t": 600.0,
+    "belvieu_usd_t": 393.9,
+    "premium_usd_t": 206.1
+   },
+   {
+    "month": "2025-07",
+    "cp_usd_t": 575.0,
+    "belvieu_usd_t": 370.5,
+    "premium_usd_t": 204.5
+   },
+   {
+    "month": "2025-08",
+    "cp_usd_t": 520.0,
+    "belvieu_usd_t": 348.8,
+    "premium_usd_t": 171.2
+   },
+   {
+    "month": "2025-09",
+    "cp_usd_t": 520.0,
+    "belvieu_usd_t": 358.5,
+    "premium_usd_t": 161.5
+   },
+   {
+    "month": "2025-10",
+    "cp_usd_t": 495.0,
+    "belvieu_usd_t": 332.4,
+    "premium_usd_t": 162.6
+   },
+   {
+    "month": "2025-11",
+    "cp_usd_t": 475.0,
+    "belvieu_usd_t": 314.9,
+    "premium_usd_t": 160.1
+   },
+   {
+    "month": "2025-12",
+    "cp_usd_t": 495.0,
+    "belvieu_usd_t": 336.3,
+    "premium_usd_t": 158.7
+   },
+   {
+    "month": "2026-01",
+    "cp_usd_t": 525.0,
+    "belvieu_usd_t": 323.8,
+    "premium_usd_t": 201.2
+   },
+   {
+    "month": "2026-02",
+    "cp_usd_t": 545.0,
+    "belvieu_usd_t": 319.8,
+    "premium_usd_t": 225.2
+   },
+   {
+    "month": "2026-03",
+    "cp_usd_t": 545.0,
+    "belvieu_usd_t": 378.7,
+    "premium_usd_t": 166.3
+   },
+   {
+    "month": "2026-04",
+    "cp_usd_t": 750.0,
+    "belvieu_usd_t": 398.8,
+    "premium_usd_t": 351.2
+   },
+   {
+    "month": "2026-05",
+    "cp_usd_t": 750.0,
+    "belvieu_usd_t": 432.2,
+    "premium_usd_t": 317.8
+   },
+   {
+    "month": "2026-06",
+    "premium_usd_t": null
+   },
+   {
+    "month": "2026-07",
+    "premium_usd_t": null
+   },
+   {
+    "month": "2026-08",
+    "cp_usd_t": 620.0,
+    "belvieu_usd_t": 358.5,
+    "premium_usd_t": 261.5
+   },
+   {
+    "month": "2026-09",
+    "cp_usd_t": 625.0,
+    "belvieu_usd_t": 441.6,
+    "premium_usd_t": 183.4
+   },
+   {
+    "month": "2026-10",
+    "cp_usd_t": 680.0,
+    "belvieu_usd_t": 553.5,
+    "premium_usd_t": 126.5
+   },
+   {
+    "month": "2026-11",
+    "cp_usd_t": 720.0,
+    "belvieu_usd_t": 550.1,
+    "premium_usd_t": 169.9
+   },
+   {
+    "month": "2026-12",
+    "cp_usd_t": 730.0,
+    "belvieu_usd_t": 512.5,
+    "premium_usd_t": 217.5
+   }
+  ],
+  "source": "Saudi Aramco propane CP (public announcements) minus EIA Mont Belvieu monthly average converted at 12.4 bbl/t"
+ },
+ "canada": {
+  "gas_last": {
+   "month": "2026-09",
+   "bcfd": 20.06,
+   "yoy_pct": 8.4
+  },
+  "propane_last": {
+   "month": "2026-09",
+   "kbd": 276.7,
+   "yoy_pct": -4.8
+  },
+  "gas": [
+   {
+    "month": "2023-10",
+    "bcfd": 18.56
+   },
+   {
+    "month": "2023-11",
+    "bcfd": 19.08
+   },
+   {
+    "month": "2023-12",
+    "bcfd": 19.44
+   },
+   {
+    "month": "2024-01",
+    "bcfd": 18.78
+   },
+   {
+    "month": "2024-02",
+    "bcfd": 19.43
+   },
+   {
+    "month": "2024-03",
+    "bcfd": 19.13
+   },
+   {
+    "month": "2024-04",
+    "bcfd": 18.9
+   },
+   {
+    "month": "2024-05",
+    "bcfd": 18.24
+   },
+   {
+    "month": "2024-06",
+    "bcfd": 18.42
+   },
+   {
+    "month": "2024-07",
+    "bcfd": 18.0
+   },
+   {
+    "month": "2024-08",
+    "bcfd": 18.56
+   },
+   {
+    "month": "2024-09",
+    "bcfd": 17.76
+   },
+   {
+    "month": "2024-10",
+    "bcfd": 18.88
+   },
+   {
+    "month": "2024-11",
+    "bcfd": 19.92
+   },
+   {
+    "month": "2024-12",
+    "bcfd": 19.96
+   },
+   {
+    "month": "2025-01",
+    "bcfd": 19.91
+   },
+   {
+    "month": "2025-02",
+    "bcfd": 19.62
+   },
+   {
+    "month": "2025-03",
+    "bcfd": 19.91
+   },
+   {
+    "month": "2025-04",
+    "bcfd": 19.33
+   },
+   {
+    "month": "2025-05",
+    "bcfd": 19.32
+   },
+   {
+    "month": "2025-06",
+    "bcfd": 18.64
+   },
+   {
+    "month": "2025-07",
+    "bcfd": 19.21
+   },
+   {
+    "month": "2025-08",
+    "bcfd": 18.82
+   },
+   {
+    "month": "2025-09",
+    "bcfd": 18.5
+   },
+   {
+    "month": "2025-10",
+    "bcfd": 19.49
+   },
+   {
+    "month": "2025-11",
+    "bcfd": 20.64
+   },
+   {
+    "month": "2025-12",
+    "bcfd": 20.37
+   },
+   {
+    "month": "2026-01",
+    "bcfd": 21.18
+   },
+   {
+    "month": "2026-02",
+    "bcfd": 21.37
+   },
+   {
+    "month": "2026-03",
+    "bcfd": 21.01
+   },
+   {
+    "month": "2026-04",
+    "bcfd": 20.63
+   },
+   {
+    "month": "2026-05",
+    "bcfd": 19.67
+   },
+   {
+    "month": "2026-06",
+    "bcfd": 20.1
+   },
+   {
+    "month": "2026-07",
+    "bcfd": 20.01
+   },
+   {
+    "month": "2026-08",
+    "bcfd": 20.24
+   },
+   {
+    "month": "2026-09",
+    "bcfd": 20.06
+   }
+  ],
+  "propane": [
+   {
+    "month": "2023-10",
+    "canada_kbd": 318.3,
+    "alberta_kbd": 208.4
+   },
+   {
+    "month": "2023-11",
+    "canada_kbd": 319.8,
+    "alberta_kbd": 209.4
+   },
+   {
+    "month": "2023-12",
+    "canada_kbd": 328.8,
+    "alberta_kbd": 215.7
+   },
+   {
+    "month": "2024-01",
+    "canada_kbd": 309.6,
+    "alberta_kbd": 205.8
+   },
+   {
+    "month": "2024-02",
+    "canada_kbd": 333.9,
+    "alberta_kbd": 212.6
+   },
+   {
+    "month": "2024-03",
+    "canada_kbd": 319.8,
+    "alberta_kbd": 204.3
+   },
+   {
+    "month": "2024-04",
+    "canada_kbd": 316.5,
+    "alberta_kbd": 202.4
+   },
+   {
+    "month": "2024-05",
+    "canada_kbd": 291.7,
+    "alberta_kbd": 189.4
+   },
+   {
+    "month": "2024-06",
+    "canada_kbd": 319.1,
+    "alberta_kbd": 205.2
+   },
+   {
+    "month": "2024-07",
+    "canada_kbd": 304.2,
+    "alberta_kbd": 189.9
+   },
+   {
+    "month": "2024-08",
+    "canada_kbd": 309.4,
+    "alberta_kbd": 200.4
+   },
+   {
+    "month": "2024-09",
+    "canada_kbd": 278.0,
+    "alberta_kbd": 165.0
+   },
+   {
+    "month": "2024-10",
+    "canada_kbd": 312.7,
+    "alberta_kbd": 208.7
+   },
+   {
+    "month": "2024-11",
+    "canada_kbd": 345.9,
+    "alberta_kbd": 220.7
+   },
+   {
+    "month": "2024-12",
+    "canada_kbd": 350.5,
+    "alberta_kbd": 223.7
+   },
+   {
+    "month": "2025-01",
+    "canada_kbd": 353.3,
+    "alberta_kbd": 234.8
+   },
+   {
+    "month": "2025-02",
+    "canada_kbd": 350.3,
+    "alberta_kbd": 225.7
+   },
+   {
+    "month": "2025-03",
+    "canada_kbd": 354.5,
+    "alberta_kbd": 230.5
+   },
+   {
+    "month": "2025-04",
+    "canada_kbd": 340.5,
+    "alberta_kbd": 230.6
+   },
+   {
+    "month": "2025-05",
+    "canada_kbd": 324.8,
+    "alberta_kbd": 205.8
+   },
+   {
+    "month": "2025-06",
+    "canada_kbd": 312.6,
+    "alberta_kbd": 198.2
+   },
+   {
+    "month": "2025-07",
+    "canada_kbd": 347.1,
+    "alberta_kbd": 230.6
+   },
+   {
+    "month": "2025-08",
+    "canada_kbd": 337.0,
+    "alberta_kbd": 229.6
+   },
+   {
+    "month": "2025-09",
+    "canada_kbd": 290.7,
+    "alberta_kbd": 212.8
+   },
+   {
+    "month": "2025-10",
+    "canada_kbd": 322.5,
+    "alberta_kbd": 208.1
+   },
+   {
+    "month": "2025-11",
+    "canada_kbd": 374.4,
+    "alberta_kbd": 243.9
+   },
+   {
+    "month": "2025-12",
+    "canada_kbd": 352.4,
+    "alberta_kbd": 234.8
+   },
+   {
+    "month": "2026-01",
+    "canada_kbd": 360.6,
+    "alberta_kbd": 242.9
+   },
+   {
+    "month": "2026-02",
+    "canada_kbd": 365.7,
+    "alberta_kbd": 246.7
+   },
+   {
+    "month": "2026-03",
+    "canada_kbd": 354.6,
+    "alberta_kbd": 242.8
+   },
+   {
+    "month": "2026-04",
+    "canada_kbd": 343.9,
+    "alberta_kbd": 230.1
+   },
+   {
+    "month": "2026-05",
+    "canada_kbd": 319.9,
+    "alberta_kbd": 211.9
+   },
+   {
+    "month": "2026-06",
+    "canada_kbd": 348.4,
+    "alberta_kbd": 235.0
+   },
+   {
+    "month": "2026-07",
+    "canada_kbd": 336.9,
+    "alberta_kbd": 229.9
+   },
+   {
+    "month": "2026-08",
+    "canada_kbd": 319.7,
+    "alberta_kbd": 212.5
+   },
+   {
+    "month": "2026-09",
+    "canada_kbd": 276.7,
+    "alberta_kbd": 169.5
+   }
+  ],
+  "source": "Statistics Canada, tables 25-10-0086-01 (marketable natural gas production) and 25-10-0036-01 (propane from gas processing plants)"
+ },
+ "facts": {
+  "note": "Hand-curated. Each fact is a public report with its date. Review monthly.",
+  "mideast": [
+   {
+    "date": "2026-03",
+    "text": "Argus Far East Index propane rose 18.3% ($175/t) in one session after attacks on Gulf oil and gas facilities.",
+    "source": "Argus International LPG, 19 Mar 2026"
+   },
+   {
+    "date": "2026-04",
+    "text": "Saudi Aramco raised the April propane CP by $205/t (38%) to $750/t.",
+    "source": "Argaam, Aramco CP announcement"
+   },
+   {
+    "date": "2026-05",
+    "text": "US Gulf to Japan VLGC freight hit a record $305 to $307.5/t as Asian buyers replaced lost Middle East cargoes with US supply.",
+    "source": "Argus; RBN Energy"
+   },
+   {
+    "date": "2026-11",
+    "text": "Houston to Chiba freight was still about $311/t on 19 Nov (OPIS), against a 2025 average of $119/t (Clarksons).",
+    "source": "RBN Energy; Splash247"
+   }
+  ],
+  "panama": [
+   {
+    "date": "2026-04",
+    "text": "Wanhua paid $4 million for a VLGC transit slot, about $90/t on a 44,000 t cargo.",
+    "source": "OPIS"
+   },
+   {
+    "date": "2026-09",
+    "text": "SK Gas paid a record $5.3 million auction premium for a 1 Sep transit, on top of the normal toll (about $455,000 laden).",
+    "source": "Maritime Executive; GoShips"
+   },
+   {
+    "date": "2026-09",
+    "text": "From 3 Sep, LNG and LPG carriers share the first group in the daily slot auction as drought limits transits.",
+    "source": "Panama Canal Authority via Maritime Executive"
+   },
+   {
+    "date": "2026",
+    "text": "The Cape of Good Hope took about 43% of US to Asia LPG voyages.",
+    "source": "Hellenic Shipping News"
+   }
+  ],
+  "other": [
+   {
+    "text": "Asian petchem: propane dehydrogenation (PDH) plants in China set much of Asia's marginal demand; their margins decide run rates.",
+    "source": "Industry reporting"
+   },
+   {
+    "text": "Trade policy: Chinese tariffs on US LPG redirect US cargoes to Japan, Korea and India and pull Canadian West Coast supply into China.",
+    "source": "Industry reporting"
+   },
+   {
+    "text": "Outages: Gulf export docks run near capacity, so a terminal or fractionator outage backs propane into Mont Belvieu storage.",
+    "source": "RBN Energy; OPIS"
+   },
+   {
+    "text": "Canadian West Coast capacity: AltaGas and Vopak took FID on the REEF expansion (about 65,000 bbl/d, early 2030).",
+    "source": "AltaGas, 8 Dec 2026"
+   }
+  ]
+ }
+}

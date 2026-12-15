@@ -29,6 +29,9 @@ The weekly GitHub Action (`.github/workflows/ngl-refresh.yml`) runs the same bui
 | Canadian propane exports by mode and destination | CER Commodity Statistics (NGL reports 178 and 179, Propane) | The app has no stable file URL; `cer_exports.py` submits the same form a browser does and parses the Excel. m³ converted at 6.2898 bbl/m³ |
 | Saudi Aramco propane CP | Public announcements as reported (Argaam, Argus and others) | `saudi_cp.csv`, one source per month. Jun and Jul 2026 are PENDING: reports conflict |
 | VLGC freight USGC to Japan | OPIS and Baltic via RBN Energy and Alupetra; Clarksons 2025 average via Splash247 | `freight_usgc_japan.csv`; gaps interpolated and flagged |
+| Heating degree days | NOAA CPC daily degree days weighted by households heating with bottled/tank LP gas (`BottledTankLPGas.Heating.txt`, CONUS) | Summed to EIA weeks; normal = 10-year average; drives the weather scenarios |
+| Canadian gas and propane production | Statistics Canada 25-10-0086-01 (marketable gas) and 25-10-0036-01 (propane from gas plants) | Monthly, WDS API, no key; BC propane is not published |
+| Panama Canal costs | GoShips (normal laden toll ~$455k), Panama Canal Authority auctions via Maritime Executive / OPIS | The Houston to Chiba freight benchmark is treated as quoted before tolls |
 | Terminal fees, rail, Conway spread | OPIS, RBN Energy, AltaGas RIPET presentation (GPAC 2019), Hedge Solutions | Illustrative assumptions with basis and date in `assumptions.json` |
 
 No Argus, OPIS, Platts or Baltic paid data is used directly; only figures those firms published or that others reported publicly.
@@ -39,7 +42,9 @@ Season = April to March, indexed by week. Each week until 31 March:
 
 `stocks(t+1) = stocks(t) + 7 × (production + imports − exports − product supplied)`
 
-Each future flow = its 5-year average for that season week + today's deviation from normal (last 4 weeks vs the 5-year average for the same 4 weeks), fading by 20% a week. Tight / Loose: exports ±5%, product supplied ±10% (`assumptions.json`; exports have less room to rise because Gulf docks run near capacity).
+Each future flow = its 5-year average for that season week + today's deviation from normal (last 4 weeks vs the 5-year average for the same 4 weeks), fading by 20% a week.
+
+Weather: weekly product supplied regressed on NOAA degree days for propane-heating households (Oct to Mar, last 5 winters, 2-week averages, linear trend): about 3.2 kb/d per extra weekly degree day, R² 0.58. Tight / Loose = the coldest / mildest rest-of-winter of the last 10 (+5% / −7% degree days) and exports ±5%. At end of March, weather moves stocks about −3 / +5 MMbbl and exports about ∓10: trade matters more than weather. Told the actual weather in hindsight, the back-test error only falls from 7.4 to 7.1 MMbbl.
 
 Back-test (5 winters × 4 start dates, early Nov/Dec/Jan/Feb, data available at the time):
 
@@ -49,7 +54,7 @@ Back-test (5 winters × 4 start dates, early Nov/Dec/Jan/Feb, data available at 
 | Naive: start stocks + 5-year average draw | 7.5 MMbbl |
 | Spec first draft: last 4 weeks × seasonal ratio | 12.4 MMbbl |
 
-From early December in the last three winters: 2023/24 +9.0, 2024/25 +8.9, 2025/26 −17.5 MMbbl. The 2025/26 miss was demand: product supplied ran ~177 kb/d below its 5-year pattern (mild winter) while production and exports both ran ~400 kb/d above theirs.
+From early December in the last three winters: 2023/24 +9.0, 2024/25 +8.9, 2025/26 −17.5 MMbbl. The 2025/26 miss was demand but not weather: product supplied ran ~177 kb/d below its 5-year pattern with near-normal degree days, while production and exports both ran ~400 kb/d above theirs. The regression's trend term (about −63 kb/d a year) says winter demand is sliding.
 
 ## Checks done (Dec 2026)
 
@@ -57,9 +62,9 @@ From early December in the last three winters: 2023/24 +9.0, 2024/25 +8.9, 2025/
 2. **5-year band, by hand, season week 35 (early December).** Stocks in that week: 2021/22 73,272; 2022/23 89,678; 2023/24 95,925; 2024/25 93,053; 2025/26 101,770 kb. Min 73.27, max 101.77, average 453,698 / 5 = 90.74 MMbbl. `propane_projection.json` band for week 35: 73.27 / 101.77 / 90.74. Match. Latest 100.44 − 90.74 = +9.70 MMbbl above average.
 3. **One arb, by hand** (defaults on 14 Dec 2026: CP Dec 2026 $730/t, Mont Belvieu 96.4 ¢/gal on 8 Dec).
    - Asian price: 730 / 12.4 = **$58.87/bbl**
-   - Route A (US Gulf): terminal 10 ¢/gal × 0.42 = $4.20; freight 311 / 12.4 = $25.08; netback 58.87 − 4.20 − 25.08 = **$29.59**. Mont Belvieu 96.4 × 0.42 = $40.49. Spread 29.59 − 40.49 = **−$10.90/bbl**.
+   - Route A (US Gulf): terminal 10 ¢/gal × 0.42 = $4.20; freight 311 / 12.4 = $25.08; Panama toll 10.3 / 12.4 = $0.83 (slot premium 0); netback 58.87 − 4.20 − 25.08 − 0.83 = **$28.76**. Mont Belvieu 96.4 × 0.42 = $40.49. Spread 28.76 − 40.49 = **−$11.73/bbl**.
    - Route B (West Coast): freight 125 / 12.4 = $10.08; terminal 15 × 0.42 = $6.30; rail $4.75; netback 58.87 − 10.08 − 6.30 − 4.75 = **$37.74**. Conway 40.49 − 9.3 × 0.42 = 40.49 − 3.91 = $36.58; less rail to Conway $7.50 = $29.08. Spread 37.74 − 29.08 = **+$8.66/bbl**.
-   - West Coast wins by 8.66 − (−10.90) = **$19.56/bbl** (46.6 ¢/gal). The site shows the same figures.
+   - West Coast wins by 8.66 − (−11.73) = **$20.39/bbl** (48.5 ¢/gal). The site shows the same figures.
 4. Site served locally: both desks open, `#crude` and `#ngl` deep links land on the right desk, no console errors, phone width (390 × 844) checked.
 5. Crude desk unchanged apart from the Crude | NGL toggle and the two-desk subtitle.
 6. No API key in any committed file (checked with a search for the key value and for `api_key=`).

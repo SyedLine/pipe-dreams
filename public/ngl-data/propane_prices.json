@@ -1,7 +1,7 @@
 {
  "source": "U.S. Energy Information Administration, spot prices: Mont Belvieu, TX propane FOB",
  "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
- "retrieved_at": "2026-12-15T00:26:35Z",
+ "retrieved_at": "2026-12-15T17:42:53Z",
  "units": "US cents per gallon",
  "id": "EER_EPLLPA_PF4_Y44MB_DPG",
  "as_of": "2026-12-08",
