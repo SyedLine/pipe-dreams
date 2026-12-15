@@ -1,0 +1,96 @@
+{
+  "note": "Illustrative assumptions, adjust. Every value is editable on the site.",
+  "projection": {
+    "anomaly_decay": 0.8,
+    "anomaly_decay_label": "How fast today's deviation from the 5-year flow pattern fades each week (0.8 = about a 3-week half-life)",
+    "tight": {
+      "exports_pct": 5,
+      "product_supplied_pct": 10,
+      "label": "Cold winter: demand 10% above base; exports 5% above (Gulf docks run near capacity, so exports have less room to rise)"
+    },
+    "loose": {
+      "exports_pct": -5,
+      "product_supplied_pct": -10,
+      "label": "Mild winter: demand 10% below base; exports 5% below"
+    }
+  },
+  "conversions": {
+    "gal_per_bbl": 42,
+    "bbl_per_tonne_propane": 12.4,
+    "label": "1 bbl = 42 US gal; propane 1 tonne = 12.4 bbl (spec factor). c/gal x 0.42 = $/bbl."
+  },
+  "arb": {
+    "asian_premium_usd_t": {
+      "value": 0,
+      "label": "Delivered Japan premium over Saudi CP. CP is an FOB Gulf contract price used as a public proxy for the Far East Index; set a premium to reflect delivered pricing."
+    },
+    "freight_usgc_japan_usd_t": {
+      "value": 311,
+      "label": "VLGC Houston to Chiba via Panama",
+      "source": "OPIS Houston-Chiba $311/t on 19 Nov 2026, as reported by RBN Energy",
+      "source_url": "https://rbnenergy.com/daily-posts/analyst-insight/propane-and-butane-vlgc-freight-rates-still-soaring",
+      "as_of": "2026-11-19"
+    },
+    "freight_prince_rupert_japan_usd_t": {
+      "value": 125,
+      "label": "VLGC Prince Rupert to Chiba, set at 0.4x the US Gulf rate",
+      "source": "Ratio from the AltaGas RIPET cost breakdown (ocean ~4 c/gal from Prince Rupert vs ~10 c/gal from the US Gulf; 10 vs 25 days), applied to the current Gulf rate",
+      "source_url": "https://gpacanada.com/wp-content/uploads/2019/10/J._Fisher_Ridley_Island_.pdf",
+      "as_of": "2026-11-19"
+    },
+    "us_terminal_fee_cpg": {
+      "value": 10,
+      "label": "US Gulf export terminal fee",
+      "source": "OPIS: term deals ~5-7.5 c/gal for 2026; spot fees spiked to 30-44 c/gal in March 2026 (RBN)",
+      "source_url": "https://www.opis.com/blog/2026-preview-tariffs-new-export-capacity-weaken-gulf-coast-fob-propane-prices/",
+      "as_of": "2026-03"
+    },
+    "ca_terminal_fee_cpg": {
+      "value": 15,
+      "label": "Canadian West Coast terminal fee (RIPET-type)",
+      "source": "AltaGas RIPET presentation, terminal ~15 c/gal",
+      "source_url": "https://gpacanada.com/wp-content/uploads/2019/10/J._Fisher_Ridley_Island_.pdf",
+      "as_of": "2019-10"
+    },
+    "rail_edmonton_coast_usd_bbl": {
+      "value": 4.75,
+      "label": "Rail Edmonton hub to Prince Rupert",
+      "source": "AltaGas RIPET presentation, rail ~11 c/gal (2019), lifted slightly for cost inflation",
+      "source_url": "https://gpacanada.com/wp-content/uploads/2019/10/J._Fisher_Ridley_Island_.pdf",
+      "as_of": "2019-10"
+    },
+    "rail_edmonton_conway_usd_bbl": {
+      "value": 7.5,
+      "label": "Rail Edmonton hub to Conway, KS",
+      "source": "Author estimate; the Edmonton discount to Conway has historically run 12-27 c/gal (CER, LP Gas), which brackets the rail cost",
+      "source_url": "https://www.cer-rec.gc.ca/en/data-analysis/energy-markets/market-snapshots/2020/market-snapshot-rail-is-main-way-transport-canadian-propane-markets.html",
+      "as_of": "2023-01"
+    },
+    "conway_vs_belvieu_cpg": {
+      "value": -9.3,
+      "label": "Conway propane vs Mont Belvieu (no free Conway series; used to price the Route B domestic alternative)",
+      "source": "Hedge Solutions daily spot table, 3 Nov 2026: Belvieu $1.1981, Conway $1.1050",
+      "source_url": "https://www.hedgesolutions.com/customer-resources/_files/_pdfs/propane-spot.pdf",
+      "as_of": "2026-11-03"
+    }
+  },
+  "voyage_days": {
+    "label": "Illustrative assumptions: one-way laden voyage, days",
+    "prince_rupert_japan": {
+      "value": 10,
+      "source": "AltaGas RIPET presentation (10 days vs 25 from the US Gulf)"
+    },
+    "ferndale_japan": {
+      "value": 11,
+      "source": "Author estimate (about 4,300 nm at 16 kn)"
+    },
+    "usgc_japan_panama": {
+      "value": 25,
+      "source": "AltaGas RIPET presentation"
+    },
+    "usgc_japan_cape": {
+      "value": 45,
+      "source": "Author estimate (about 16,000 nm via the Cape of Good Hope at 15 kn)"
+    }
+  }
+}

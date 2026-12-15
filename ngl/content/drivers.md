@@ -1,0 +1,8 @@
+- **Weather.** Heating degree days drive US residential and commercial propane demand from November to March. A cold January can pull stocks down several million barrels faster than normal.
+- **Crop drying.** A wet, late corn harvest raises Midwest propane demand in October and November and tightens Conway before winter starts.
+- **Panama Canal.** Draft limits, transit auctions and congestion lengthen US Gulf to Asia voyages, push some cargoes via the Cape of Good Hope and lift VLGC freight.
+- **Asian petchem demand.** Propane dehydrogenation (PDH) plants in China set much of Asia's marginal propane demand. PDH margins decide how hard they run.
+- **Trade policy.** Chinese tariffs on US LPG redirect US cargoes to Japan, Korea and India and pull Canadian West Coast and Middle East supply into China.
+- **Middle East supply.** Disruption around the Strait of Hormuz removes Gulf LPG from Asia, lifts Saudi CP and freight, and raises the call on North American exports.
+- **Terminal and fractionator outages.** Gulf Coast export docks run near capacity, so a terminal or fractionator outage backs propane up into Mont Belvieu storage.
+- **Canadian gas production.** Montney gas growth sets Canadian propane supply. West Coast terminal expansions (RIPET, REEF) decide how much reaches Asia instead of rail to the US.

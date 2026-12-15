@@ -1,0 +1,1280 @@
+{
+ "source": "Canada Energy Regulator, Commodity Statistics: NGL export volume by transport mode and by destination (Propane)",
+ "source_url": "https://apps.cer-rec.gc.ca/CommodityStatistics/Statistics.aspx?language=english",
+ "retrieved_at": "2026-12-15T00:09:10Z",
+ "units": "thousand barrels per day (converted from m3 at 15 C; 6.2898 bbl/m3)",
+ "as_of": "2026-10",
+ "by_mode": [
+  {
+   "month": "2021-01",
+   "rail": 176.4,
+   "pipeline": 18.8,
+   "truck": 13.0,
+   "marine": 55.5,
+   "total": 263.7
+  },
+  {
+   "month": "2021-02",
+   "rail": 190.6,
+   "pipeline": 11.6,
+   "truck": 17.2,
+   "marine": 40.4,
+   "total": 259.8
+  },
+  {
+   "month": "2021-03",
+   "rail": 173.9,
+   "pipeline": 11.7,
+   "truck": 9.8,
+   "marine": 73.7,
+   "total": 269.1
+  },
+  {
+   "month": "2021-04",
+   "rail": 102.1,
+   "pipeline": 23.0,
+   "truck": 5.7,
+   "marine": 44.8,
+   "total": 175.6
+  },
+  {
+   "month": "2021-05",
+   "rail": 75.9,
+   "pipeline": 12.7,
+   "truck": 4.8,
+   "marine": 40.0,
+   "total": 133.4
+  },
+  {
+   "month": "2021-06",
+   "rail": 75.0,
+   "pipeline": 12.1,
+   "truck": 5.3,
+   "marine": 70.4,
+   "total": 162.8
+  },
+  {
+   "month": "2021-07",
+   "rail": 85.3,
+   "pipeline": 3.2,
+   "truck": 5.4,
+   "marine": 46.0,
+   "total": 139.9
+  },
+  {
+   "month": "2021-08",
+   "rail": 97.6,
+   "pipeline": 7.3,
+   "truck": 4.9,
+   "marine": 79.1,
+   "total": 188.9
+  },
+  {
+   "month": "2021-09",
+   "rail": 103.6,
+   "pipeline": 4.9,
+   "truck": 5.4,
+   "marine": 57.5,
+   "total": 171.4
+  },
+  {
+   "month": "2021-10",
+   "rail": 122.8,
+   "pipeline": 0.2,
+   "truck": 6.4,
+   "marine": 59.3,
+   "total": 188.7
+  },
+  {
+   "month": "2021-11",
+   "rail": 162.6,
+   "pipeline": 0.3,
+   "truck": 6.4,
+   "marine": 71.0,
+   "total": 240.3
+  },
+  {
+   "month": "2021-12",
+   "rail": 171.0,
+   "pipeline": 1.6,
+   "truck": 8.9,
+   "marine": 72.6,
+   "total": 254.1
+  },
+  {
+   "month": "2022-01",
+   "rail": 178.8,
+   "pipeline": 1.6,
+   "truck": 10.0,
+   "marine": 60.4,
+   "total": 250.8
+  },
+  {
+   "month": "2022-02",
+   "rail": 176.8,
+   "pipeline": 14.4,
+   "truck": 7.5,
+   "marine": 72.0,
+   "total": 270.7
+  },
+  {
+   "month": "2022-03",
+   "rail": 127.1,
+   "pipeline": 8.5,
+   "truck": 7.2,
+   "marine": 73.9,
+   "total": 216.7
+  },
+  {
+   "month": "2022-04",
+   "rail": 72.7,
+   "pipeline": 17.2,
+   "truck": 4.2,
+   "marine": 45.2,
+   "total": 139.3
+  },
+  {
+   "month": "2022-05",
+   "rail": 62.3,
+   "pipeline": 15.8,
+   "truck": 3.3,
+   "marine": 84.0,
+   "total": 165.4
+  },
+  {
+   "month": "2022-06",
+   "rail": 73.2,
+   "pipeline": 18.7,
+   "truck": 2.4,
+   "marine": 48.4,
+   "total": 142.7
+  },
+  {
+   "month": "2022-07",
+   "rail": 70.5,
+   "pipeline": 23.8,
+   "truck": 2.1,
+   "marine": 73.0,
+   "total": 169.4
+  },
+  {
+   "month": "2022-08",
+   "rail": 71.1,
+   "pipeline": 17.7,
+   "truck": 2.6,
+   "marine": 76.7,
+   "total": 168.1
+  },
+  {
+   "month": "2022-09",
+   "rail": 73.4,
+   "pipeline": 27.4,
+   "truck": 2.9,
+   "marine": 65.9,
+   "total": 169.6
+  },
+  {
+   "month": "2022-10",
+   "rail": 110.1,
+   "pipeline": 13.8,
+   "truck": 3.1,
+   "marine": 55.2,
+   "total": 182.2
+  },
+  {
+   "month": "2022-11",
+   "rail": 134.6,
+   "pipeline": 9.7,
+   "truck": 4.9,
+   "marine": 55.9,
+   "total": 205.1
+  },
+  {
+   "month": "2022-12",
+   "rail": 151.4,
+   "pipeline": 0.9,
+   "truck": 7.0,
+   "marine": 87.9,
+   "total": 247.2
+  },
+  {
+   "month": "2023-01",
+   "rail": 196.9,
+   "pipeline": 1.7,
+   "truck": 8.2,
+   "marine": 56.2,
+   "total": 263.0
+  },
+  {
+   "month": "2023-02",
+   "rail": 162.3,
+   "pipeline": 0.8,
+   "truck": 8.3,
+   "marine": 92.6,
+   "total": 264.0
+  },
+  {
+   "month": "2023-03",
+   "rail": 125.7,
+   "pipeline": 7.5,
+   "truck": 5.4,
+   "marine": 74.7,
+   "total": 213.3
+  },
+  {
+   "month": "2023-04",
+   "rail": 66.2,
+   "pipeline": 10.8,
+   "truck": 2.5,
+   "marine": 95.7,
+   "total": 175.2
+  },
+  {
+   "month": "2023-05",
+   "rail": 60.5,
+   "pipeline": 11.3,
+   "truck": 3.2,
+   "marine": 85.2,
+   "total": 160.2
+  },
+  {
+   "month": "2023-06",
+   "rail": 71.1,
+   "pipeline": 16.7,
+   "truck": 2.3,
+   "marine": 70.9,
+   "total": 161.0
+  },
+  {
+   "month": "2023-07",
+   "rail": 54.6,
+   "pipeline": 16.2,
+   "truck": 2.4,
+   "marine": 91.1,
+   "total": 164.3
+  },
+  {
+   "month": "2023-08",
+   "rail": 61.2,
+   "pipeline": 20.5,
+   "truck": 2.6,
+   "marine": 91.3,
+   "total": 175.6
+  },
+  {
+   "month": "2023-09",
+   "rail": 64.1,
+   "pipeline": 20.0,
+   "truck": 2.5,
+   "marine": 95.5,
+   "total": 182.1
+  },
+  {
+   "month": "2023-10",
+   "rail": 93.0,
+   "pipeline": 6.2,
+   "truck": 2.9,
+   "marine": 74.0,
+   "total": 176.1
+  },
+  {
+   "month": "2023-11",
+   "rail": 134.4,
+   "pipeline": 4.9,
+   "truck": 5.7,
+   "marine": 91.2,
+   "total": 236.2
+  },
+  {
+   "month": "2023-12",
+   "rail": 151.0,
+   "pipeline": 2.4,
+   "truck": 8.2,
+   "marine": 70.0,
+   "total": 231.6
+  },
+  {
+   "month": "2024-01",
+   "rail": 151.0,
+   "pipeline": 6.0,
+   "truck": 10.0,
+   "marine": 92.6,
+   "total": 259.6
+  },
+  {
+   "month": "2024-02",
+   "rail": 161.8,
+   "pipeline": 13.0,
+   "truck": 7.6,
+   "marine": 80.0,
+   "total": 262.4
+  },
+  {
+   "month": "2024-03",
+   "rail": 121.4,
+   "pipeline": 12.6,
+   "truck": 6.1,
+   "marine": 103.4,
+   "total": 243.5
+  },
+  {
+   "month": "2024-04",
+   "rail": 77.8,
+   "pipeline": 20.5,
+   "truck": 4.3,
+   "marine": 97.9,
+   "total": 200.5
+  },
+  {
+   "month": "2024-05",
+   "rail": 66.7,
+   "pipeline": 23.3,
+   "truck": 2.8,
+   "marine": 93.5,
+   "total": 186.3
+  },
+  {
+   "month": "2024-06",
+   "rail": 72.2,
+   "pipeline": 31.2,
+   "truck": 3.6,
+   "marine": 98.1,
+   "total": 205.1
+  },
+  {
+   "month": "2024-07",
+   "rail": 73.0,
+   "pipeline": 16.9,
+   "truck": 4.4,
+   "marine": 71.0,
+   "total": 165.3
+  },
+  {
+   "month": "2024-08",
+   "rail": 70.1,
+   "pipeline": 24.7,
+   "truck": 5.8,
+   "marine": 74.5,
+   "total": 175.1
+  },
+  {
+   "month": "2024-09",
+   "rail": 87.2,
+   "pipeline": 25.5,
+   "truck": 4.5,
+   "marine": 115.1,
+   "total": 232.3
+  },
+  {
+   "month": "2024-10",
+   "rail": 112.1,
+   "pipeline": 6.3,
+   "truck": 7.3,
+   "marine": 93.8,
+   "total": 219.5
+  },
+  {
+   "month": "2024-11",
+   "rail": 146.3,
+   "pipeline": 1.0,
+   "truck": 9.4,
+   "marine": 88.0,
+   "total": 244.7
+  },
+  {
+   "month": "2024-12",
+   "rail": 147.0,
+   "pipeline": 4.0,
+   "truck": 10.9,
+   "marine": 110.3,
+   "total": 272.2
+  },
+  {
+   "month": "2025-01",
+   "rail": 180.8,
+   "pipeline": 12.5,
+   "truck": 15.0,
+   "marine": 92.7,
+   "total": 301.0
+  },
+  {
+   "month": "2025-02",
+   "rail": 166.9,
+   "pipeline": 7.5,
+   "truck": 14.4,
+   "marine": 97.8,
+   "total": 286.6
+  },
+  {
+   "month": "2025-03",
+   "rail": 117.1,
+   "pipeline": 4.7,
+   "truck": 9.5,
+   "marine": 87.4,
+   "total": 218.7
+  },
+  {
+   "month": "2025-04",
+   "rail": 88.4,
+   "pipeline": 17.4,
+   "truck": 7.4,
+   "marine": 100.3,
+   "total": 213.5
+  },
+  {
+   "month": "2025-05",
+   "rail": 73.8,
+   "pipeline": 27.5,
+   "truck": 9.3,
+   "marine": 88.3,
+   "total": 198.9
+  },
+  {
+   "month": "2025-06",
+   "rail": 69.2,
+   "pipeline": 32.5,
+   "truck": 6.2,
+   "marine": 111.0,
+   "total": 218.9
+  },
+  {
+   "month": "2025-07",
+   "rail": 67.9,
+   "pipeline": 27.1,
+   "truck": 6.6,
+   "marine": 97.8,
+   "total": 199.4
+  },
+  {
+   "month": "2025-08",
+   "rail": 73.5,
+   "pipeline": 20.4,
+   "truck": 6.2,
+   "marine": 84.2,
+   "total": 184.3
+  },
+  {
+   "month": "2025-09",
+   "rail": 80.3,
+   "pipeline": 13.7,
+   "truck": 6.8,
+   "marine": 100.1,
+   "total": 200.9
+  },
+  {
+   "month": "2025-10",
+   "rail": 93.6,
+   "pipeline": 8.6,
+   "truck": 9.1,
+   "marine": 106.1,
+   "total": 217.4
+  },
+  {
+   "month": "2025-11",
+   "rail": 117.7,
+   "pipeline": 11.3,
+   "truck": 10.0,
+   "marine": 112.6,
+   "total": 251.6
+  },
+  {
+   "month": "2025-12",
+   "rail": 140.9,
+   "pipeline": 8.3,
+   "truck": 12.9,
+   "marine": 92.6,
+   "total": 254.7
+  },
+  {
+   "month": "2026-01",
+   "rail": 157.8,
+   "pipeline": 16.6,
+   "truck": 12.5,
+   "marine": 86.2,
+   "total": 273.1
+  },
+  {
+   "month": "2026-02",
+   "rail": 166.0,
+   "pipeline": 14.6,
+   "truck": 12.8,
+   "marine": 115.9,
+   "total": 309.3
+  },
+  {
+   "month": "2026-03",
+   "rail": 107.0,
+   "pipeline": 18.8,
+   "truck": 8.3,
+   "marine": 117.8,
+   "total": 251.9
+  },
+  {
+   "month": "2026-04",
+   "rail": 68.9,
+   "pipeline": 26.1,
+   "truck": 7.9,
+   "marine": 93.0,
+   "total": 195.9
+  },
+  {
+   "month": "2026-05",
+   "rail": 70.6,
+   "pipeline": 26.4,
+   "truck": 7.0,
+   "marine": 99.3,
+   "total": 203.3
+  },
+  {
+   "month": "2026-06",
+   "rail": 69.9,
+   "pipeline": 17.2,
+   "truck": 8.2,
+   "marine": 92.4,
+   "total": 187.7
+  },
+  {
+   "month": "2026-07",
+   "rail": 79.3,
+   "pipeline": 23.8,
+   "truck": 7.4,
+   "marine": 114.1,
+   "total": 224.6
+  },
+  {
+   "month": "2026-08",
+   "rail": 74.7,
+   "pipeline": 21.5,
+   "truck": 5.3,
+   "marine": 94.5,
+   "total": 196.0
+  },
+  {
+   "month": "2026-09",
+   "rail": 70.4,
+   "pipeline": 16.2,
+   "truck": 8.1,
+   "marine": 113.3,
+   "total": 208.0
+  },
+  {
+   "month": "2026-10",
+   "rail": 97.8,
+   "pipeline": 12.6,
+   "truck": 7.4,
+   "marine": 75.1,
+   "total": 192.9
+  }
+ ],
+ "destination_columns": [
+  "PADD I",
+  "PADD II",
+  "PADD III",
+  "PADD IV",
+  "PADD V",
+  "Total U.S.",
+  "Total Non-USA"
+ ],
+ "by_destination": [
+  {
+   "month": "2021-01",
+   "PADD I": 50.31,
+   "PADD II": 74.49,
+   "PADD III": 8.24,
+   "PADD IV": 8.47,
+   "PADD V": 53.37,
+   "Total U.S.": 194.88,
+   "Total Non-USA": 68.8
+  },
+  {
+   "month": "2021-02",
+   "PADD I": 58.24,
+   "PADD II": 69.37,
+   "PADD III": 13.11,
+   "PADD IV": 9.47,
+   "PADD V": 55.67,
+   "Total U.S.": 205.86,
+   "Total Non-USA": 53.95
+  },
+  {
+   "month": "2021-03",
+   "PADD I": 46.68,
+   "PADD II": 50.97,
+   "PADD III": 13.92,
+   "PADD IV": 5.15,
+   "PADD V": 54.16,
+   "Total U.S.": 170.88,
+   "Total Non-USA": 98.26
+  },
+  {
+   "month": "2021-04",
+   "PADD I": 21.0,
+   "PADD II": 48.44,
+   "PADD III": 7.61,
+   "PADD IV": 3.43,
+   "PADD V": 43.87,
+   "Total U.S.": 124.35,
+   "Total Non-USA": 51.2
+  },
+  {
+   "month": "2021-05",
+   "PADD I": 17.72,
+   "PADD II": 27.04,
+   "PADD III": 8.47,
+   "PADD IV": 4.31,
+   "PADD V": 23.0,
+   "Total U.S.": 80.53,
+   "Total Non-USA": 52.86
+  },
+  {
+   "month": "2021-06",
+   "PADD I": 12.74,
+   "PADD II": 25.06,
+   "PADD III": 8.65,
+   "PADD IV": 6.46,
+   "PADD V": 25.09,
+   "Total U.S.": 78.0,
+   "Total Non-USA": 84.71
+  },
+  {
+   "month": "2021-07",
+   "PADD I": 12.58,
+   "PADD II": 29.93,
+   "PADD III": 6.62,
+   "PADD IV": 7.97,
+   "PADD V": 26.17,
+   "Total U.S.": 83.27,
+   "Total Non-USA": 56.63
+  },
+  {
+   "month": "2021-08",
+   "PADD I": 11.83,
+   "PADD II": 33.18,
+   "PADD III": 9.23,
+   "PADD IV": 8.91,
+   "PADD V": 37.23,
+   "Total U.S.": 100.38,
+   "Total Non-USA": 88.61
+  },
+  {
+   "month": "2021-09",
+   "PADD I": 15.85,
+   "PADD II": 33.85,
+   "PADD III": 9.57,
+   "PADD IV": 8.0,
+   "PADD V": 36.07,
+   "Total U.S.": 103.34,
+   "Total Non-USA": 68.05
+  },
+  {
+   "month": "2021-10",
+   "PADD I": 27.39,
+   "PADD II": 36.81,
+   "PADD III": 3.69,
+   "PADD IV": 6.15,
+   "PADD V": 43.29,
+   "Total U.S.": 117.33,
+   "Total Non-USA": 71.43
+  },
+  {
+   "month": "2021-11",
+   "PADD I": 42.81,
+   "PADD II": 53.59,
+   "PADD III": 4.09,
+   "PADD IV": 7.55,
+   "PADD V": 47.29,
+   "Total U.S.": 155.34,
+   "Total Non-USA": 85.06
+  },
+  {
+   "month": "2021-12",
+   "PADD I": 64.45,
+   "PADD II": 51.88,
+   "PADD III": 3.1,
+   "PADD IV": 5.83,
+   "PADD V": 48.44,
+   "Total U.S.": 173.71,
+   "Total Non-USA": 80.33
+  },
+  {
+   "month": "2022-01",
+   "PADD I": 66.47,
+   "PADD II": 56.53,
+   "PADD III": 4.16,
+   "PADD IV": 6.17,
+   "PADD V": 49.75,
+   "Total U.S.": 183.08,
+   "Total Non-USA": 67.74
+  },
+  {
+   "month": "2022-02",
+   "PADD I": 68.97,
+   "PADD II": 61.61,
+   "PADD III": 4.09,
+   "PADD IV": 5.83,
+   "PADD V": 48.26,
+   "Total U.S.": 188.77,
+   "Total Non-USA": 81.89
+  },
+  {
+   "month": "2022-03",
+   "PADD I": 39.04,
+   "PADD II": 37.6,
+   "PADD III": 5.73,
+   "PADD IV": 3.32,
+   "PADD V": 45.01,
+   "Total U.S.": 131.33,
+   "Total Non-USA": 85.49
+  },
+  {
+   "month": "2022-04",
+   "PADD I": 16.73,
+   "PADD II": 35.6,
+   "PADD III": 2.26,
+   "PADD IV": 4.56,
+   "PADD V": 26.34,
+   "Total U.S.": 85.49,
+   "Total Non-USA": 53.75
+  },
+  {
+   "month": "2022-05",
+   "PADD I": 14.46,
+   "PADD II": 31.4,
+   "PADD III": 1.45,
+   "PADD IV": 3.87,
+   "PADD V": 26.78,
+   "Total U.S.": 77.96,
+   "Total Non-USA": 87.41
+  },
+  {
+   "month": "2022-06",
+   "PADD I": 13.43,
+   "PADD II": 32.65,
+   "PADD III": 3.17,
+   "PADD IV": 7.4,
+   "PADD V": 33.75,
+   "Total U.S.": 90.4,
+   "Total Non-USA": 52.31
+  },
+  {
+   "month": "2022-07",
+   "PADD I": 11.03,
+   "PADD II": 36.3,
+   "PADD III": 4.62,
+   "PADD IV": 5.81,
+   "PADD V": 35.21,
+   "Total U.S.": 92.97,
+   "Total Non-USA": 76.39
+  },
+  {
+   "month": "2022-08",
+   "PADD I": 10.87,
+   "PADD II": 33.89,
+   "PADD III": 4.48,
+   "PADD IV": 6.26,
+   "PADD V": 34.55,
+   "Total U.S.": 90.05,
+   "Total Non-USA": 78.02
+  },
+  {
+   "month": "2022-09",
+   "PADD I": 13.08,
+   "PADD II": 47.82,
+   "PADD III": 3.05,
+   "PADD IV": 4.09,
+   "PADD V": 33.6,
+   "Total U.S.": 101.63,
+   "Total Non-USA": 67.98
+  },
+  {
+   "month": "2022-10",
+   "PADD I": 25.04,
+   "PADD II": 49.48,
+   "PADD III": 0.44,
+   "PADD IV": 5.26,
+   "PADD V": 46.74,
+   "Total U.S.": 126.96,
+   "Total Non-USA": 55.22
+  },
+  {
+   "month": "2022-11",
+   "PADD I": 39.03,
+   "PADD II": 50.93,
+   "PADD III": 0.61,
+   "PADD IV": 6.02,
+   "PADD V": 52.48,
+   "Total U.S.": 149.06,
+   "Total Non-USA": 55.94
+  },
+  {
+   "month": "2022-12",
+   "PADD I": 37.48,
+   "PADD II": 47.74,
+   "PADD III": 3.25,
+   "PADD IV": 9.55,
+   "PADD V": 61.27,
+   "Total U.S.": 159.29,
+   "Total Non-USA": 87.91
+  },
+  {
+   "month": "2023-01",
+   "PADD I": 49.32,
+   "PADD II": 67.88,
+   "PADD III": 1.23,
+   "PADD IV": 15.6,
+   "PADD V": 71.29,
+   "Total U.S.": 205.32,
+   "Total Non-USA": 57.69
+  },
+  {
+   "month": "2023-02",
+   "PADD I": 47.58,
+   "PADD II": 44.72,
+   "PADD III": 1.31,
+   "PADD IV": 11.17,
+   "PADD V": 62.01,
+   "Total U.S.": 166.78,
+   "Total Non-USA": 97.32
+  },
+  {
+   "month": "2023-03",
+   "PADD I": 34.71,
+   "PADD II": 28.04,
+   "PADD III": 4.1,
+   "PADD IV": 7.43,
+   "PADD V": 60.03,
+   "Total U.S.": 134.31,
+   "Total Non-USA": 79.02
+  },
+  {
+   "month": "2023-04",
+   "PADD I": 9.59,
+   "PADD II": 19.67,
+   "PADD III": 3.06,
+   "PADD IV": 9.75,
+   "PADD V": 36.4,
+   "Total U.S.": 78.46,
+   "Total Non-USA": 96.79
+  },
+  {
+   "month": "2023-05",
+   "PADD I": 7.94,
+   "PADD II": 20.86,
+   "PADD III": 3.57,
+   "PADD IV": 8.41,
+   "PADD V": 33.26,
+   "Total U.S.": 74.05,
+   "Total Non-USA": 86.13
+  },
+  {
+   "month": "2023-06",
+   "PADD I": 10.97,
+   "PADD II": 31.81,
+   "PADD III": 3.38,
+   "PADD IV": 15.6,
+   "PADD V": 28.32,
+   "Total U.S.": 90.08,
+   "Total Non-USA": 70.93
+  },
+  {
+   "month": "2023-07",
+   "PADD I": 9.17,
+   "PADD II": 25.23,
+   "PADD III": 2.76,
+   "PADD IV": 8.69,
+   "PADD V": 27.38,
+   "Total U.S.": 73.24,
+   "Total Non-USA": 91.05
+  },
+  {
+   "month": "2023-08",
+   "PADD I": 6.97,
+   "PADD II": 33.71,
+   "PADD III": 5.19,
+   "PADD IV": 5.82,
+   "PADD V": 32.52,
+   "Total U.S.": 84.2,
+   "Total Non-USA": 91.32
+  },
+  {
+   "month": "2023-09",
+   "PADD I": 9.4,
+   "PADD II": 33.79,
+   "PADD III": 4.99,
+   "PADD IV": 3.75,
+   "PADD V": 34.78,
+   "Total U.S.": 86.71,
+   "Total Non-USA": 95.52
+  },
+  {
+   "month": "2023-10",
+   "PADD I": 24.51,
+   "PADD II": 31.78,
+   "PADD III": 2.01,
+   "PADD IV": 5.07,
+   "PADD V": 38.69,
+   "Total U.S.": 102.07,
+   "Total Non-USA": 73.99
+  },
+  {
+   "month": "2023-11",
+   "PADD I": 39.73,
+   "PADD II": 40.66,
+   "PADD III": 2.09,
+   "PADD IV": 8.3,
+   "PADD V": 53.35,
+   "Total U.S.": 144.13,
+   "Total Non-USA": 92.17
+  },
+  {
+   "month": "2023-12",
+   "PADD I": 51.25,
+   "PADD II": 43.99,
+   "PADD III": 2.22,
+   "PADD IV": 10.62,
+   "PADD V": 51.75,
+   "Total U.S.": 159.82,
+   "Total Non-USA": 71.76
+  },
+  {
+   "month": "2024-01",
+   "PADD I": 54.43,
+   "PADD II": 46.19,
+   "PADD III": 3.2,
+   "PADD IV": 12.1,
+   "PADD V": 48.54,
+   "Total U.S.": 164.47,
+   "Total Non-USA": 95.13
+  },
+  {
+   "month": "2024-02",
+   "PADD I": 55.03,
+   "PADD II": 52.06,
+   "PADD III": 4.69,
+   "PADD IV": 11.43,
+   "PADD V": 51.57,
+   "Total U.S.": 174.79,
+   "Total Non-USA": 87.62
+  },
+  {
+   "month": "2024-03",
+   "PADD I": 35.03,
+   "PADD II": 47.25,
+   "PADD III": 5.42,
+   "PADD IV": 7.96,
+   "PADD V": 39.39,
+   "Total U.S.": 135.06,
+   "Total Non-USA": 108.53
+  },
+  {
+   "month": "2024-04",
+   "PADD I": 18.38,
+   "PADD II": 34.83,
+   "PADD III": 8.58,
+   "PADD IV": 3.51,
+   "PADD V": 35.9,
+   "Total U.S.": 101.21,
+   "Total Non-USA": 99.33
+  },
+  {
+   "month": "2024-05",
+   "PADD I": 12.21,
+   "PADD II": 33.36,
+   "PADD III": 6.68,
+   "PADD IV": 2.43,
+   "PADD V": 34.13,
+   "Total U.S.": 88.8,
+   "Total Non-USA": 97.52
+  },
+  {
+   "month": "2024-06",
+   "PADD I": 15.32,
+   "PADD II": 40.32,
+   "PADD III": 6.27,
+   "PADD IV": 5.94,
+   "PADD V": 35.75,
+   "Total U.S.": 103.6,
+   "Total Non-USA": 101.47
+  },
+  {
+   "month": "2024-07",
+   "PADD I": 16.79,
+   "PADD II": 28.92,
+   "PADD III": 9.03,
+   "PADD IV": 5.13,
+   "PADD V": 32.17,
+   "Total U.S.": 92.05,
+   "Total Non-USA": 73.24
+  },
+  {
+   "month": "2024-08",
+   "PADD I": 17.1,
+   "PADD II": 38.88,
+   "PADD III": 5.58,
+   "PADD IV": 4.94,
+   "PADD V": 32.28,
+   "Total U.S.": 98.78,
+   "Total Non-USA": 76.37
+  },
+  {
+   "month": "2024-09",
+   "PADD I": 21.64,
+   "PADD II": 43.66,
+   "PADD III": 5.48,
+   "PADD IV": 4.97,
+   "PADD V": 38.44,
+   "Total U.S.": 114.19,
+   "Total Non-USA": 118.08
+  },
+  {
+   "month": "2024-10",
+   "PADD I": 35.24,
+   "PADD II": 34.65,
+   "PADD III": 2.83,
+   "PADD IV": 3.97,
+   "PADD V": 47.22,
+   "Total U.S.": 123.91,
+   "Total Non-USA": 95.71
+  },
+  {
+   "month": "2024-11",
+   "PADD I": 56.67,
+   "PADD II": 29.93,
+   "PADD III": 6.09,
+   "PADD IV": 7.12,
+   "PADD V": 55.22,
+   "Total U.S.": 155.02,
+   "Total Non-USA": 89.59
+  },
+  {
+   "month": "2024-12",
+   "PADD I": 55.26,
+   "PADD II": 38.46,
+   "PADD III": 3.0,
+   "PADD IV": 9.71,
+   "PADD V": 54.46,
+   "Total U.S.": 160.9,
+   "Total Non-USA": 111.39
+  },
+  {
+   "month": "2025-01",
+   "PADD I": 83.08,
+   "PADD II": 64.49,
+   "PADD III": 2.55,
+   "PADD IV": 8.98,
+   "PADD V": 49.06,
+   "Total U.S.": 208.16,
+   "Total Non-USA": 92.93
+  },
+  {
+   "month": "2025-02",
+   "PADD I": 73.89,
+   "PADD II": 53.54,
+   "PADD III": 4.15,
+   "PADD IV": 8.65,
+   "PADD V": 48.48,
+   "Total U.S.": 188.71,
+   "Total Non-USA": 97.92
+  },
+  {
+   "month": "2025-03",
+   "PADD I": 40.35,
+   "PADD II": 27.67,
+   "PADD III": 7.15,
+   "PADD IV": 11.11,
+   "PADD V": 42.4,
+   "Total U.S.": 128.68,
+   "Total Non-USA": 89.96
+  },
+  {
+   "month": "2025-04",
+   "PADD I": 14.26,
+   "PADD II": 31.65,
+   "PADD III": 12.3,
+   "PADD IV": 4.56,
+   "PADD V": 43.11,
+   "Total U.S.": 105.89,
+   "Total Non-USA": 107.64
+  },
+  {
+   "month": "2025-05",
+   "PADD I": 11.32,
+   "PADD II": 36.99,
+   "PADD III": 11.49,
+   "PADD IV": 6.65,
+   "PADD V": 37.77,
+   "Total U.S.": 104.21,
+   "Total Non-USA": 94.59
+  },
+  {
+   "month": "2025-06",
+   "PADD I": 6.29,
+   "PADD II": 39.81,
+   "PADD III": 12.35,
+   "PADD IV": 8.25,
+   "PADD V": 35.26,
+   "Total U.S.": 101.96,
+   "Total Non-USA": 116.89
+  },
+  {
+   "month": "2025-07",
+   "PADD I": 6.52,
+   "PADD II": 37.27,
+   "PADD III": 12.29,
+   "PADD IV": 8.72,
+   "PADD V": 29.97,
+   "Total U.S.": 94.77,
+   "Total Non-USA": 104.68
+  },
+  {
+   "month": "2025-08",
+   "PADD I": 6.27,
+   "PADD II": 34.8,
+   "PADD III": 9.24,
+   "PADD IV": 7.44,
+   "PADD V": 36.48,
+   "Total U.S.": 94.22,
+   "Total Non-USA": 90.05
+  },
+  {
+   "month": "2025-09",
+   "PADD I": 8.58,
+   "PADD II": 31.21,
+   "PADD III": 6.64,
+   "PADD IV": 6.04,
+   "PADD V": 41.41,
+   "Total U.S.": 93.88,
+   "Total Non-USA": 107.07
+  },
+  {
+   "month": "2025-10",
+   "PADD I": 16.38,
+   "PADD II": 30.53,
+   "PADD III": 4.77,
+   "PADD IV": 5.24,
+   "PADD V": 47.56,
+   "Total U.S.": 104.48,
+   "Total Non-USA": 113.0
+  },
+  {
+   "month": "2025-11",
+   "PADD I": 28.88,
+   "PADD II": 46.91,
+   "PADD III": 2.88,
+   "PADD IV": 10.06,
+   "PADD V": 44.63,
+   "Total U.S.": 133.35,
+   "Total Non-USA": 118.27
+  },
+  {
+   "month": "2025-12",
+   "PADD I": 55.21,
+   "PADD II": 59.03,
+   "PADD III": 2.16,
+   "PADD IV": 6.41,
+   "PADD V": 39.36,
+   "Total U.S.": 162.16,
+   "Total Non-USA": 92.58
+  },
+  {
+   "month": "2026-01",
+   "PADD I": 62.74,
+   "PADD II": 70.96,
+   "PADD III": 1.9,
+   "PADD IV": 8.09,
+   "PADD V": 43.12,
+   "Total U.S.": 186.82,
+   "Total Non-USA": 86.33
+  },
+  {
+   "month": "2026-02",
+   "PADD I": 77.34,
+   "PADD II": 64.07,
+   "PADD III": 1.52,
+   "PADD IV": 6.37,
+   "PADD V": 42.78,
+   "Total U.S.": 192.08,
+   "Total Non-USA": 117.09
+  },
+  {
+   "month": "2026-03",
+   "PADD I": 31.51,
+   "PADD II": 41.27,
+   "PADD III": 9.03,
+   "PADD IV": 5.19,
+   "PADD V": 42.88,
+   "Total U.S.": 129.88,
+   "Total Non-USA": 122.1
+  },
+  {
+   "month": "2026-04",
+   "PADD I": 13.3,
+   "PADD II": 39.18,
+   "PADD III": 8.28,
+   "PADD IV": 4.04,
+   "PADD V": 30.93,
+   "Total U.S.": 95.73,
+   "Total Non-USA": 100.19
+  },
+  {
+   "month": "2026-05",
+   "PADD I": 8.8,
+   "PADD II": 35.99,
+   "PADD III": 9.73,
+   "PADD IV": 22.45,
+   "PADD V": 21.45,
+   "Total U.S.": 98.43,
+   "Total Non-USA": 104.86
+  },
+  {
+   "month": "2026-06",
+   "PADD I": 7.33,
+   "PADD II": 26.95,
+   "PADD III": 10.04,
+   "PADD IV": 8.38,
+   "PADD V": 31.44,
+   "Total U.S.": 84.15,
+   "Total Non-USA": 103.55
+  },
+  {
+   "month": "2026-07",
+   "PADD I": 5.57,
+   "PADD II": 36.27,
+   "PADD III": 8.18,
+   "PADD IV": 11.53,
+   "PADD V": 39.05,
+   "Total U.S.": 100.59,
+   "Total Non-USA": 123.95
+  },
+  {
+   "month": "2026-08",
+   "PADD I": 4.1,
+   "PADD II": 33.94,
+   "PADD III": 7.0,
+   "PADD IV": 8.74,
+   "PADD V": 40.51,
+   "Total U.S.": 94.29,
+   "Total Non-USA": 101.77
+  },
+  {
+   "month": "2026-09",
+   "PADD I": 6.48,
+   "PADD II": 30.46,
+   "PADD III": 5.56,
+   "PADD IV": 5.06,
+   "PADD V": 41.76,
+   "Total U.S.": 89.32,
+   "Total Non-USA": 118.65
+  },
+  {
+   "month": "2026-10",
+   "PADD I": 21.72,
+   "PADD II": 37.49,
+   "PADD III": 2.89,
+   "PADD IV": 2.83,
+   "PADD V": 44.26,
+   "Total U.S.": 109.19,
+   "Total Non-USA": 83.76
+  }
+ ]
+}

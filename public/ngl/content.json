@@ -1,0 +1,258 @@
+{
+ "desk_note": "",
+ "drivers": "- **Weather.** Heating degree days drive US residential and commercial propane demand from November to March. A cold January can pull stocks down several million barrels faster than normal.\n- **Crop drying.** A wet, late corn harvest raises Midwest propane demand in October and November and tightens Conway before winter starts.\n- **Panama Canal.** Draft limits, transit auctions and congestion lengthen US Gulf to Asia voyages, push some cargoes via the Cape of Good Hope and lift VLGC freight.\n- **Asian petchem demand.** Propane dehydrogenation (PDH) plants in China set much of Asia's marginal propane demand. PDH margins decide how hard they run.\n- **Trade policy.** Chinese tariffs on US LPG redirect US cargoes to Japan, Korea and India and pull Canadian West Coast and Middle East supply into China.\n- **Middle East supply.** Disruption around the Strait of Hormuz removes Gulf LPG from Asia, lifts Saudi CP and freight, and raises the call on North American exports.\n- **Terminal and fractionator outages.** Gulf Coast export docks run near capacity, so a terminal or fractionator outage backs propane up into Mont Belvieu storage.\n- **Canadian gas production.** Montney gas growth sets Canadian propane supply. West Coast terminal expansions (RIPET, REEF) decide how much reaches Asia instead of rail to the US.",
+ "assumptions": {
+  "note": "Illustrative assumptions, adjust. Every value is editable on the site.",
+  "projection": {
+   "anomaly_decay": 0.8,
+   "anomaly_decay_label": "How fast today's deviation from the 5-year flow pattern fades each week (0.8 = about a 3-week half-life)",
+   "tight": {
+    "exports_pct": 5,
+    "product_supplied_pct": 10,
+    "label": "Cold winter: demand 10% above base; exports 5% above (Gulf docks run near capacity, so exports have less room to rise)"
+   },
+   "loose": {
+    "exports_pct": -5,
+    "product_supplied_pct": -10,
+    "label": "Mild winter: demand 10% below base; exports 5% below"
+   }
+  },
+  "conversions": {
+   "gal_per_bbl": 42,
+   "bbl_per_tonne_propane": 12.4,
+   "label": "1 bbl = 42 US gal; propane 1 tonne = 12.4 bbl (spec factor). c/gal x 0.42 = $/bbl."
+  },
+  "arb": {
+   "asian_premium_usd_t": {
+    "value": 0,
+    "label": "Delivered Japan premium over Saudi CP. CP is an FOB Gulf contract price used as a public proxy for the Far East Index; set a premium to reflect delivered pricing."
+   },
+   "freight_usgc_japan_usd_t": {
+    "value": 311,
+    "label": "VLGC Houston to Chiba via Panama",
+    "source": "OPIS Houston-Chiba $311/t on 19 Nov 2026, as reported by RBN Energy",
+    "source_url": "https://rbnenergy.com/daily-posts/analyst-insight/propane-and-butane-vlgc-freight-rates-still-soaring",
+    "as_of": "2026-11-19"
+   },
+   "freight_prince_rupert_japan_usd_t": {
+    "value": 125,
+    "label": "VLGC Prince Rupert to Chiba, set at 0.4x the US Gulf rate",
+    "source": "Ratio from the AltaGas RIPET cost breakdown (ocean ~4 c/gal from Prince Rupert vs ~10 c/gal from the US Gulf; 10 vs 25 days), applied to the current Gulf rate",
+    "source_url": "https://gpacanada.com/wp-content/uploads/2019/10/J._Fisher_Ridley_Island_.pdf",
+    "as_of": "2026-11-19"
+   },
+   "us_terminal_fee_cpg": {
+    "value": 10,
+    "label": "US Gulf export terminal fee",
+    "source": "OPIS: term deals ~5-7.5 c/gal for 2026; spot fees spiked to 30-44 c/gal in March 2026 (RBN)",
+    "source_url": "https://www.opis.com/blog/2026-preview-tariffs-new-export-capacity-weaken-gulf-coast-fob-propane-prices/",
+    "as_of": "2026-03"
+   },
+   "ca_terminal_fee_cpg": {
+    "value": 15,
+    "label": "Canadian West Coast terminal fee (RIPET-type)",
+    "source": "AltaGas RIPET presentation, terminal ~15 c/gal",
+    "source_url": "https://gpacanada.com/wp-content/uploads/2019/10/J._Fisher_Ridley_Island_.pdf",
+    "as_of": "2019-10"
+   },
+   "rail_edmonton_coast_usd_bbl": {
+    "value": 4.75,
+    "label": "Rail Edmonton hub to Prince Rupert",
+    "source": "AltaGas RIPET presentation, rail ~11 c/gal (2019), lifted slightly for cost inflation",
+    "source_url": "https://gpacanada.com/wp-content/uploads/2019/10/J._Fisher_Ridley_Island_.pdf",
+    "as_of": "2019-10"
+   },
+   "rail_edmonton_conway_usd_bbl": {
+    "value": 7.5,
+    "label": "Rail Edmonton hub to Conway, KS",
+    "source": "Author estimate; the Edmonton discount to Conway has historically run 12-27 c/gal (CER, LP Gas), which brackets the rail cost",
+    "source_url": "https://www.cer-rec.gc.ca/en/data-analysis/energy-markets/market-snapshots/2020/market-snapshot-rail-is-main-way-transport-canadian-propane-markets.html",
+    "as_of": "2023-01"
+   },
+   "conway_vs_belvieu_cpg": {
+    "value": -9.3,
+    "label": "Conway propane vs Mont Belvieu (no free Conway series; used to price the Route B domestic alternative)",
+    "source": "Hedge Solutions daily spot table, 3 Nov 2026: Belvieu $1.1981, Conway $1.1050",
+    "source_url": "https://www.hedgesolutions.com/customer-resources/_files/_pdfs/propane-spot.pdf",
+    "as_of": "2026-11-03"
+   }
+  },
+  "voyage_days": {
+   "label": "Illustrative assumptions: one-way laden voyage, days",
+   "prince_rupert_japan": {
+    "value": 10,
+    "source": "AltaGas RIPET presentation (10 days vs 25 from the US Gulf)"
+   },
+   "ferndale_japan": {
+    "value": 11,
+    "source": "Author estimate (about 4,300 nm at 16 kn)"
+   },
+   "usgc_japan_panama": {
+    "value": 25,
+    "source": "AltaGas RIPET presentation"
+   },
+   "usgc_japan_cape": {
+    "value": 45,
+    "source": "Author estimate (about 16,000 nm via the Cape of Good Hope at 15 kn)"
+   }
+  }
+ },
+ "nodes": [
+  {
+   "id": "montney",
+   "kind": "supply",
+   "name": "Montney gas processing area",
+   "owner": "Many producers",
+   "lon": -120.84667,
+   "lat": 56.2525,
+   "approx": true,
+   "desc": "Liquids-rich Montney gas in NE BC and NW Alberta; most Canadian propane growth starts here. Marker at Fort St. John.",
+   "source": "Wikipedia: Montney Formation; Fort St. John",
+   "source_url": "https://en.wikipedia.org/wiki/Montney_Formation"
+  },
+  {
+   "id": "edmonton-hub",
+   "kind": "hub",
+   "name": "Fort Saskatchewan / Redwater fractionation hub",
+   "owner": "Keyera, Pembina and others",
+   "lon": -113.21333,
+   "lat": 53.71278,
+   "approx": true,
+   "desc": "Fractionation and storage near Edmonton. Pembina rails propane from its Redwater complex to Prince Rupert. Marker at Fort Saskatchewan.",
+   "source": "Wikipedia: Fort Saskatchewan; Pembina Prince Rupert Terminal",
+   "source_url": "https://www.pembina.com/operations/facilities/prince-rupert-terminal"
+  },
+  {
+   "id": "ripet",
+   "kind": "export",
+   "name": "Ridley Island Propane Export Terminal (RIPET)",
+   "owner": "AltaGas",
+   "lon": -130.32,
+   "lat": 54.23,
+   "approx": true,
+   "desc": "Rail-fed propane export terminal; about 1.2 million tonnes a year, 600,000 bbl storage, VLGC capable.",
+   "source": "Port of Prince Rupert",
+   "source_url": "https://www.rupertport.com/terminal_details/ridley-island-propane-export/"
+  },
+  {
+   "id": "watson",
+   "kind": "export",
+   "name": "Prince Rupert Terminal (Watson Island)",
+   "owner": "Pembina Pipeline",
+   "lon": -130.27,
+   "lat": 54.29,
+   "approx": true,
+   "desc": "Small rail-to-ship LPG terminal in service since 2021; licensed for 25,000 bbl/d.",
+   "source": "Pembina",
+   "source_url": "https://www.pembina.com/operations/facilities/prince-rupert-terminal"
+  },
+  {
+   "id": "ferndale",
+   "kind": "export",
+   "name": "Ferndale Terminal",
+   "owner": "ALA Energy (AltaGas)",
+   "lon": -122.60778,
+   "lat": 48.86056,
+   "approx": true,
+   "desc": "LPG export terminal at Cherry Point, WA, fed by rail, truck and pipeline; over 50,000 bbl/d of propane and butane. Marker at Ferndale.",
+   "source": "AltaGas",
+   "source_url": "https://altagas.ca/alaenergy"
+  },
+  {
+   "id": "conway",
+   "kind": "hub",
+   "name": "Conway, Kansas",
+   "owner": "Storage hub",
+   "lon": -97.78639,
+   "lat": 38.36944,
+   "approx": false,
+   "desc": "Mid-Continent NGL hub with large underground storage; the US Midwest propane price point.",
+   "source": "Wikipedia: Conway, Kansas",
+   "source_url": "https://en.wikipedia.org/wiki/Conway,_Kansas"
+  },
+  {
+   "id": "belvieu",
+   "kind": "hub",
+   "name": "Mont Belvieu, Texas",
+   "owner": "Storage hub",
+   "lon": -94.87444,
+   "lat": 29.86028,
+   "approx": false,
+   "desc": "Largest US underground LPG storage; the benchmark US propane price.",
+   "source": "Wikipedia: Mont Belvieu, Texas",
+   "source_url": "https://en.wikipedia.org/wiki/Mont_Belvieu,_Texas"
+  },
+  {
+   "id": "sarnia",
+   "kind": "hub",
+   "name": "Sarnia, Ontario",
+   "owner": "Refining and chemical complex",
+   "lon": -82.31778,
+   "lat": 42.98139,
+   "approx": false,
+   "desc": "Eastern Canadian NGL and petrochemical hub ('Chemical Valley').",
+   "source": "Wikipedia: Sarnia",
+   "source_url": "https://en.wikipedia.org/wiki/Sarnia"
+  },
+  {
+   "id": "sweeny",
+   "kind": "p66",
+   "name": "Sweeny Hub",
+   "owner": "Phillips 66",
+   "lon": -95.74944,
+   "lat": 29.07972,
+   "approx": true,
+   "desc": "NGL fractionation at Old Ocean, TX: four fractionators, 550,000 bbl/d in total. Marker at Old Ocean.",
+   "source": "Oil & Gas Journal",
+   "source_url": "https://www.ogj.com/refining-processing/refining/capacities/article/14285046/phillips-66-adds-sweeny-fractionation-capacity"
+  },
+  {
+   "id": "freeport",
+   "kind": "p66",
+   "name": "Freeport LPG Export Terminal",
+   "owner": "Phillips 66",
+   "lon": -95.35694,
+   "lat": 28.95944,
+   "approx": true,
+   "desc": "Refrigerated propane and butane export dock; 150,000 bbl/d initial capacity, two ships at once. Marker at Freeport.",
+   "source": "BIC Magazine; Oil & Gas Journal",
+   "source_url": "https://www.bicmagazine.com/industry/tank-term-storage/phillips-66-exporting-texas-lpg-at-maximum-capacity/"
+  },
+  {
+   "id": "japan",
+   "kind": "demand",
+   "name": "Japan (Chiba, Tokyo Bay)",
+   "owner": "Import terminals",
+   "lon": 140.10636,
+   "lat": 35.60728,
+   "approx": false,
+   "desc": "Benchmark delivery point for Far East propane; the arb destination for both routes.",
+   "source": "Wikipedia: Chiba",
+   "source_url": "https://en.wikipedia.org/wiki/Chiba_(city)"
+  },
+  {
+   "id": "korea",
+   "kind": "demand",
+   "name": "South Korea (Ulsan)",
+   "owner": "Import terminals",
+   "lon": 129.317,
+   "lat": 35.55,
+   "approx": false,
+   "desc": "Refining and petrochemical port on the southeast coast.",
+   "source": "Wikipedia: Ulsan",
+   "source_url": "https://en.wikipedia.org/wiki/Ulsan"
+  },
+  {
+   "id": "china",
+   "kind": "demand",
+   "name": "China (Ningbo-Zhoushan)",
+   "owner": "Import terminals",
+   "lon": 121.6245,
+   "lat": 29.8603,
+   "approx": false,
+   "desc": "East China port cluster; China's propane demand is led by propane dehydrogenation (PDH) plants.",
+   "source": "Wikipedia: Ningbo",
+   "source_url": "https://en.wikipedia.org/wiki/Ningbo"
+  }
+ ]
+}

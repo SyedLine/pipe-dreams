@@ -1,0 +1,25 @@
+month,propane_cp_usd_t,source_url,note
+2025-01,625,https://www.argaam.com/en/reports/propane-butane-prices/46231,
+2025-02,635,https://www.argaam.com/en/reports/propane-butane-prices/46848,
+2025-03,615,https://www.indrastra.com/2025/02/saudi-aramco-slashes-propane-and-butane.html,
+2025-04,615,https://www.argaam.com/en/reports/propane-butane-prices/48062,
+2025-05,610,https://ggttrade.com/lpg-price-analysis-based-on-aramco-cp-announcement-may-2025/,
+2025-06,600,https://www.argaam.com/en/reports/propane-butane-prices/49470,
+2025-07,575,https://www.innotechenergybd.com/saudi-aramco-lpg-prices/,
+2025-08,520,https://www.innotechenergybd.com/saudi-aramco-lpg-prices/,VERIFY: single compiled source
+2025-09,520,https://www.innotechenergybd.com/saudi-aramco-lpg-prices/,VERIFY: single compiled source
+2025-10,495,https://www.innotechenergybd.com/saudi-aramco-lpg-prices/,VERIFY: single compiled source (consistent with Nov cut of $20 to $475)
+2025-11,475,https://www.argaam.com/en/reports/propane-butane-prices/53321,
+2025-12,495,https://www.argusmedia.com/en/news-and-insights/market-opinion-and-analysis-blog/lpg-market-trends-december-2025,
+2026-01,525,https://www.argaam.com/en/reports/propane-butane-prices/55044,
+2026-02,545,https://www.argaam.com/en/reports/propane-butane-prices/56374,March report says propane unchanged at $545
+2026-03,545,https://www.argaam.com/en/reports/propane-butane-prices/56374,
+2026-04,750,https://www.argaam.com/en/reports/propane-butane-prices/57043,
+2026-05,750,https://www.argaam.com/en/reports/propane-butane-prices/57990,
+2026-06,,,PENDING: public reports conflict ($580 vs $760); fill from the Aramco announcement
+2026-07,,,PENDING: August report implies $580 ($620 after a $40 rise); not confirmed directly
+2026-08,620,https://www.argaam.com/en/reports/propane-butane-prices/60440,
+2026-09,625,https://www.argaam.com/en/reports/propane-butane-prices/61340,
+2026-10,680,https://www.argaam.com/en/reports/propane-butane-prices/62110,
+2026-11,720,https://www.goodreturns.in/news/lpg-gas-prices-from-november-1-will-omcs-hike-indane-hp-bharat-gas-prices-aramco-raises-lpg-prices-1544363.html,
+2026-12,730,https://www.argaam.com/en/reports/propane-butane-prices/63647,

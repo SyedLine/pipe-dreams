@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# NGL Python environment
+ngl/.venv/
+__pycache__/

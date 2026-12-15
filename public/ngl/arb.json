@@ -1,0 +1,407 @@
+{
+ "source": "Derived: Saudi Aramco propane CP (public announcements) and EIA Mont Belvieu propane spot; freight, fees and rail from assumptions.json",
+ "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
+ "retrieved_at": "2026-12-15T00:09:10Z",
+ "units": "US$/bbl",
+ "conversions": {
+  "gal_per_bbl": 42,
+  "bbl_per_tonne_propane": 12.4,
+  "label": "1 bbl = 42 US gal; propane 1 tonne = 12.4 bbl (spec factor). c/gal x 0.42 = $/bbl."
+ },
+ "cp": [
+  {
+   "month": "2025-01",
+   "cp": 625.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/46231",
+   "note": ""
+  },
+  {
+   "month": "2025-02",
+   "cp": 635.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/46848",
+   "note": ""
+  },
+  {
+   "month": "2025-03",
+   "cp": 615.0,
+   "source_url": "https://www.indrastra.com/2025/02/saudi-aramco-slashes-propane-and-butane.html",
+   "note": ""
+  },
+  {
+   "month": "2025-04",
+   "cp": 615.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/48062",
+   "note": ""
+  },
+  {
+   "month": "2025-05",
+   "cp": 610.0,
+   "source_url": "https://ggttrade.com/lpg-price-analysis-based-on-aramco-cp-announcement-may-2025/",
+   "note": ""
+  },
+  {
+   "month": "2025-06",
+   "cp": 600.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/49470",
+   "note": ""
+  },
+  {
+   "month": "2025-07",
+   "cp": 575.0,
+   "source_url": "https://www.innotechenergybd.com/saudi-aramco-lpg-prices/",
+   "note": ""
+  },
+  {
+   "month": "2025-08",
+   "cp": 520.0,
+   "source_url": "https://www.innotechenergybd.com/saudi-aramco-lpg-prices/",
+   "note": "VERIFY: single compiled source"
+  },
+  {
+   "month": "2025-09",
+   "cp": 520.0,
+   "source_url": "https://www.innotechenergybd.com/saudi-aramco-lpg-prices/",
+   "note": "VERIFY: single compiled source"
+  },
+  {
+   "month": "2025-10",
+   "cp": 495.0,
+   "source_url": "https://www.innotechenergybd.com/saudi-aramco-lpg-prices/",
+   "note": "VERIFY: single compiled source (consistent with Nov cut of $20 to $475)"
+  },
+  {
+   "month": "2025-11",
+   "cp": 475.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/53321",
+   "note": ""
+  },
+  {
+   "month": "2025-12",
+   "cp": 495.0,
+   "source_url": "https://www.argusmedia.com/en/news-and-insights/market-opinion-and-analysis-blog/lpg-market-trends-december-2025",
+   "note": ""
+  },
+  {
+   "month": "2026-01",
+   "cp": 525.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/55044",
+   "note": ""
+  },
+  {
+   "month": "2026-02",
+   "cp": 545.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/56374",
+   "note": "March report says propane unchanged at $545"
+  },
+  {
+   "month": "2026-03",
+   "cp": 545.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/56374",
+   "note": ""
+  },
+  {
+   "month": "2026-04",
+   "cp": 750.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/57043",
+   "note": ""
+  },
+  {
+   "month": "2026-05",
+   "cp": 750.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/57990",
+   "note": ""
+  },
+  {
+   "month": "2026-06",
+   "cp": null,
+   "source_url": "",
+   "note": "PENDING: public reports conflict ($580 vs $760); fill from the Aramco announcement"
+  },
+  {
+   "month": "2026-07",
+   "cp": null,
+   "source_url": "",
+   "note": "PENDING: August report implies $580 ($620 after a $40 rise); not confirmed directly"
+  },
+  {
+   "month": "2026-08",
+   "cp": 620.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/60440",
+   "note": ""
+  },
+  {
+   "month": "2026-09",
+   "cp": 625.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/61340",
+   "note": ""
+  },
+  {
+   "month": "2026-10",
+   "cp": 680.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/62110",
+   "note": ""
+  },
+  {
+   "month": "2026-11",
+   "cp": 720.0,
+   "source_url": "https://www.goodreturns.in/news/lpg-gas-prices-from-november-1-will-omcs-hike-indane-hp-bharat-gas-prices-aramco-raises-lpg-prices-1544363.html",
+   "note": ""
+  },
+  {
+   "month": "2026-12",
+   "cp": 730.0,
+   "source_url": "https://www.argaam.com/en/reports/propane-butane-prices/63647",
+   "note": ""
+  }
+ ],
+ "latest": {
+  "cp_month": "2026-12",
+  "cp_usd_t": 730.0,
+  "belvieu_date": "2026-12-08",
+  "belvieu_cpg": 96.4,
+  "asia_usd_bbl": 58.871,
+  "belvieu_usd_bbl": 40.488,
+  "a_netback": 29.59,
+  "a_spread": -10.898,
+  "b_netback": 37.74,
+  "b_domestic": 29.082,
+  "b_spread": 8.658,
+  "winner": "west_coast",
+  "margin": 19.556
+ },
+ "history": [
+  {
+   "month": "2025-01",
+   "cp_usd_t": 625.0,
+   "belvieu_cpg": 90.124,
+   "freight_usgc_usd_t": 119.0,
+   "freight_interpolated": false,
+   "a_spread": -1.246,
+   "b_spread": 9.05,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2025-02",
+   "cp_usd_t": 635.0,
+   "belvieu_cpg": 92.521,
+   "freight_usgc_usd_t": 119.0,
+   "freight_interpolated": false,
+   "a_spread": -1.446,
+   "b_spread": 8.85,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2025-03",
+   "cp_usd_t": 615.0,
+   "belvieu_cpg": 87.048,
+   "freight_usgc_usd_t": 119.0,
+   "freight_interpolated": false,
+   "a_spread": -0.76,
+   "b_spread": 9.535,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2025-04",
+   "cp_usd_t": 615.0,
+   "belvieu_cpg": 84.595,
+   "freight_usgc_usd_t": 119.0,
+   "freight_interpolated": false,
+   "a_spread": 0.27,
+   "b_spread": 10.566,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2025-05",
+   "cp_usd_t": 610.0,
+   "belvieu_cpg": 74.61,
+   "freight_usgc_usd_t": 119.0,
+   "freight_interpolated": false,
+   "a_spread": 4.061,
+   "b_spread": 14.356,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2025-06",
+   "cp_usd_t": 600.0,
+   "belvieu_cpg": 75.64,
+   "freight_usgc_usd_t": 119.0,
+   "freight_interpolated": false,
+   "a_spread": 2.822,
+   "b_spread": 13.117,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2025-07",
+   "cp_usd_t": 575.0,
+   "belvieu_cpg": 71.145,
+   "freight_usgc_usd_t": 119.0,
+   "freight_interpolated": false,
+   "a_spread": 2.693,
+   "b_spread": 12.989,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2025-08",
+   "cp_usd_t": 520.0,
+   "belvieu_cpg": 66.967,
+   "freight_usgc_usd_t": 119.0,
+   "freight_interpolated": false,
+   "a_spread": 0.013,
+   "b_spread": 10.308,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2025-09",
+   "cp_usd_t": 520.0,
+   "belvieu_cpg": 68.829,
+   "freight_usgc_usd_t": 119.0,
+   "freight_interpolated": false,
+   "a_spread": -0.769,
+   "b_spread": 9.526,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2025-10",
+   "cp_usd_t": 495.0,
+   "belvieu_cpg": 63.817,
+   "freight_usgc_usd_t": 119.0,
+   "freight_interpolated": false,
+   "a_spread": -0.681,
+   "b_spread": 9.615,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2025-11",
+   "cp_usd_t": 475.0,
+   "belvieu_cpg": 60.472,
+   "freight_usgc_usd_t": 119.0,
+   "freight_interpolated": false,
+   "a_spread": -0.889,
+   "b_spread": 9.407,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2025-12",
+   "cp_usd_t": 495.0,
+   "belvieu_cpg": 64.571,
+   "freight_usgc_usd_t": 119.0,
+   "freight_interpolated": false,
+   "a_spread": -0.997,
+   "b_spread": 9.298,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2026-01",
+   "cp_usd_t": 525.0,
+   "belvieu_cpg": 62.179,
+   "freight_usgc_usd_t": 136.0,
+   "freight_interpolated": false,
+   "a_spread": 1.056,
+   "b_spread": 12.171,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2026-02",
+   "cp_usd_t": 545.0,
+   "belvieu_cpg": 61.4,
+   "freight_usgc_usd_t": 167.3,
+   "freight_interpolated": true,
+   "a_spread": 0.472,
+   "b_spread": 13.097,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2026-03",
+   "cp_usd_t": 545.0,
+   "belvieu_cpg": 72.709,
+   "freight_usgc_usd_t": 198.7,
+   "freight_interpolated": true,
+   "a_spread": -6.81,
+   "b_spread": 7.329,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2026-04",
+   "cp_usd_t": 750.0,
+   "belvieu_cpg": 76.571,
+   "freight_usgc_usd_t": 230.0,
+   "freight_interpolated": false,
+   "a_spread": 5.576,
+   "b_spread": 21.225,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2026-05",
+   "cp_usd_t": 750.0,
+   "belvieu_cpg": 82.979,
+   "freight_usgc_usd_t": 307.5,
+   "freight_interpolated": false,
+   "a_spread": -3.366,
+   "b_spread": 16.021,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2026-06",
+   "cp_usd_t": null,
+   "belvieu_cpg": 75.51,
+   "pending": true
+  },
+  {
+   "month": "2026-07",
+   "cp_usd_t": null,
+   "belvieu_cpg": 70.309,
+   "pending": true
+  },
+  {
+   "month": "2026-08",
+   "cp_usd_t": 620.0,
+   "belvieu_cpg": 68.833,
+   "freight_usgc_usd_t": 317.4,
+   "freight_interpolated": true,
+   "a_spread": -8.707,
+   "b_spread": 11.158,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2026-09",
+   "cp_usd_t": 625.0,
+   "belvieu_cpg": 84.786,
+   "freight_usgc_usd_t": 320.7,
+   "freight_interpolated": false,
+   "a_spread": -15.27,
+   "b_spread": 4.754,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2026-10",
+   "cp_usd_t": 680.0,
+   "belvieu_cpg": 106.273,
+   "freight_usgc_usd_t": 305.7,
+   "freight_interpolated": false,
+   "a_spread": -18.649,
+   "b_spread": 0.651,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2026-11",
+   "cp_usd_t": 720.0,
+   "belvieu_cpg": 105.635,
+   "freight_usgc_usd_t": 311.0,
+   "freight_interpolated": false,
+   "a_spread": -15.583,
+   "b_spread": 3.973,
+   "winner": "west_coast"
+  },
+  {
+   "month": "2026-12",
+   "cp_usd_t": 730.0,
+   "belvieu_cpg": 98.4,
+   "freight_usgc_usd_t": 311.0,
+   "freight_interpolated": false,
+   "a_spread": -11.738,
+   "b_spread": 7.818,
+   "winner": "west_coast"
+  }
+ ],
+ "history_note": "Monthly CP vs that month's average Mont Belvieu spot. US Gulf freight follows dated public points (Clarksons 2025 average, RBN, Baltic via Alupetra; gaps interpolated); Prince Rupert freight keeps today's ratio to it. Terminal fees, rail and the Conway diff are held at today's assumptions."
+}
