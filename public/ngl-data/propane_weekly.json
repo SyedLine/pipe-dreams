@@ -1,7 +1,7 @@
 {
  "source": "U.S. Energy Information Administration, Weekly Petroleum Status Report (API v2)",
  "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
- "retrieved_at": "2026-12-15T00:23:53Z",
+ "retrieved_at": "2026-12-15T00:26:32Z",
  "units": "stocks in thousand barrels; flows in thousand barrels per day",
  "series": {
   "stocks": {
