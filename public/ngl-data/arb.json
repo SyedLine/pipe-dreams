@@ -1,7 +1,7 @@
 {
  "source": "Derived: Saudi Aramco propane CP (public announcements) and EIA Mont Belvieu propane spot; freight, fees and rail from assumptions.json",
  "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
- "retrieved_at": "2026-12-15T17:43:13Z",
+ "retrieved_at": "2026-12-15T17:47:53Z",
  "units": "US$/bbl",
  "conversions": {
   "gal_per_bbl": 42,

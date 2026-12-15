@@ -1,7 +1,7 @@
 {
  "source": "Statistics Canada, tables 25-10-0086-01 (marketable natural gas production) and 25-10-0036-01 (propane from gas processing plants)",
  "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510008601",
- "retrieved_at": "2026-12-15T17:43:13Z",
+ "retrieved_at": "2026-12-15T17:47:53Z",
  "units": "gas: billion cubic feet per day; propane: thousand barrels per day",
  "as_of": "2026-09",
  "gas": [

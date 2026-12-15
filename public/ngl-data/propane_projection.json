@@ -1,7 +1,7 @@
 {
  "source": "Derived from EIA weekly propane/propylene data (see propane_weekly.json)",
  "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
- "retrieved_at": "2026-12-15T17:43:13Z",
+ "retrieved_at": "2026-12-15T17:47:53Z",
  "units": "million barrels",
  "as_of": "2026-12-04",
  "season": "2026/27",
