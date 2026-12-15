@@ -94,7 +94,7 @@ export default function RankingsTab({ data, results, theme }: Props) {
                   }`}
                 >
                   {isLeader && <span aria-hidden className="absolute inset-y-0 left-0 w-[3px] bg-accent" />}
-                  <span className={`num text-[15px] font-semibold ${isLeader ? 'text-accent' : 'text-fg'}`}>{rank ?? '—'}</span>
+                  <span className={`num text-[15px] font-semibold ${isLeader ? 'text-accent' : 'text-fg'}`}>{rank ?? '–'}</span>
                   <span className="hidden text-[12px] sm:block" data-tip={rank != null ? `Today: #${was + 1}` : 'Offline in this scenario'}>
                     {r.offline ? <span className="text-subtle">–</span> : <Move n={rankMove} />}
                   </span>
@@ -120,17 +120,17 @@ export default function RankingsTab({ data, results, theme }: Props) {
                       extra={`Best netback via ${r.best.dest.name}, US$/bbl`}
                       tipPos="left"
                     />
-                    <span className="block text-[12px] sm:hidden">{r.offline ? <span className="text-subtle">—</span> : <Move n={delta} money />}</span>
+                    <span className="block text-[12px] sm:hidden">{r.offline ? <span className="text-subtle">–</span> : <Move n={delta} money />}</span>
                   </span>
                   <span
                     className="hidden text-right text-[13px] sm:block"
                     data-tip={`Today: $${today[r.lane.id].best.netback.toFixed(2)}`}
                     data-tip-pos="left"
                   >
-                    {r.offline ? <span className="text-subtle">—</span> : <Move n={delta} money />}
+                    {r.offline ? <span className="text-subtle">–</span> : <Move n={delta} money />}
                   </span>
                   <span className="hidden text-right text-[13px] text-muted sm:block">
-                    {isLeader || r.offline ? '—' : <Money value={r.best.netback - leader} signed extra="Netback minus the #1 lane" tipPos="left" />}
+                    {isLeader || r.offline ? '–' : <Money value={r.best.netback - leader} signed extra="Netback minus the #1 lane" tipPos="left" />}
                   </span>
                 </li>
               )

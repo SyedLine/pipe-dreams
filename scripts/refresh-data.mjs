@@ -110,7 +110,7 @@ async function albertaDiff() {
     unit: 'US$/bbl',
     asOf: monthOf(diff.Date),
     label: 'WTI–WCS differential (monthly average)',
-    source: 'Government of Alberta, Economic Dashboard — Oil prices',
+    source: 'Government of Alberta, Economic Dashboard, oil prices',
     sourceUrl: 'https://economicdashboard.alberta.ca/OilPrice',
   }
 }
@@ -156,7 +156,7 @@ async function wcsQuality() {
     densityKgM3: density?.recent ?? null,
     densityKgM35y: density?.avg5y ?? null,
     asOf: date,
-    label: 'Western Canadian Select — most recent sample',
+    label: 'Western Canadian Select, most recent sample',
     source: 'Crude Quality Inc., CrudeMonitor.ca',
     sourceUrl: url,
   }

@@ -216,7 +216,7 @@ export default function MapTab({ data, theme, results, todayRank, best, inputs, 
                     } ${r.offline ? 'opacity-45' : ''}`}
                   >
                     <span className="flex items-baseline gap-1.5">
-                      <span className="num text-[12px] text-muted">{rank ?? '—'}</span>
+                      <span className="num text-[12px] text-muted">{rank ?? '–'}</span>
                       <RankMove now={rank} was={todayRank[r.lane.id]} />
                     </span>
                     <span className="flex min-w-0 items-center gap-2">
@@ -233,7 +233,7 @@ export default function MapTab({ data, theme, results, todayRank, best, inputs, 
                       <Money value={r.best.netback} className="text-right" extra={`Best netback via ${r.best.dest.name}`} tipPos="left" />
                     )}
                     <span className="text-right">
-                      {r.offline ? <span className="text-subtle">—</span> : <Delta value={r.best.uplift} extra="Netback minus WCS at Hardisty (WTI − diff)" tipPos="left" />}
+                      {r.offline ? <span className="text-subtle">–</span> : <Delta value={r.best.uplift} extra="Netback minus WCS at Hardisty (WTI − diff)" tipPos="left" />}
                     </span>
                   </button>
                 </li>

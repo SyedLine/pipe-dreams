@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import DrawerContent from './components/Drawer'
 import AppFooter, { SourceList } from './components/Footer'
 import { Delta, Money } from './components/ui'
@@ -15,10 +15,35 @@ import FeedbackDialog from './components/Feedback'
 import MethodTab from './tabs/MethodTab'
 import OutlookTab from './tabs/OutlookTab'
 import MarketsTab from './tabs/MarketsTab'
+import { computeArb, defaultArbInputs, loadNgl, sbbl, type ArbInputs, type NglData } from './ngl/data'
+import NglDrawer from './ngl/NglDrawer'
+import NglMapTab from './ngl/NglMapTab'
+import ArbTab from './ngl/ArbTab'
+import BalanceTab from './ngl/BalanceTab'
+import ExportsTab from './ngl/ExportsTab'
+import NglMethodTab from './ngl/NglMethodTab'
+import { NglSourceList } from './ngl/sources'
 
-const TABS = ['map', 'netbacks', 'rankings', 'demand', 'egress', 'outlook', 'method'] as const
+const CRUDE_TABS = ['map', 'netbacks', 'rankings', 'demand', 'egress', 'outlook', 'method'] as const
+const NGL_TABS = ['ngl', 'ngl-arb', 'ngl-balance', 'ngl-exports', 'ngl-method'] as const
+const TABS = [...CRUDE_TABS, ...NGL_TABS] as const
 type Tab = (typeof TABS)[number]
-const TAB_LABEL: Record<Tab, string> = { map: 'Map', netbacks: 'Netbacks', rankings: 'Rankings', demand: 'Demand', egress: 'Egress', outlook: 'Outlook', method: 'Method' }
+type Desk = 'crude' | 'ngl'
+const deskOf = (t: Tab): Desk => (t.startsWith('ngl') ? 'ngl' : 'crude')
+const TAB_LABEL: Record<Tab, string> = {
+  map: 'Map',
+  netbacks: 'Netbacks',
+  rankings: 'Rankings',
+  demand: 'Demand',
+  egress: 'Egress',
+  outlook: 'Outlook',
+  method: 'Method',
+  ngl: 'Map',
+  'ngl-arb': 'Arb',
+  'ngl-balance': 'Balance',
+  'ngl-exports': 'Exports',
+  'ngl-method': 'Method',
+}
 
 export default function App() {
   const [data, setData] = useState<Data | null>(null)
@@ -55,6 +80,29 @@ function Shell({ data }: { data: Data }) {
   const [drawerOpen, setDrawerOpen] = useState(isWide)
   const [sourcesOpen, setSourcesOpen] = useState(false)
   const [feedbackOpen, setFeedbackOpen] = useState(false)
+  const desk = deskOf(tab)
+  // NGL desk data loads the first time the desk is opened
+  const [ngl, setNgl] = useState<NglData | null>(null)
+  const [nglError, setNglError] = useState<string | null>(null)
+  const [nglInputs, setNglInputs] = useState<ArbInputs | null>(null)
+  useEffect(() => {
+    if (desk !== 'ngl' || ngl || nglError) return
+    loadNgl().then(
+      (d) => {
+        setNgl(d)
+        setNglInputs(defaultArbInputs(d))
+      },
+      (e) => setNglError(String(e)),
+    )
+  }, [desk, ngl, nglError])
+  const nglDefaults = useMemo(() => (ngl ? defaultArbInputs(ngl) : null), [ngl])
+  const nglArb = useMemo(() => (nglInputs ? computeArb(nglInputs) : null), [nglInputs])
+  // Remember the last tab on each desk so the toggle returns you there
+  const lastTab = useRef<Record<Desk, Tab>>({ crude: 'map', ngl: 'ngl' })
+  useEffect(() => {
+    lastTab.current[desk] = tab
+  }, [desk, tab])
+  const switchDesk = (to: Desk) => to !== desk && setTab(lastTab.current[to])
 
   const results = useMemo(() => computeAll(data, inputs), [data, inputs])
   const best = bestLane(results)
@@ -82,7 +130,14 @@ function Shell({ data }: { data: Data }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [isWide])
 
-  const drawer = (
+  const drawer =
+    desk === 'ngl' ? (
+      ngl && nglInputs && nglDefaults ? (
+        <NglDrawer d={ngl} inputs={nglInputs} defaults={nglDefaults} setInputs={(fn) => setNglInputs((i) => (i ? fn(i) : i))} />
+      ) : (
+        <p className="text-[13px] text-subtle">Loading NGL inputs…</p>
+      )
+    ) : (
     <DrawerContent
       data={data}
       inputs={inputs}
@@ -93,12 +148,31 @@ function Shell({ data }: { data: Data }) {
       pipeParity={pipeParity}
       railParity={railParity}
     />
+    )
+
+  const deskToggle = (
+    <div role="group" aria-label="Desk" className="flex shrink-0 rounded-md border border-line p-0.5 text-[12px]">
+      {(['crude', 'ngl'] as const).map((k) => (
+        <a
+          key={k}
+          href={tabHref(k === 'crude' ? 'map' : 'ngl', 'map')}
+          aria-pressed={desk === k}
+          onClick={(e) => {
+            e.preventDefault()
+            switchDesk(k)
+          }}
+          className={`rounded px-2.5 py-1 font-semibold ${desk === k ? 'bg-accent text-on-accent' : 'text-muted hover:text-fg'}`}
+        >
+          {k === 'crude' ? 'Crude' : 'NGL'}
+        </a>
+      ))}
+    </div>
   )
 
   const tabsNav = (
     <nav aria-label="Views" className="no-scrollbar -mx-1 flex overflow-x-auto px-1 max-md:[mask-image:linear-gradient(to_right,#000_85%,transparent)]">
       <div role="tablist" className="flex gap-1">
-        {TABS.map((t) => (
+        {(desk === 'ngl' ? NGL_TABS : CRUDE_TABS).map((t) => (
           <a
             key={t}
             href={tabHref(t, 'map')}
@@ -134,10 +208,16 @@ function Shell({ data }: { data: Data }) {
             )}
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="truncate text-[16px] font-bold uppercase tracking-[0.06em] text-accent">Pipe Dreams</span>
-              <span className="hidden truncate text-[11px] text-muted md:block">Where a Hardisty WCS barrel earns the best netback</span>
+              <span className="hidden truncate text-[11px] text-muted xl:block">Western Canadian egress and export netbacks: crude and NGL</span>
             </span>
+
           </div>
-          {!isPhone && <div className="flex shrink-0 justify-center">{tabsNav}</div>}
+          {!isPhone && (
+            <div className="flex shrink-0 items-center justify-center gap-3">
+              {deskToggle}
+              {tabsNav}
+            </div>
+          )}
           <div className="flex flex-1 items-center justify-end gap-1">
             {isPhone && (
               <button
@@ -156,12 +236,33 @@ function Shell({ data }: { data: Data }) {
             </button>
           </div>
         </div>
-        {isPhone && <div className="px-2 pb-1">{tabsNav}</div>}
+        {isPhone && (
+          <div className="flex items-center gap-2 px-2 pb-1">
+            {deskToggle}
+            <div className="min-w-0 flex-1">{tabsNav}</div>
+          </div>
+        )}
       </header>
 
       {/* Answer strip: the one line the whole app exists to answer */}
       <div className="truncate border-b border-line bg-surface px-3 py-1.5 text-[12.5px] text-muted md:px-4 md:py-2 md:text-[13px]">
-        {isPhone ? (
+        {desk === 'ngl' ? (
+          nglArb ? (
+            <>
+              {isPhone ? 'Best export route: ' : 'Best propane export route now: '}
+              <span className="font-semibold text-fg">{nglArb.winner === 'west_coast' ? 'Canadian West Coast' : 'US Gulf Coast'}</span> to Japan,{' '}
+              <span className="num font-semibold text-accent">{sbbl(Math.max(nglArb.west.spread, nglArb.gulf.spread))}/bbl</span> vs home market
+              {!isPhone && (
+                <span className="text-subtle">
+                  {' '}
+                  · other route <span className="num">{sbbl(Math.min(nglArb.west.spread, nglArb.gulf.spread))}</span>
+                </span>
+              )}
+            </>
+          ) : (
+            <span className="text-subtle">{nglError ? `Couldn’t load NGL data: ${nglError}` : 'Loading NGL desk…'}</span>
+          )
+        ) : isPhone ? (
           <>
             Best: <span className="font-semibold text-fg">{bestR.lane.short}</span>{' '}
             <Money value={bestR.best.netback} className="font-semibold text-accent" />{' '}
@@ -197,6 +298,18 @@ function Shell({ data }: { data: Data }) {
           {tab === 'demand' && <MarketsTab data={data} theme={theme} results={results} />}
           {tab === 'outlook' && <OutlookTab data={data} theme={theme} />}
           {tab === 'method' && <MethodTab data={data} inputs={inputs} bestR={bestR} />}
+          {desk === 'ngl' &&
+            (ngl && nglArb && nglInputs ? (
+              <>
+                {tab === 'ngl' && <NglMapTab d={ngl} theme={theme} arb={nglArb} isPhone={isPhone} />}
+                {tab === 'ngl-arb' && <ArbTab d={ngl} theme={theme} arb={nglArb} />}
+                {tab === 'ngl-balance' && <BalanceTab d={ngl} theme={theme} />}
+                {tab === 'ngl-exports' && <ExportsTab d={ngl} theme={theme} />}
+                {tab === 'ngl-method' && <NglMethodTab d={ngl} arb={nglArb} inputs={nglInputs} />}
+              </>
+            ) : (
+              <div className="grid h-full place-items-center p-6 text-center text-sm text-subtle">{nglError ? `Couldn’t load NGL data: ${nglError}` : 'Loading…'}</div>
+            ))}
         </main>
 
         {/* Phone: inputs as a bottom sheet (opened from the top-bar button) */}
@@ -236,7 +349,7 @@ function Shell({ data }: { data: Data }) {
                 <Icon d={CLOSE} />
               </button>
             </div>
-            <SourceList data={data} />
+            {desk === 'ngl' && ngl ? <NglSourceList d={ngl} /> : <SourceList data={data} />}
           </div>
         </div>
       )}

@@ -17,7 +17,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "public" / "ngl"
+OUT = ROOT / "public" / "ngl-data"
 CONTENT = ROOT / "ngl" / "content"
 RAW = ROOT / "ngl" / "raw"
 

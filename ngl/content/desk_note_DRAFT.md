@@ -1,0 +1,7 @@
+DRAFT for Syed to review and rewrite in his own words. Not published. Copy the bullets you agree with into desk_note.md.
+
+- **US stocks are long going into winter.** 100.4 million bbl on 4 Dec, 9.7 above the 5-year average, after peaking at 110.5 in September (the highest since at least 2018; above the 5-year range in 30 of 36 weeks this season). The base case still ends March around 62, above the 5-year average of 53; only a cold winter (tight case, about 37) takes the market short.
+- **Production is doing the work.** US propane output is running near 3.0 million b/d, about 13% above its 5-year pattern for these weeks; exports (2.2 million b/d over 4 weeks, +35% vs pattern) are absorbing it, and demand is running 13% below pattern so far. The balance hinges on Gulf dock capacity and January weather, not supply.
+- **Freight decides the export arb.** VLGC freight from Houston to Japan is above $300/t against $119/t on average in 2025. At December CP ($730/t), the Gulf spot arb screens about $11/bbl shut while the Prince Rupert route clears about $9/bbl over rail to Conway.
+- **The West Coast edge is distance.** About 10 days to Japan against 25 via Panama. That advantage widens every time Gulf freight or Panama transit costs rise, which supports the RIPET and REEF expansions.
+- **Watch:** January weather (heating degree days), Panama transit costs, Saudi CP for January (late December), and whether Chinese PDH run rates hold up.

@@ -116,7 +116,7 @@ export default function MarketsTab({ data, theme, results }: { data: Data; theme
                   </div>
                   <div>
                     <dt className="text-[11px] text-muted">Canadian crude in</dt>
-                    <dd className="num text-[15px] font-semibold">{imp ? mbd(imp.canadaKbd) : '—'}</dd>
+                    <dd className="num text-[15px] font-semibold">{imp ? mbd(imp.canadaKbd) : '–'}</dd>
                     <dd className="text-[11px] text-subtle">{share != null ? `${Math.round(share * 100)}% of crude imports` : ''}</dd>
                   </div>
                 </dl>

@@ -49,6 +49,8 @@ export function useTheme(): [Theme, () => void] {
 const BASE = import.meta.env.BASE_URL // '/pipe-dreams/'
 /** Old tab names → new ones, so shared links keep working */
 const RENAMED: Record<string, string> = { markets: 'demand' }
+/** Hash aliases (#crude, #ngl deep links from the spec / old shares) */
+const HASH_ALIAS: Record<string, string> = { crude: 'map' }
 
 /** URL for a tab: the first tab is the site root, others are /<tab>. */
 export function tabHref<T extends string>(t: T, fallback: T): string {
@@ -61,7 +63,8 @@ export function usePathTab<T extends string>(tabs: readonly T[], fallback: T): [
     const seg = (RENAMED[raw] ?? raw) as T
     if (tabs.includes(seg)) return seg
     // Old links used the hash (#map, #netbacks…)
-    const h = window.location.hash.slice(1) as T
+    const h0 = window.location.hash.slice(1)
+    const h = (HASH_ALIAS[h0] ?? h0) as T
     return tabs.includes(h) ? h : fallback
   }
   const [tab, setTab] = useState<T>(read)

@@ -1,25 +1,25 @@
 {
- "built_at": "2026-12-15T00:07:58Z",
+ "built_at": "2026-12-15T00:23:53Z",
  "sources": {
   "propane_weekly.json": {
    "ok": true,
-   "updated_at": "2026-12-15T00:07:58Z"
+   "updated_at": "2026-12-15T00:23:53Z"
   },
   "propane_prices.json": {
    "ok": true,
-   "updated_at": "2026-12-15T00:07:58Z"
+   "updated_at": "2026-12-15T00:23:53Z"
   },
   "canada_exports.json": {
    "ok": true,
-   "updated_at": "2026-12-15T00:07:58Z"
+   "updated_at": "2026-12-15T00:23:53Z"
   },
   "propane_projection.json": {
    "ok": true,
-   "updated_at": "2026-12-15T00:07:58Z"
+   "updated_at": "2026-12-15T00:23:53Z"
   },
   "arb.json": {
    "ok": true,
-   "updated_at": "2026-12-15T00:07:58Z"
+   "updated_at": "2026-12-15T00:23:53Z"
   }
  },
  "desk_note": "",

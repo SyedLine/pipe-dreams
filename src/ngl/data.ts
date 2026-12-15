@@ -1,0 +1,231 @@
+/** NGL desk data: JSON written by ngl/scripts/build_ngl.py into public/ngl-data/. */
+import type { Sourced } from '../data'
+
+export interface Obs {
+  period: string
+  value: number
+}
+export interface Weekly {
+  source: string
+  source_url: string
+  retrieved_at: string
+  as_of: string
+  series: Record<'stocks' | 'stocks_padd2' | 'stocks_padd3' | 'production' | 'imports' | 'exports' | 'product_supplied', { id: string; units: string; data: Obs[] }>
+}
+export interface Prices {
+  source: string
+  as_of: string
+  retrieved_at: string
+  daily: Obs[]
+  monthly: { month: string; value: number; days: number }[]
+}
+export interface Projection {
+  as_of: string
+  season: string
+  season_start: string
+  band_seasons: string
+  latest_mmb: number
+  vs_5yr_avg_mmb: number
+  band: { week: number; min: number; max: number; avg: number }[]
+  current: { week: number; date: string; value: number }[]
+  projection: Record<'base' | 'tight' | 'loose', { week: number; date: string; value: number }[]>
+  scenarios: Record<'base' | 'tight' | 'loose', Record<string, number>>
+  end_of_march: { date: string; five_year_avg_mmb: number | null; base: number; tight: number; loose: number }
+  anomaly_decay: number
+  backtest: { season: string; start: string; start_stocks_mmb: number; projected_mmb: number; actual_mmb: number; error_mmb: number }[]
+  backtest_mean_abs_error_mmb: number | null
+  method_comparison: Record<'anomaly' | 'ratio' | 'naive', { label: string; runs: number; mae_mmb: number; bias_mmb: number }>
+  retrieved_at: string
+}
+export interface Exports {
+  source: string
+  retrieved_at: string
+  as_of: string
+  by_mode: { month: string; rail: number; pipeline: number; truck: number; marine: number; total: number }[]
+  destination_columns: string[]
+  by_destination: ({ month: string } & Record<string, number>)[]
+}
+export interface ArbParams {
+  asian_premium_usd_t: number
+  freight_usgc_japan_usd_t: number
+  freight_prince_rupert_japan_usd_t: number
+  us_terminal_fee_cpg: number
+  ca_terminal_fee_cpg: number
+  rail_edmonton_coast_usd_bbl: number
+  rail_edmonton_conway_usd_bbl: number
+  conway_vs_belvieu_cpg: number
+}
+export type ArbKey = keyof ArbParams
+export interface Assumption {
+  value: number
+  label: string
+  source?: string
+  source_url?: string
+  as_of?: string
+}
+export interface ArbFile {
+  retrieved_at: string
+  conversions: { gal_per_bbl: number; bbl_per_tonne_propane: number; label: string }
+  cp: { month: string; cp: number | null; source_url: string; note: string }[]
+  latest: { cp_month: string; cp_usd_t: number; belvieu_date: string; belvieu_cpg: number }
+  history: { month: string; cp_usd_t: number | null; belvieu_cpg?: number; freight_usgc_usd_t?: number; freight_interpolated?: boolean; a_spread?: number; b_spread?: number; winner?: Winner; pending?: boolean }[]
+  history_note: string
+}
+export interface NglNode {
+  id: string
+  kind: 'supply' | 'hub' | 'export' | 'p66' | 'demand'
+  name: string
+  owner: string
+  lon: number
+  lat: number
+  approx: boolean
+  desc: string
+  source: string
+  source_url: string
+}
+export interface Content {
+  desk_note: string
+  drivers: string
+  assumptions: {
+    projection: { anomaly_decay: number; tight: { exports_pct: number; product_supplied_pct: number; label: string }; loose: { exports_pct: number; product_supplied_pct: number; label: string } }
+    conversions: { gal_per_bbl: number; bbl_per_tonne_propane: number; label: string }
+    arb: Record<ArbKey, Assumption>
+    voyage_days: Record<'prince_rupert_japan' | 'ferndale_japan' | 'usgc_japan_panama' | 'usgc_japan_cape', { value: number; source: string }> & { label: string }
+  }
+  nodes: NglNode[]
+}
+export interface Meta {
+  built_at: string
+  sources: Record<string, { ok: boolean; updated_at: string | null; error?: string }>
+}
+export interface NglData {
+  weekly: Weekly
+  prices: Prices
+  projection: Projection
+  exports: Exports
+  arb: ArbFile
+  content: Content
+  meta: Meta
+}
+
+const BASE = `${import.meta.env.BASE_URL}ngl-data/`
+async function get<T>(f: string): Promise<T> {
+  const r = await fetch(BASE + f, { cache: 'no-cache' })
+  if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`)
+  return r.json()
+}
+export async function loadNgl(): Promise<NglData> {
+  const [weekly, prices, projection, exports, arb, content, meta] = await Promise.all([
+    get<Weekly>('propane_weekly.json'),
+    get<Prices>('propane_prices.json'),
+    get<Projection>('propane_projection.json'),
+    get<Exports>('canada_exports.json'),
+    get<ArbFile>('arb.json'),
+    get<Content>('content.json'),
+    get<Meta>('meta.json'),
+  ])
+  return { weekly, prices, projection, exports, arb, content, meta }
+}
+
+// ── Conversions (one place; mirrored in ngl/scripts/arb.py) ──────────────────
+export const GAL_PER_BBL = 42
+export const BBL_PER_T = 12.4
+export const cpgToBbl = (cpg: number) => (cpg * GAL_PER_BBL) / 100 // c/gal x 0.42 = $/bbl
+export const bblToCpg = (usdBbl: number) => (usdBbl * 100) / GAL_PER_BBL
+export const tToBbl = (usdT: number) => usdT / BBL_PER_T
+
+// ── Arb (mirrors ngl/scripts/arb.py) ─────────────────────────────────────────
+export type Winner = 'west_coast' | 'gulf'
+export interface ArbInputs extends ArbParams {
+  cp_usd_t: number
+  belvieu_cpg: number
+}
+export interface Leg {
+  label: string
+  usdBbl: number
+  note?: string
+}
+export interface RouteResult {
+  legs: Leg[]
+  netback: number
+  domesticLabel: string
+  domesticLegs: Leg[]
+  domestic: number
+  spread: number
+}
+export interface ArbResult {
+  asia: number
+  gulf: RouteResult
+  west: RouteResult
+  winner: Winner
+  margin: number
+}
+
+export function computeArb(i: ArbInputs): ArbResult {
+  const asia = tToBbl(i.cp_usd_t + i.asian_premium_usd_t)
+  const belvieu = cpgToBbl(i.belvieu_cpg)
+  const gulfLegs: Leg[] = [
+    { label: 'Asian price (CP + premium)', usdBbl: asia },
+    { label: 'US Gulf terminal fee', usdBbl: -cpgToBbl(i.us_terminal_fee_cpg) },
+    { label: 'Freight USGC to Japan', usdBbl: -tToBbl(i.freight_usgc_japan_usd_t) },
+  ]
+  const westLegs: Leg[] = [
+    { label: 'Asian price (CP + premium)', usdBbl: asia },
+    { label: 'Freight Prince Rupert to Japan', usdBbl: -tToBbl(i.freight_prince_rupert_japan_usd_t) },
+    { label: 'Canadian terminal fee', usdBbl: -cpgToBbl(i.ca_terminal_fee_cpg) },
+    { label: 'Rail Edmonton to coast', usdBbl: -i.rail_edmonton_coast_usd_bbl },
+  ]
+  const sum = (l: Leg[]) => l.reduce((a, x) => a + x.usdBbl, 0)
+  const gulfNet = sum(gulfLegs)
+  const westNet = sum(westLegs)
+  const conway = belvieu + cpgToBbl(i.conway_vs_belvieu_cpg)
+  const westDomestic = conway - i.rail_edmonton_conway_usd_bbl
+  const gulf: RouteResult = {
+    legs: gulfLegs,
+    netback: gulfNet,
+    domesticLabel: 'Mont Belvieu spot',
+    domesticLegs: [{ label: 'Mont Belvieu spot (EIA)', usdBbl: belvieu }],
+    domestic: belvieu,
+    spread: gulfNet - belvieu,
+  }
+  const west: RouteResult = {
+    legs: westLegs,
+    netback: westNet,
+    domesticLabel: 'Conway less rail from Edmonton',
+    domesticLegs: [
+      { label: 'Mont Belvieu spot (EIA)', usdBbl: belvieu },
+      { label: 'Conway vs Mont Belvieu', usdBbl: cpgToBbl(i.conway_vs_belvieu_cpg) },
+      { label: 'Rail Edmonton to Conway', usdBbl: -i.rail_edmonton_conway_usd_bbl },
+    ],
+    domestic: westDomestic,
+    spread: westNet - westDomestic,
+  }
+  const winner: Winner = west.spread > gulf.spread ? 'west_coast' : 'gulf'
+  return { asia, gulf, west, winner, margin: Math.abs(west.spread - gulf.spread) }
+}
+
+export function defaultArbInputs(d: NglData): ArbInputs {
+  const a = d.content.assumptions.arb
+  const p = Object.fromEntries(Object.entries(a).map(([k, v]) => [k, v.value])) as unknown as ArbParams
+  return { ...p, cp_usd_t: d.arb.latest.cp_usd_t, belvieu_cpg: d.arb.latest.belvieu_cpg }
+}
+
+// ── Formatting ───────────────────────────────────────────────────────────────
+export const bbl = (n: number, dp = 2) => `${n < 0 ? '−' : ''}$${Math.abs(n).toFixed(dp)}`
+export const sbbl = (n: number, dp = 2) => `${n >= 0 ? '+' : '−'}$${Math.abs(n).toFixed(dp)}`
+export const cpg = (usdBbl: number, dp = 1) => `${usdBbl < 0 ? '−' : ''}${Math.abs(bblToCpg(usdBbl)).toFixed(dp)}¢`
+export const mmb = (n: number, dp = 1) => `${n.toFixed(dp)} MMbbl`
+export const kbd = (n: number, dp = 0) => `${Math.round(n * 10 ** dp) / 10 ** dp} kb/d`
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+export function fmtDate(iso: string): string {
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number)
+  return d ? `${d} ${MONTHS[m - 1]} ${y}` : `${MONTHS[m - 1]} ${y}`
+}
+export const fmtMonth = (ym: string) => {
+  const [y, m] = ym.split('-').map(Number)
+  return `${MONTHS[m - 1]} ${y}`
+}
+
+/** A Sourced object for tooltips (shared hover helper `tipFor`). */
+export const src = (label: string, source: string, asOf = ''): Sourced => ({ label, source, asOf, sourceUrl: '' })
+export const ASSUME = 'Illustrative assumption, adjust'
