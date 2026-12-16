@@ -1,14 +1,10 @@
 {
  "source": "NOAA Climate Prediction Center, daily heating degree days weighted by households heating with bottled/tank LP gas (CONUS)",
  "source_url": "https://ftp.cpc.ncep.noaa.gov/htdocs/degree_days/weighted/daily_data/",
- "retrieved_at": "2026-12-15T17:47:51Z",
+ "retrieved_at": "2026-12-16T16:48:31Z",
  "units": "heating degree days (°F) per EIA week",
- "as_of": "2026-12-13",
+ "as_of": "2026-12-14",
  "daily_last_14": [
-  {
-   "period": "2026-11-30",
-   "value": 21.0
-  },
   {
    "period": "2026-12-01",
    "value": 22.0
@@ -60,6 +56,10 @@
   {
    "period": "2026-12-13",
    "value": 24.0
+  },
+  {
+   "period": "2026-12-14",
+   "value": 23.0
   }
  ],
  "weekly": [

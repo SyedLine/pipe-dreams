@@ -18,74 +18,127 @@
     "prior12": 12
    },
    "IN": {
-    "last12": 0,
-    "prior12": 0
+    "last12": 10,
+    "prior12": 12
    }
   },
   "included": [
-   "JP"
+   "JP",
+   "IN"
   ],
   "rows": [
    {
     "origin": "US",
-    "last12": 301.7,
-    "prior12": 266.4,
+    "last12": 451.6,
+    "prior12": 308.5,
     "by_buyer": {
-     "JP": 301.7
+     "JP": 301.7,
+     "IN": 149.9
     },
     "group": "US"
    },
    {
-    "origin": "Australia",
-    "last12": 10.9,
-    "prior12": 21.2,
+    "origin": "UAE",
+    "last12": 179.0,
+    "prior12": 261.8,
     "by_buyer": {
-     "JP": 10.9
-    },
-    "group": "Other"
-   },
-   {
-    "origin": "Saudi Arabia",
-    "last12": 1.3,
-    "prior12": 0.0,
-    "by_buyer": {
-     "JP": 1.3
+     "JP": 0,
+     "IN": 179.0
     },
     "group": "Middle East"
-   },
-   {
-    "origin": "Other",
-    "last12": 0.7,
-    "prior12": 2.9,
-    "by_buyer": {
-     "JP": 0.7
-    },
-    "group": "Other"
    },
    {
     "origin": "Qatar",
-    "last12": 0.3,
-    "prior12": 3.6,
+    "last12": 105.0,
+    "prior12": 151.4,
     "by_buyer": {
-     "JP": 0.3
+     "JP": 0.3,
+     "IN": 104.7
     },
     "group": "Middle East"
    },
    {
-    "origin": "UAE",
-    "last12": 0.0,
-    "prior12": 2.1,
+    "origin": "Saudi Arabia",
+    "last12": 72.8,
+    "prior12": 103.5,
     "by_buyer": {
-     "JP": 0
+     "JP": 1.3,
+     "IN": 71.5
     },
     "group": "Middle East"
    },
    {
     "origin": "Kuwait",
-    "last12": 0.0,
+    "last12": 72.4,
+    "prior12": 121.9,
+    "by_buyer": {
+     "JP": 0.0,
+     "IN": 72.4
+    },
+    "group": "Middle East"
+   },
+   {
+    "origin": "Other",
+    "last12": 13.6,
+    "prior12": 3.5,
+    "by_buyer": {
+     "JP": 0.7,
+     "IN": 12.8
+    },
+    "group": "Other"
+   },
+   {
+    "origin": "Australia",
+    "last12": 13.0,
+    "prior12": 22.7,
+    "by_buyer": {
+     "JP": 10.9,
+     "IN": 2.1
+    },
+    "group": "Other"
+   },
+   {
+    "origin": "Oman",
+    "last12": 8.3,
+    "prior12": 12.8,
+    "by_buyer": {
+     "IN": 8.3
+    },
+    "group": "Middle East"
+   },
+   {
+    "origin": "Iran",
+    "last12": 7.8,
     "prior12": 0.0,
     "by_buyer": {
-     "JP": 0.0
+     "IN": 7.8
+    },
+    "group": "Middle East"
+   },
+   {
+    "origin": "Bahrain",
+    "last12": 6.4,
+    "prior12": 5.9,
+    "by_buyer": {
+     "IN": 6.4
+    },
+    "group": "Middle East"
+   },
+   {
+    "origin": "Russia",
+    "last12": 3.2,
+    "prior12": 3.3,
+    "by_buyer": {
+     "IN": 3.2
+    },
+    "group": "Russia"
+   },
+   {
+    "origin": "Iraq",
+    "last12": 0.5,
+    "prior12": 0.8,
+    "by_buyer": {
+     "IN": 0.5
     },
     "group": "Middle East"
    },
@@ -102,7 +155,7 @@
  },
  "source": "JODI Oil World Database (secondary products, LPG, kb/d); UN Comtrade monthly imports by origin, HS 271112 + 271113 (buyers' customs records)",
  "source_url": "https://www.jodidata.org/oil/database/data-downloads.aspx",
- "retrieved_at": "2026-12-16T16:46:35Z",
+ "retrieved_at": "2026-12-16T16:54:09Z",
  "units": "thousand barrels per day (Comtrade tonnes converted at 12.4 bbl/t propane, 10.8 bbl/t butanes)",
  "countries": {
   "US": {
@@ -3303,6 +3356,425 @@
       "Other": 1.1,
       "US": 0.0
      }
+    },
+    {
+     "month": "2024-04",
+     "total_kbd": 701.8,
+     "by_origin_kbd": {
+      "UAE": 361.7,
+      "Qatar": 151.8,
+      "Saudi Arabia": 98.0,
+      "Kuwait": 65.7,
+      "Oman": 12.4,
+      "Bahrain": 12.3,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2024-05",
+     "total_kbd": 603.3,
+     "by_origin_kbd": {
+      "UAE": 269.6,
+      "Qatar": 128.7,
+      "Kuwait": 89.5,
+      "Saudi Arabia": 89.3,
+      "Oman": 13.5,
+      "US": 8.0,
+      "Bahrain": 4.7,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2024-06",
+     "total_kbd": 702.8,
+     "by_origin_kbd": {
+      "UAE": 280.6,
+      "Qatar": 168.4,
+      "Saudi Arabia": 125.3,
+      "Kuwait": 100.9,
+      "Oman": 14.9,
+      "Bahrain": 8.1,
+      "Russia": 4.3,
+      "Other": 0.4
+     }
+    },
+    {
+     "month": "2024-07",
+     "total_kbd": 774.5,
+     "by_origin_kbd": {
+      "UAE": 372.7,
+      "Qatar": 147.1,
+      "Kuwait": 115.4,
+      "Saudi Arabia": 99.4,
+      "Bahrain": 16.0,
+      "Oman": 14.6,
+      "Iraq": 8.3,
+      "Other": 1.0
+     }
+    },
+    {
+     "month": "2024-08",
+     "total_kbd": 754.7,
+     "by_origin_kbd": {
+      "UAE": 240.2,
+      "Qatar": 224.9,
+      "Saudi Arabia": 133.3,
+      "Kuwait": 124.8,
+      "Bahrain": 15.9,
+      "Iraq": 7.5,
+      "Oman": 7.5,
+      "Other": 0.5
+     }
+    },
+    {
+     "month": "2024-09",
+     "total_kbd": 671.7,
+     "by_origin_kbd": {
+      "UAE": 280.0,
+      "Qatar": 189.1,
+      "Saudi Arabia": 108.8,
+      "Kuwait": 89.9,
+      "Oman": 3.6,
+      "US": 0.3,
+      "Iraq": 0.1,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2024-10",
+     "total_kbd": 769.1,
+     "by_origin_kbd": {
+      "UAE": 262.3,
+      "Kuwait": 166.1,
+      "Qatar": 163.3,
+      "Saudi Arabia": 145.7,
+      "Oman": 24.0,
+      "Bahrain": 7.2,
+      "US": 0.5,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2024-11",
+     "total_kbd": 662.0,
+     "by_origin_kbd": {
+      "UAE": 239.8,
+      "Kuwait": 178.3,
+      "Qatar": 115.6,
+      "Saudi Arabia": 111.6,
+      "Oman": 14.5,
+      "Other": 0.9,
+      "Bahrain": 0.6,
+      "US": 0.5,
+      "Iraq": 0.2
+     }
+    },
+    {
+     "month": "2024-12",
+     "total_kbd": 693.3,
+     "by_origin_kbd": {
+      "UAE": 243.7,
+      "Qatar": 145.2,
+      "Kuwait": 135.2,
+      "Saudi Arabia": 104.3,
+      "US": 33.4,
+      "Bahrain": 16.0,
+      "Oman": 14.9,
+      "Other": 0.6
+     }
+    },
+    {
+     "month": "2025-01",
+     "total_kbd": 797.6,
+     "by_origin_kbd": {
+      "UAE": 248.4,
+      "Qatar": 244.2,
+      "Kuwait": 166.9,
+      "Saudi Arabia": 114.6,
+      "Oman": 16.8,
+      "Bahrain": 4.5,
+      "US": 2.1,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-02",
+     "total_kbd": 581.7,
+     "by_origin_kbd": {
+      "UAE": 236.6,
+      "Qatar": 140.2,
+      "Kuwait": 91.4,
+      "Saudi Arabia": 81.8,
+      "Australia": 17.0,
+      "Oman": 9.6,
+      "Bahrain": 5.0,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-03",
+     "total_kbd": 729.9,
+     "by_origin_kbd": {
+      "UAE": 319.9,
+      "Kuwait": 147.1,
+      "Qatar": 126.2,
+      "Saudi Arabia": 106.1,
+      "Oman": 17.9,
+      "Bahrain": 7.2,
+      "Iraq": 4.6,
+      "Other": 0.7
+     }
+    },
+    {
+     "month": "2025-04",
+     "total_kbd": 644.0,
+     "by_origin_kbd": {
+      "UAE": 278.4,
+      "Qatar": 157.2,
+      "Kuwait": 93.9,
+      "Saudi Arabia": 89.1,
+      "Oman": 16.6,
+      "Bahrain": 8.9,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-05",
+     "total_kbd": 645.6,
+     "by_origin_kbd": {
+      "UAE": 234.8,
+      "Qatar": 144.7,
+      "Kuwait": 115.5,
+      "Saudi Arabia": 96.3,
+      "US": 27.7,
+      "Oman": 17.9,
+      "Bahrain": 8.7,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-06",
+     "total_kbd": 653.9,
+     "by_origin_kbd": {
+      "UAE": 195.0,
+      "Qatar": 115.2,
+      "Kuwait": 105.2,
+      "US": 104.4,
+      "Saudi Arabia": 98.2,
+      "Russia": 16.2,
+      "Oman": 13.9,
+      "Other": 5.7
+     }
+    },
+    {
+     "month": "2025-07",
+     "total_kbd": 768.7,
+     "by_origin_kbd": {
+      "UAE": 279.7,
+      "US": 156.1,
+      "Saudi Arabia": 114.3,
+      "Qatar": 107.0,
+      "Kuwait": 102.3,
+      "Russia": 7.2,
+      "Oman": 2.0,
+      "Other": 0.2
+     }
+    },
+    {
+     "month": "2025-08",
+     "total_kbd": 715.1,
+     "by_origin_kbd": {
+      "UAE": 219.7,
+      "Qatar": 146.5,
+      "Kuwait": 129.8,
+      "US": 100.0,
+      "Saudi Arabia": 84.3,
+      "Oman": 13.1,
+      "Bahrain": 13.0,
+      "Russia": 8.4,
+      "Iraq": 0.3,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-09",
+     "total_kbd": 747.9,
+     "by_origin_kbd": {
+      "UAE": 290.5,
+      "Qatar": 162.1,
+      "Saudi Arabia": 151.6,
+      "Kuwait": 84.5,
+      "US": 42.2,
+      "Oman": 8.7,
+      "Russia": 8.1,
+      "Iraq": 0.3,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-10",
+     "total_kbd": 760.3,
+     "by_origin_kbd": {
+      "UAE": 330.7,
+      "Qatar": 168.8,
+      "Kuwait": 112.2,
+      "Saudi Arabia": 89.2,
+      "US": 39.5,
+      "Oman": 7.6,
+      "Bahrain": 7.5,
+      "Iraq": 4.8,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-11",
+     "total_kbd": 910.7,
+     "by_origin_kbd": {
+      "UAE": 388.0,
+      "Qatar": 214.6,
+      "Saudi Arabia": 136.2,
+      "Kuwait": 127.8,
+      "US": 22.4,
+      "Oman": 14.0,
+      "Bahrain": 7.0,
+      "Other": 0.4,
+      "Iraq": 0.1
+     }
+    },
+    {
+     "month": "2025-12",
+     "total_kbd": 778.8,
+     "by_origin_kbd": {
+      "UAE": 279.7,
+      "Kuwait": 171.9,
+      "Qatar": 148.2,
+      "Saudi Arabia": 96.2,
+      "US": 49.7,
+      "Other": 9.8,
+      "Bahrain": 8.3,
+      "Oman": 7.6,
+      "Russia": 7.3
+     }
+    },
+    {
+     "month": "2026-01",
+     "total_kbd": 737.0,
+     "by_origin_kbd": {
+      "UAE": 284.4,
+      "Qatar": 139.5,
+      "Kuwait": 123.2,
+      "Saudi Arabia": 105.1,
+      "US": 69.4,
+      "Oman": 7.9,
+      "Bahrain": 7.5,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2026-02",
+     "total_kbd": 813.4,
+     "by_origin_kbd": {
+      "UAE": 273.3,
+      "Qatar": 217.0,
+      "Saudi Arabia": 111.4,
+      "Kuwait": 105.2,
+      "US": 85.9,
+      "Russia": 12.2,
+      "Bahrain": 7.8,
+      "Other": 0.2,
+      "Oman": 0.2
+     }
+    },
+    {
+     "month": "2026-03",
+     "total_kbd": 381.1,
+     "by_origin_kbd": {
+      "UAE": 112.2,
+      "US": 80.5,
+      "Qatar": 72.8,
+      "Saudi Arabia": 61.1,
+      "Kuwait": 29.9,
+      "Bahrain": 15.2,
+      "Other": 9.4,
+      "Oman": 0.2
+     }
+    },
+    {
+     "month": "2026-04",
+     "total_kbd": 430.1,
+     "by_origin_kbd": {
+      "US": 150.0,
+      "UAE": 91.9,
+      "Saudi Arabia": 80.0,
+      "Qatar": 48.2,
+      "Iran": 26.4,
+      "Kuwait": 23.6,
+      "Other": 9.0,
+      "Bahrain": 1.1
+     }
+    },
+    {
+     "month": "2026-05",
+     "total_kbd": 462.0,
+     "by_origin_kbd": {
+      "US": 180.7,
+      "UAE": 107.0,
+      "Saudi Arabia": 50.3,
+      "Qatar": 40.8,
+      "Other": 18.9,
+      "Oman": 15.7,
+      "Iran": 13.9,
+      "Australia": 12.7,
+      "Kuwait": 11.3,
+      "Russia": 10.7
+     }
+    },
+    {
+     "month": "2026-06",
+     "total_kbd": 572.7,
+     "by_origin_kbd": {
+      "US": 281.2,
+      "UAE": 123.4,
+      "Qatar": 57.2,
+      "Saudi Arabia": 37.2,
+      "Kuwait": 29.2,
+      "Oman": 16.9,
+      "Iran": 14.0,
+      "Other": 7.8,
+      "Australia": 4.0,
+      "Russia": 1.9
+     }
+    },
+    {
+     "month": "2026-07",
+     "total_kbd": 569.3,
+     "by_origin_kbd": {
+      "US": 325.2,
+      "UAE": 65.5,
+      "Kuwait": 59.2,
+      "Qatar": 46.3,
+      "Saudi Arabia": 25.9,
+      "Other": 22.6,
+      "Iran": 12.7,
+      "Oman": 7.4,
+      "Australia": 4.6
+     }
+    },
+    {
+     "month": "2026-08",
+     "total_kbd": 531.2,
+     "by_origin_kbd": {
+      "US": 254.0,
+      "UAE": 65.0,
+      "Qatar": 62.3,
+      "Other": 50.3,
+      "Kuwait": 42.5,
+      "Bahrain": 17.4,
+      "Oman": 13.4,
+      "Saudi Arabia": 11.1,
+      "Iran": 10.6,
+      "Iraq": 4.6
+     }
     }
    ]
   }
@@ -3346,15 +3818,21 @@
   },
   "IN": {
    "last12": {
-    "US": 0.4,
+    "US": 20.5,
     "Canada": 0.0,
-    "Middle East": 98.2,
-    "Russia": 0.0,
-    "Other": 1.4
+    "Middle East": 77.0,
+    "Russia": 0.5,
+    "Other": 1.9
    },
-   "prior12": null,
-   "last12_from": "2024-01",
-   "last12_to": "2024-03"
+   "prior12": {
+    "US": 5.1,
+    "Canada": 0.0,
+    "Middle East": 94.2,
+    "Russia": 0.4,
+    "Other": 0.3
+   },
+   "last12_from": "2025-09",
+   "last12_to": "2026-08"
   }
  },
  "mideast": [
@@ -3380,8 +3858,8 @@
   "comtrade_monthly": {
    "JP": "2026-10",
    "KR": "2025-12",
-   "IN": "2024-03"
+   "IN": "2026-08"
   },
-  "comtrade_note": "Comtrade daily quota exceeded"
+  "comtrade_note": null
  }
 }
