@@ -65,12 +65,12 @@
         "benchmark": "wti"
       },
       "houston": {
-        "value": -23.0,
+        "value": -23,
         "benchmark": "wti",
         "normal": -4.5
       },
       "port-arthur": {
-        "value": -23.0,
+        "value": -23,
         "benchmark": "wti",
         "normal": -4.5
       },
@@ -107,7 +107,7 @@
         "benchmark": "wti"
       },
       "houston-keystone": {
-        "value": -23.0,
+        "value": -23,
         "benchmark": "wti",
         "normal": -4.5
       },
@@ -203,7 +203,7 @@
       "label": "WTI Cushing spot (monthly average)",
       "source": "U.S. EIA, series RWTC",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RWTC&f=M",
-      "fetchedAt": "2026-12-14T03:37:50.441Z",
+      "fetchedAt": "2026-12-16T20:56:33.100Z",
       "stale": false
     },
     "brent": {
@@ -263,10 +263,10 @@
       "label": "Brent spot (monthly average)",
       "source": "U.S. EIA, series RBRTE",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=M",
-      "fetchedAt": "2026-12-14T03:37:50.441Z",
+      "fetchedAt": "2026-12-16T20:56:33.100Z",
       "stale": false,
-      "spreadToWti": 13.55,
-      "spreadMonth": "2026-12-01..2026-12-08"
+      "spreadToWti": 10.56,
+      "spreadMonth": "2026-12-01..2026-12-15"
     },
     "ans": {
       "value": 90.36,
@@ -325,7 +325,7 @@
       "label": "Alaska North Slope first purchase price",
       "source": "U.S. EIA, series F005071__3",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=F005071__3&f=M",
-      "fetchedAt": "2026-12-14T03:37:50.441Z",
+      "fetchedAt": "2026-12-16T20:56:33.100Z",
       "stale": false,
       "spreadToWti": -6.95,
       "spreadMonth": "2026-09"
@@ -353,7 +353,7 @@
       "label": "Crude oil imports by PADD of processing, annual (from Canada vs all countries)",
       "source": "U.S. EIA, PAD District Imports by Country of Origin",
       "sourceUrl": "",
-      "fetchedAt": "2026-12-14T03:37:50.441Z",
+      "fetchedAt": "2026-12-16T20:56:33.100Z",
       "stale": false
     }
   },
@@ -376,7 +376,7 @@
     "label": "USD/CAD (monthly average)",
     "source": "Bank of Canada, Valet API series FXMUSDCAD",
     "sourceUrl": "https://www.bankofcanada.ca/rates/exchange/monthly-exchange-rates/",
-    "fetchedAt": "2026-12-14T03:37:50.441Z",
+    "fetchedAt": "2026-12-16T20:56:33.100Z",
     "stale": false
   },
   "quality": {
@@ -390,7 +390,7 @@
     "label": "Western Canadian Select, most recent sample",
     "source": "Crude Quality Inc., CrudeMonitor.ca",
     "sourceUrl": "https://www.crudemonitor.ca/crudes/crude.php?acr=WCS",
-    "fetchedAt": "2026-12-14T03:37:50.441Z",
+    "fetchedAt": "2026-12-16T20:56:33.100Z",
     "stale": false
   },
   "throughput": {
@@ -581,7 +581,7 @@
       "label": "Enbridge Mainline, ex-Gretna (all products) vs available capacity",
       "source": "Canada Energy Regulator, Pipeline Throughput and Capacity open data",
       "sourceUrl": "https://www.cer-rec.gc.ca/open/energy/throughput-capacity/enbridge-mainline-throughput-and-capacity.csv",
-      "fetchedAt": "2026-12-14T03:37:50.441Z",
+      "fetchedAt": "2026-12-16T20:56:33.100Z",
       "stale": false
     },
     "tmx": {
@@ -736,23 +736,23 @@
       "label": "Trans Mountain, system throughput vs available capacity",
       "source": "Canada Energy Regulator, Pipeline Throughput and Capacity open data",
       "sourceUrl": "https://www.cer-rec.gc.ca/open/energy/throughput-capacity/trans-mountain-throughput-and-capacity.csv",
-      "fetchedAt": "2026-12-14T03:37:50.441Z",
+      "fetchedAt": "2026-12-16T20:56:33.100Z",
       "stale": false
     }
   },
-  "generatedAt": "2026-12-14T03:37:50.441Z",
+  "generatedAt": "2026-12-16T20:56:33.100Z",
   "spreads": {
     "brentWti": {
-      "value": 13.55,
+      "value": 10.56,
       "unit": "US$/bbl",
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-15",
       "from": "2026-12-01",
-      "to": "2026-12-08",
-      "days": 6,
-      "label": "Brent − WTI, average of 6 daily spreads 2026-12-01 to 2026-12-08",
+      "to": "2026-12-15",
+      "days": 11,
+      "label": "Dated Brent − WTI Cushing spot, average of 11 daily spreads 2026-12-01 to 2026-12-15",
       "source": "U.S. EIA daily spot prices, series RBRTE − RWTC",
       "sourceUrl": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
-      "fetchedAt": "2026-12-14T03:37:50.441Z",
+      "fetchedAt": "2026-12-16T20:56:33.100Z",
       "stale": false
     }
   },
@@ -986,9 +986,9 @@
         "date": "2026-12-12"
       },
       {
-        "projectId": "tmx-opt",
-        "title": "New Trans Mountain Expansion Pushes Capacity Near 1M b/d",
-        "outlet": "Energy Intelligence",
+        "projectId": "prairie-connector",
+        "title": "Trump renews call for Keystone XL",
+        "outlet": "Independent Journal Review",
         "date": "2026-12-04"
       },
       {
@@ -999,39 +999,27 @@
       },
       {
         "projectId": "tmx-opt",
-        "title": "19-mile, 210,000-bpd Trans Mountain expansion to test shipper interest by early January",
-        "outlet": "pgjonline.com",
-        "date": "2026-11-29"
-      },
-      {
-        "projectId": "tmx-opt",
-        "title": "After Trans Mountain’s costly, delayed expansion, oil pipeline returns $3 billion to Ottawa",
-        "outlet": "Edmonton Journal",
-        "date": "2026-11-27"
-      },
-      {
-        "projectId": "tmx-opt",
-        "title": "Canada's Trans Mountain to gauge shipping interest by early January in oil pipeline expansion",
-        "outlet": "Reuters",
-        "date": "2026-11-27"
-      },
-      {
-        "projectId": "tmx-opt",
-        "title": "Project to boost Trans Mountain pipeline flows starts up ahead of schedule",
+        "title": "Trans Mountain Reports Q3 2026 Results",
         "outlet": "The Globe and Mail",
         "date": "2026-11-27"
       },
       {
         "projectId": "tmx-opt",
-        "title": "THE BIG ADD – Trans Mountain Adds 90,000 Barrels a Day of Pipeline Capacity Ahead of Schedule",
-        "outlet": "EnergyNow",
+        "title": "Project to increase Trans Mountain pipeline flows starts up ahead of schedule",
+        "outlet": "The Canadian Press",
         "date": "2026-11-27"
       },
       {
-        "projectId": "pacific-link",
-        "title": "First Nations challenging Pacific Link pipeline’s national-interest designation",
-        "outlet": "CBC.ca",
-        "date": "2026-11-06"
+        "projectId": "tmx-opt",
+        "title": "Canada's Trans Mountain to gauge shipping interest by early January in oil pipeline expansion",
+        "outlet": "MSN",
+        "date": "2026-11-27"
+      },
+      {
+        "projectId": "prairie-connector",
+        "title": "South Bow advances Prairie Connector due diligence ahead of mid-2027 decision",
+        "outlet": "Yahoo Finance Canada",
+        "date": "2026-11-05"
       },
       {
         "projectId": "pacific-link",
@@ -1053,6 +1041,12 @@
       },
       {
         "projectId": "pacific-link",
+        "title": "Canada fast-tracks 1mn b/d Pacific Link pipeline",
+        "outlet": "Argus Media",
+        "date": "2026-10-01"
+      },
+      {
+        "projectId": "pacific-link",
         "title": "Canada designates Pacific Link oil pipeline as project of national interest",
         "outlet": "Yahoo Finance",
         "date": "2026-10-01"
@@ -1062,13 +1056,19 @@
         "title": "Trans Mountain toll deal wins approval from Canadian energy regulator, raising contracted capacity to 90%",
         "outlet": "Seeking Alpha",
         "date": "2026-09-29"
+      },
+      {
+        "projectId": "tmx-opt",
+        "title": "Asia poised to take 70% of Canadian oil exports as Trans Mountain expansion cuts reliance on US market",
+        "outlet": "MSN",
+        "date": "2026-09-08"
       }
     ],
-    "asOf": "2026-12-14",
+    "asOf": "2026-12-16",
     "label": "Recent headlines about proposed egress projects",
     "source": "Bing News search, filtered by project",
     "sourceUrl": "",
-    "fetchedAt": "2026-12-14T03:37:50.441Z",
+    "fetchedAt": "2026-12-16T20:56:33.100Z",
     "stale": false
   },
   "markets": {
