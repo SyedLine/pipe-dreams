@@ -29,10 +29,10 @@
   "rows": [
    {
     "origin": "US",
-    "last12": 451.6,
-    "prior12": 308.5,
+    "last12": 398.3,
+    "prior12": 277.2,
     "by_buyer": {
-     "JP": 301.7,
+     "JP": 248.4,
      "IN": 149.9
     },
     "group": "US"
@@ -76,6 +76,15 @@
      "IN": 72.4
     },
     "group": "Middle East"
+   },
+   {
+    "origin": "Canada",
+    "last12": 53.3,
+    "prior12": 75.3,
+    "by_buyer": {
+     "JP": 53.3
+    },
+    "group": "Canada"
    },
    {
     "origin": "Other",
@@ -141,21 +150,234 @@
      "IN": 0.5
     },
     "group": "Middle East"
-   },
-   {
-    "origin": "Canada",
-    "last12": 0.0,
-    "prior12": 44.0,
-    "by_buyer": {
-     "JP": 0
-    },
-    "group": "Canada"
    }
   ]
  },
+ "canada_exports": {
+  "rows": [
+   {
+    "month": "2024-10",
+    "US": 371.7,
+    "Japan": 188.4,
+    "Korea": 37.1,
+    "Mexico": 1.7,
+    "Other": 0.2
+   },
+   {
+    "month": "2024-11",
+    "US": 378.9,
+    "Japan": 151.6,
+    "Korea": 18.6,
+    "Mexico": 2.1,
+    "Other": 0.2
+   },
+   {
+    "month": "2024-12",
+    "US": 450.9,
+    "Japan": 190.9,
+    "Korea": 27.8,
+    "Mexico": 0.7,
+    "Other": 0.5
+   },
+   {
+    "month": "2025-01",
+    "US": 570.7,
+    "Japan": 150.3,
+    "Korea": 46.3,
+    "Other": 0.4
+   },
+   {
+    "month": "2025-02",
+    "US": 494.5,
+    "Japan": 150.3,
+    "Korea": 18.6,
+    "Mexico": 0.9,
+    "Other": 0.2
+   },
+   {
+    "month": "2025-03",
+    "US": 395.8,
+    "Japan": 149.9,
+    "Mexico": 19.2,
+    "Korea": 18.5,
+    "Other": 0.5
+   },
+   {
+    "month": "2025-04",
+    "US": 292.7,
+    "Japan": 112.8,
+    "Korea": 65.4,
+    "Mexico": 17.1,
+    "China": 9.3
+   },
+   {
+    "month": "2025-05",
+    "US": 226.0,
+    "Japan": 150.3,
+    "China": 27.7,
+    "Mexico": 13.9,
+    "Other": 0.0
+   },
+   {
+    "month": "2025-06",
+    "US": 249.3,
+    "China": 131.3,
+    "Japan": 74.8,
+    "Mexico": 20.8,
+    "Korea": 9.2,
+    "Other": 0.0
+   },
+   {
+    "month": "2025-07",
+    "US": 254.0,
+    "China": 149.7,
+    "Japan": 37.6,
+    "Mexico": 12.1,
+    "Other": 0.0
+   },
+   {
+    "month": "2025-08",
+    "US": 265.5,
+    "China": 140.4,
+    "Japan": 37.6,
+    "Mexico": 12.0,
+    "Other": 0.0
+   },
+   {
+    "month": "2025-09",
+    "US": 275.5,
+    "China": 84.4,
+    "Japan": 75.2,
+    "Korea": 56.0,
+    "Mexico": 16.8
+   },
+   {
+    "month": "2025-10",
+    "US": 319.7,
+    "Japan": 150.3,
+    "China": 37.6,
+    "Korea": 27.7,
+    "Mexico": 11.2,
+    "Other": 0.0
+   },
+   {
+    "month": "2025-11",
+    "US": 380.1,
+    "Japan": 112.8,
+    "China": 75.2,
+    "Korea": 27.7,
+    "Mexico": 6.0,
+    "Other": 0.0
+   },
+   {
+    "month": "2025-12",
+    "US": 450.7,
+    "Japan": 112.8,
+    "Korea": 74.5,
+    "Other": 0.0
+   },
+   {
+    "month": "2026-01",
+    "US": 461.4,
+    "China": 75.2,
+    "Korea": 56.0,
+    "Japan": 37.6,
+    "Mexico": 0.2,
+    "Other": 0.0
+   },
+   {
+    "month": "2026-02",
+    "US": 476.3,
+    "China": 150.3,
+    "Japan": 37.6,
+    "Korea": 27.8,
+    "Mexico": 2.2
+   },
+   {
+    "month": "2026-03",
+    "US": 408.5,
+    "China": 150.3,
+    "Korea": 36.9,
+    "Mexico": 7.0,
+    "Other": 0.0
+   },
+   {
+    "month": "2026-04",
+    "US": 333.5,
+    "China": 112.8,
+    "Japan": 75.2,
+    "Korea": 65.4,
+    "Mexico": 11.9,
+    "Other": 0.0
+   },
+   {
+    "month": "2026-05",
+    "US": 311.0,
+    "China": 112.8,
+    "Japan": 37.6,
+    "Korea": 27.7,
+    "Mexico": 9.9,
+    "Other": 0.0
+   },
+   {
+    "month": "2026-06",
+    "US": 430.1,
+    "China": 122.0,
+    "Japan": 75.2,
+    "Mexico": 20.4,
+    "Korea": 18.5,
+    "Other": 0.0
+   },
+   {
+    "month": "2026-07",
+    "US": 301.5,
+    "China": 93.7,
+    "Korea": 72.7,
+    "Japan": 37.6,
+    "Mexico": 22.7,
+    "Other": 0.0
+   },
+   {
+    "month": "2026-08",
+    "US": 296.6,
+    "China": 93.6,
+    "Japan": 75.2,
+    "Korea": 46.8,
+    "Mexico": 19.0,
+    "Other": 0.0
+   },
+   {
+    "month": "2026-09",
+    "US": 320.6,
+    "Korea": 84.4,
+    "China": 46.8,
+    "Japan": 37.6,
+    "Mexico": 15.1
+   }
+  ],
+  "last12": {
+   "Japan": 65.8,
+   "US": 374.2,
+   "Other": 0.0,
+   "Mexico": 10.5,
+   "Korea": 47.2,
+   "China": 89.2
+  },
+  "prior12": {
+   "Japan": 122.5,
+   "US": 352.1,
+   "Other": 0.2,
+   "Mexico": 9.8,
+   "Korea": 24.8,
+   "China": 45.2
+  },
+  "last12_from": "2025-10",
+  "last12_to": "2026-09",
+  "source": "UN Comtrade, Canada's reported exports by destination, HS 271112 + 271113"
+ },
  "source": "JODI Oil World Database (secondary products, LPG, kb/d); UN Comtrade monthly imports by origin, HS 271112 + 271113 (buyers' customs records)",
  "source_url": "https://www.jodidata.org/oil/database/data-downloads.aspx",
- "retrieved_at": "2026-12-16T16:54:09Z",
+ "retrieved_at": "2026-12-16T17:18:41Z",
  "units": "thousand barrels per day (Comtrade tonnes converted at 12.4 bbl/t propane, 10.8 bbl/t butanes)",
  "countries": {
   "US": {
@@ -2908,88 +3130,106 @@
      "month": "2025-06",
      "total_kbd": 287.5,
      "by_origin_kbd": {
-      "US": 276.0,
+      "US": 201.2,
+      "Canada": 74.8,
       "Australia": 9.4,
       "UAE": 1.4,
       "Other": 0.8
-     }
+     },
+     "canada_reassigned_kbd": 74.8
     },
     {
      "month": "2025-07",
      "total_kbd": 310.3,
      "by_origin_kbd": {
-      "US": 295.0,
+      "US": 257.4,
+      "Canada": 37.6,
       "Australia": 14.7,
       "Other": 0.5,
       "Saudi Arabia": 0.1
-     }
+     },
+     "canada_reassigned_kbd": 37.6
     },
     {
      "month": "2025-08",
      "total_kbd": 299.7,
      "by_origin_kbd": {
-      "US": 286.3,
+      "US": 248.7,
+      "Canada": 37.6,
       "Australia": 12.9,
       "Other": 0.5
-     }
+     },
+     "canada_reassigned_kbd": 37.6
     },
     {
      "month": "2025-09",
      "total_kbd": 261.6,
      "by_origin_kbd": {
-      "US": 251.6,
+      "US": 176.4,
+      "Canada": 75.2,
       "Other": 9.0,
       "Australia": 1.1
-     }
+     },
+     "canada_reassigned_kbd": 75.2
     },
     {
      "month": "2025-10",
      "total_kbd": 327.8,
      "by_origin_kbd": {
-      "US": 326.1,
+      "US": 175.8,
+      "Canada": 150.3,
       "Australia": 1.1,
       "Other": 0.7
-     }
+     },
+     "canada_reassigned_kbd": 150.3
     },
     {
      "month": "2025-11",
      "total_kbd": 293.4,
      "by_origin_kbd": {
-      "US": 285.4,
+      "US": 172.6,
+      "Canada": 112.8,
       "Australia": 7.0,
       "Other": 1.0
-     }
+     },
+     "canada_reassigned_kbd": 112.8
     },
     {
      "month": "2025-12",
      "total_kbd": 334.8,
      "by_origin_kbd": {
-      "US": 316.4,
+      "US": 203.6,
+      "Canada": 112.8,
       "Australia": 9.4,
       "Saudi Arabia": 7.8,
       "Other": 1.2
-     }
+     },
+     "canada_reassigned_kbd": 112.8
     },
     {
      "month": "2026-01",
      "total_kbd": 402.6,
      "by_origin_kbd": {
-      "US": 379.2,
+      "US": 341.6,
+      "Canada": 37.6,
       "Australia": 11.8,
       "Saudi Arabia": 6.7,
       "Qatar": 4.0,
       "Other": 0.9
-     }
+     },
+     "canada_reassigned_kbd": 37.6
     },
     {
      "month": "2026-02",
      "total_kbd": 380.8,
      "by_origin_kbd": {
-      "US": 372.8,
+      "US": 335.2,
+      "Canada": 37.6,
       "Australia": 7.3,
       "Other": 0.7,
       "Kuwait": 0.1
-     }
+     },
+     "canada_reassigned_kbd": 37.6
     },
     {
      "month": "2026-03",
@@ -3005,55 +3245,67 @@
      "month": "2026-04",
      "total_kbd": 327.1,
      "by_origin_kbd": {
-      "US": 315.0,
+      "US": 239.8,
+      "Canada": 75.2,
       "Australia": 11.7,
       "Other": 0.5
-     }
+     },
+     "canada_reassigned_kbd": 75.2
     },
     {
      "month": "2026-05",
      "total_kbd": 271.5,
      "by_origin_kbd": {
-      "US": 263.1,
+      "US": 225.5,
+      "Canada": 37.6,
       "Australia": 7.8,
       "Other": 0.5
-     }
+     },
+     "canada_reassigned_kbd": 37.6
     },
     {
      "month": "2026-06",
      "total_kbd": 258.8,
      "by_origin_kbd": {
-      "US": 244.5,
+      "US": 169.3,
+      "Canada": 75.2,
       "Australia": 13.7,
       "Other": 0.7
-     }
+     },
+     "canada_reassigned_kbd": 75.2
     },
     {
      "month": "2026-07",
      "total_kbd": 280.5,
      "by_origin_kbd": {
-      "US": 259.2,
+      "US": 221.6,
+      "Canada": 37.6,
       "Australia": 20.5,
       "Other": 0.8
-     }
+     },
+     "canada_reassigned_kbd": 37.6
     },
     {
      "month": "2026-08",
      "total_kbd": 245.2,
      "by_origin_kbd": {
-      "US": 234.8,
+      "US": 159.6,
+      "Canada": 75.2,
       "Australia": 10.0,
       "Other": 0.4
-     }
+     },
+     "canada_reassigned_kbd": 75.2
     },
     {
      "month": "2026-09",
      "total_kbd": 251.4,
      "by_origin_kbd": {
-      "US": 230.6,
+      "US": 193.0,
+      "Canada": 37.6,
       "Australia": 20.3,
       "Other": 0.5
-     }
+     },
+     "canada_reassigned_kbd": 37.6
     },
     {
      "month": "2026-10",
@@ -3250,10 +3502,12 @@
      "month": "2025-06",
      "total_kbd": 287.7,
      "by_origin_kbd": {
-      "US": 260.7,
+      "US": 251.5,
       "Saudi Arabia": 27.1,
+      "Canada": 9.2,
       "Other": 0.0
-     }
+     },
+     "canada_reassigned_kbd": 9.2
     },
     {
      "month": "2025-07",
@@ -3278,10 +3532,12 @@
      "month": "2025-09",
      "total_kbd": 289.8,
      "by_origin_kbd": {
-      "US": 263.4,
+      "US": 207.4,
+      "Canada": 56.0,
       "Saudi Arabia": 26.3,
       "Other": 0.0
-     }
+     },
+     "canada_reassigned_kbd": 56.0
     },
     {
      "month": "2025-10",
@@ -3782,15 +4038,15 @@
  "origin_shares": {
   "JP": {
    "last12": {
-    "US": 95.8,
-    "Canada": 0.0,
+    "US": 78.9,
+    "Canada": 16.9,
     "Middle East": 0.5,
     "Russia": 0.0,
     "Other": 3.7
    },
    "prior12": {
-    "US": 78.3,
-    "Canada": 12.9,
+    "US": 69.1,
+    "Canada": 22.1,
     "Middle East": 1.7,
     "Russia": 0.0,
     "Other": 7.1
@@ -3800,8 +4056,8 @@
   },
   "KR": {
    "last12": {
-    "US": 88.9,
-    "Canada": 3.3,
+    "US": 86.8,
+    "Canada": 5.4,
     "Middle East": 7.5,
     "Russia": 0.0,
     "Other": 0.3

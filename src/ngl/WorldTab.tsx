@@ -116,7 +116,23 @@ export default function WorldTab({ d, theme }: { d: NglData; theme: Theme }) {
   const meNow = grpSum('Middle East', 'last12')
   const mePrior = grpSum('Middle East', 'prior12')
   const ru = s.rows.find((r) => r.origin === 'Russia')
-  const ca = s.rows.find((r) => r.origin === 'Canada')
+  const reassignedRows = g.imports_by_origin.JP.rows.slice(-12)
+  const reassigned = reassignedRows.reduce((t, r) => t + (r.canada_reassigned_kbd ?? 0), 0) / (reassignedRows.length || 1)
+  const cx = g.canada_exports
+  const CX_KEYS = [
+    { key: 'US', label: 'United States', color: c.blue },
+    { key: 'China', label: 'China', color: c.orange },
+    { key: 'Japan', label: 'Japan', color: c.green },
+    { key: 'Korea', label: 'Korea', color: c.gold },
+    { key: 'Other', label: 'Other', color: c.muted },
+  ]
+  const cxRows = (cx?.rows ?? []).map((r) => {
+    const v: Record<string, number> = {}
+    for (const [k, x] of Object.entries(r)) if (k !== 'month') v[CX_KEYS.some((q) => q.key === k) ? k : 'Other'] = (v[CX_KEYS.some((q) => q.key === k) ? k : 'Other'] ?? 0) + Number(x)
+    return { x: r.month, values: v }
+  })
+  const cxAsia = (o?: Record<string, number>) => (o ? ['China', 'Japan', 'Korea', 'India'].reduce((t, k) => t + (o[k] ?? 0), 0) : 0)
+  const cxTot = (o?: Record<string, number>) => (o ? Object.values(o).reduce((t, x) => t + x, 0) : 0)
 
   // Buyer line charts share one x axis
   const allMonths = BUYERS.flatMap((b) => g.countries[b].rows.map((r) => mi(r.month)))
@@ -337,14 +353,35 @@ export default function WorldTab({ d, theme }: { d: NglData; theme: Theme }) {
           </div>
         </ChartCard>
 
+        {cx && cx.rows.length >= 6 && (
+          <ChartCard
+            title={
+              <>
+                Where Canadian propane goes: {k0(cxAsia(cx.last12))} kb/d to Asia over the last 12 months ({((cxAsia(cx.last12) / cxTot(cx.last12)) * 100).toFixed(0)}% of exports),
+                with China {k0(cx.last12.China ?? 0)}, Japan {k0(cx.last12.Japan ?? 0)} and Korea {k0(cx.last12.Korea ?? 0)} kb/d.
+              </>
+            }
+            units="Canada's propane and butane exports by destination, kb/d, monthly"
+            asOf={cx.last12_to ? fmtMonth(cx.last12_to) : 'n/a'}
+            source={`${cx.source}; tonnes converted at 12.4 bbl/t propane, 10.8 butanes. US volumes move by rail, pipeline and truck; Asian volumes by ship from Prince Rupert and Ferndale. The Exports tab has the CER split by mode.`}
+            footer={
+              <div className="mt-3">
+                <Legend items={CX_KEYS.map((x) => ({ label: x.label, color: x.color, box: true }))} />
+              </div>
+            }
+          >
+            <StackedBars rows={cxRows} keys={CX_KEYS} yFormat={(n) => k0(n)} xLabel={(x) => shortMonth(x)} tickEvery={3} height={240} />
+          </ChartCard>
+        )}
+
         <section className="rounded-md border border-line bg-surface p-4 text-[12.5px] text-muted md:p-5">
           <h2 className="text-[15px] font-semibold text-fg">What the customs data shows, and what it cannot see</h2>
           <ul className="mt-2 list-disc space-y-1.5 pl-5">
-            {ca && ca.prior12 >= 5 && ca.last12 < ca.prior12 / 2 && (
+            {reassigned > 0 && (
               <li>
-                <span className="text-fg">Canada</span> shipped {k0(ca.prior12)} kb/d into {sellersIn} in the prior 12 months and {k0(ca.last12)} in the last 12. Japan&rsquo;s
-                records show Canadian propane stopping in mid-2025, when China&rsquo;s tariffs on US LPG made Canadian West Coast cargoes worth more in China;
-                US cargoes filled Japan instead. The timing matches, and it is why the Prince Rupert arb is read against Asia as a whole, not Japan alone.
+                <span className="text-fg">Japan&rsquo;s customs show no Canadian propane from June 2025</span>, and every tonne under the US, yet Canada&rsquo;s own
+                export records show cargoes to Japan every month. So Canada&rsquo;s reported volume is moved out of Japan&rsquo;s US line and shown as Canada
+                (about {k0(reassigned)} kb/d a month on average over the last 12 months). The US share above is after that correction.
               </li>
             )}
             <li>

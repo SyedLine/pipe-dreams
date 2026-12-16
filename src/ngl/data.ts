@@ -157,6 +157,8 @@ export interface OriginRow {
   month: string
   total_kbd: number
   by_origin_kbd: Record<string, number>
+  /** Canada's reported shipments moved out of the buyer's US line (buyer recorded no Canada) */
+  canada_reassigned_kbd?: number
 }
 export interface GlobalLpg {
   retrieved_at: string
@@ -169,6 +171,14 @@ export interface GlobalLpg {
   imports_by_origin: Record<string, { name: string; rows: OriginRow[] }>
   origin_shares: Record<string, { last12: Record<string, number>; prior12: Record<string, number> | null; last12_from: string; last12_to: string }>
   mideast: string[]
+  canada_exports?: {
+    rows: ({ month: string } & Record<string, number | string>)[]
+    last12: Record<string, number>
+    prior12: Record<string, number>
+    last12_from: string | null
+    last12_to: string | null
+    source: string
+  }
   sellers: {
     window: [string, string]
     prior_window: [string, string]

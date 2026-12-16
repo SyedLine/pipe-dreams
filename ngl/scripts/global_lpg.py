@@ -129,9 +129,10 @@ class QuotaExceeded(RuntimeError):
     pass
 
 
-def _ct_fetch(reporter: int, period: str) -> dict:
-    """Raw origin rows for one reporter-month: [{cmd, partner, kg}] plus the reported World total."""
-    params = {"reporterCode": reporter, "period": period, "cmdCode": "271112,271113", "flowCode": "M"}
+def _ct_fetch(reporter: int, period: str, flow: str = "M") -> dict:
+    """Raw partner rows for one reporter-month: [{cmd, partner, kg}] plus the reported World total.
+    flow M = imports by origin, X = exports by destination."""
+    params = {"reporterCode": reporter, "period": period, "cmdCode": "271112,271113", "flowCode": flow}
     for attempt in range(8):
         r = requests.get(CT_URL, params=params, headers=UA, timeout=60)
         if r.status_code == 429:
@@ -156,19 +157,27 @@ def _ct_fetch(reporter: int, period: str) -> dict:
     raise QuotaExceeded(f"Comtrade {reporter} {period}: still rate limited after retries")
 
 
-def _ct_summary(raw: dict) -> dict:
+DESTS = {842: "US", 156: "China", 392: "Japan", 410: "Korea", 699: "India", 484: "Mexico"}
+
+
+def _ct_summary(raw: dict, names: dict[int, str] = ORIGINS) -> dict:
     days = 30.4375
     by: dict[str, float] = {}
     for x in raw["rows"]:
-        g = ORIGINS.get(x["partner"], "Other")
+        g = names.get(x["partner"], "Other")
         by[g] = by.get(g, 0) + x["kg"] / 1e6 * BBL_PER_T[x["cmd"]] / days
     total = sum(by.values())
     return {"total_kbd": round(total, 1), "by_origin_kbd": {k: round(v, 1) for k, v in sorted(by.items(), key=lambda t: -t[1])}}
 
 
-def comtrade() -> tuple[dict, str | None]:
-    """Monthly imports by origin per buyer. The free API has a daily quota: when it runs out, the
-    run keeps every cached month and stops asking (the next run fills the rest)."""
+# Each series: (cache prefix, reporter code, flow). CAX = Canada's own exports by destination.
+CT_SERIES = [("JP", 392, "M"), ("KR", 410, "M"), ("IN", 699, "M"), ("CAX", 124, "X")]
+
+
+def comtrade() -> tuple[dict, dict, str | None]:
+    """Monthly imports by origin per buyer, plus Canada's exports by destination. The free API has
+    a daily quota: when it runs out, the run keeps every cached month and stops asking (the next
+    run fills the rest)."""
     today = date.today()
     end = (today.year, today.month - 1) if today.month > 1 else (today.year - 1, 12)
     months = _months(CT_START, end)
@@ -176,7 +185,7 @@ def comtrade() -> tuple[dict, str | None]:
     out = {}
     calls = 0
     quota: str | None = None
-    for code, rep in REPORTERS.items():
+    for code, rep, flow in CT_SERIES:
         rows = []
         for p in months:
             cache = RAW / "comtrade" / f"{code}_{p}.json"
@@ -187,17 +196,50 @@ def comtrade() -> tuple[dict, str | None]:
                 if calls:
                     time.sleep(2.5)
                 try:
-                    cached = _ct_fetch(rep, p)
+                    cached = _ct_fetch(rep, p, flow)
                     calls += 1
                     cache.parent.mkdir(parents=True, exist_ok=True)
                     cache.write_text(json.dumps(cached, indent=1) + "\n")
                 except QuotaExceeded as e:
                     quota = str(e)
             if cached and cached["reported"]:
-                rows.append({"month": f"{p[:4]}-{p[4:]}", **_ct_summary(cached)})
+                rows.append({"month": f"{p[:4]}-{p[4:]}", **_ct_summary(cached, DESTS if flow == "X" else ORIGINS)})
         out[code] = rows
     print(f"comtrade: {calls} calls" + (f"; stopped early: {quota}" if quota else ""))
-    return out, quota
+    cax = out.pop("CAX")
+    return out, {r["month"]: r["by_origin_kbd"] for r in cax}, quota
+
+
+BUYER_DEST = {"JP": "Japan", "KR": "Korea", "IN": "India"}
+
+
+def reassign_canada(ct: dict, cax: dict) -> dict:
+    """Japan's customs record no Canadian propane from June 2025, while Canada's own export records
+    show cargoes to Japan every month, and Japan's total equals its 'US' line. So when a buyer's
+    record shows no Canada but Canada reports shipments to that buyer, that volume is moved from
+    the buyer's US line to Canada (capped at the US line) and the month is flagged."""
+    for code, rows in ct.items():
+        dest = BUYER_DEST[code]
+        for r in rows:
+            by = r["by_origin_kbd"]
+            ca = cax.get(r["month"], {}).get(dest, 0)
+            if by.get("Canada", 0) < 1 and ca > 2 and by.get("US", 0) > 0:
+                moved = round(min(ca, by["US"]), 1)
+                by["US"] = round(by["US"] - moved, 1)
+                by["Canada"] = moved
+                r["canada_reassigned_kbd"] = moved
+            r["by_origin_kbd"] = dict(sorted(by.items(), key=lambda t: -t[1]))
+    return ct
+
+
+def canada_exports(cax: dict) -> dict:
+    rows = [{"month": m, **v} for m, v in sorted(cax.items())]
+    def avg(rs: list[dict]) -> dict:
+        keys = {k for r in rs for k in r if k != "month"}
+        return {k: round(sum(r.get(k, 0) for r in rs) / len(rs), 1) for k in keys} if rs else {}
+    return {"rows": rows[-24:], "last12": avg(rows[-12:]), "prior12": avg(rows[-24:-12]),
+            "last12_from": rows[-12]["month"] if len(rows) >= 12 else None, "last12_to": rows[-1]["month"] if rows else None,
+            "source": "UN Comtrade, Canada's reported exports by destination, HS 271112 + 271113"}
 
 
 # ---------- sellers, as the buyers see them ----------
@@ -252,7 +294,8 @@ def _avg(rows: list[dict], key: str) -> float | None:
 
 def build() -> dict:
     jd = jodi()
-    ct, quota = comtrade()
+    ct, cax, quota = comtrade()
+    ct = reassign_canada(ct, cax)
 
     buyers = ["CN", "JP", "KR", "IN"]
     # Asia total: buyers reporting within 3 months of the freshest one (India's JODI data can lag
@@ -308,6 +351,7 @@ def build() -> dict:
     us = jd["US"]
     return {
         "sellers": sellers(ct),
+        "canada_exports": canada_exports(cax),
         "source": "JODI Oil World Database (secondary products, LPG, kb/d); UN Comtrade monthly imports by origin, HS 271112 + 271113 (buyers' customs records)",
         "source_url": "https://www.jodidata.org/oil/database/data-downloads.aspx",
         "retrieved_at": now_iso(),
