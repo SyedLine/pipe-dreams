@@ -1,0 +1,3387 @@
+{
+ "sellers": {
+  "window": [
+   "2025-11",
+   "2026-10"
+  ],
+  "prior_window": [
+   "2024-11",
+   "2025-10"
+  ],
+  "months_reported": {
+   "JP": {
+    "last12": 12,
+    "prior12": 12
+   },
+   "KR": {
+    "last12": 2,
+    "prior12": 12
+   },
+   "IN": {
+    "last12": 0,
+    "prior12": 0
+   }
+  },
+  "included": [
+   "JP"
+  ],
+  "rows": [
+   {
+    "origin": "US",
+    "last12": 301.7,
+    "prior12": 266.4,
+    "by_buyer": {
+     "JP": 301.7
+    },
+    "group": "US"
+   },
+   {
+    "origin": "Australia",
+    "last12": 10.9,
+    "prior12": 21.2,
+    "by_buyer": {
+     "JP": 10.9
+    },
+    "group": "Other"
+   },
+   {
+    "origin": "Saudi Arabia",
+    "last12": 1.3,
+    "prior12": 0.0,
+    "by_buyer": {
+     "JP": 1.3
+    },
+    "group": "Middle East"
+   },
+   {
+    "origin": "Other",
+    "last12": 0.7,
+    "prior12": 2.9,
+    "by_buyer": {
+     "JP": 0.7
+    },
+    "group": "Other"
+   },
+   {
+    "origin": "Qatar",
+    "last12": 0.3,
+    "prior12": 3.6,
+    "by_buyer": {
+     "JP": 0.3
+    },
+    "group": "Middle East"
+   },
+   {
+    "origin": "UAE",
+    "last12": 0.0,
+    "prior12": 2.1,
+    "by_buyer": {
+     "JP": 0
+    },
+    "group": "Middle East"
+   },
+   {
+    "origin": "Kuwait",
+    "last12": 0.0,
+    "prior12": 0.0,
+    "by_buyer": {
+     "JP": 0.0
+    },
+    "group": "Middle East"
+   },
+   {
+    "origin": "Canada",
+    "last12": 0.0,
+    "prior12": 44.0,
+    "by_buyer": {
+     "JP": 0
+    },
+    "group": "Canada"
+   }
+  ]
+ },
+ "source": "JODI Oil World Database (secondary products, LPG, kb/d); UN Comtrade monthly imports by origin, HS 271112 + 271113 (buyers' customs records)",
+ "source_url": "https://www.jodidata.org/oil/database/data-downloads.aspx",
+ "retrieved_at": "2026-12-16T16:46:35Z",
+ "units": "thousand barrels per day (Comtrade tonnes converted at 12.4 bbl/t propane, 10.8 bbl/t butanes)",
+ "countries": {
+  "US": {
+   "name": "United States",
+   "latest": "2026-09",
+   "rows": [
+    {
+     "month": "2022-10",
+     "demand": 966.5,
+     "domestic": 181.0,
+     "refinery": 181.0,
+     "gas_plants": 0.0,
+     "imports": 171.9,
+     "exports": 1847.6,
+     "other": 2461.2
+    },
+    {
+     "month": "2022-11",
+     "demand": 1211.7,
+     "domestic": 104.7,
+     "refinery": 104.7,
+     "gas_plants": 0.0,
+     "imports": 180.1,
+     "exports": 1769.3,
+     "other": 2696.2
+    },
+    {
+     "month": "2022-12",
+     "demand": 1256.1,
+     "domestic": 112.5,
+     "refinery": 112.5,
+     "gas_plants": 0.0,
+     "imports": 183.5,
+     "exports": 1893.3,
+     "other": 2853.4
+    },
+    {
+     "month": "2023-01",
+     "demand": 1310.7,
+     "domestic": 117.6,
+     "refinery": 117.6,
+     "gas_plants": 0.0,
+     "imports": 215.6,
+     "exports": 1921.0,
+     "other": 2898.5
+    },
+    {
+     "month": "2023-02",
+     "demand": 1142.0,
+     "domestic": 185.2,
+     "refinery": 185.2,
+     "gas_plants": 0.0,
+     "imports": 215.7,
+     "exports": 2003.4,
+     "other": 2744.5
+    },
+    {
+     "month": "2023-03",
+     "demand": 1029.9,
+     "domestic": 384.5,
+     "refinery": 384.5,
+     "gas_plants": 0.0,
+     "imports": 189.7,
+     "exports": 2169.2,
+     "other": 2624.9
+    },
+    {
+     "month": "2023-04",
+     "demand": 910.7,
+     "domestic": 532.2,
+     "refinery": 532.2,
+     "gas_plants": 0.0,
+     "imports": 126.1,
+     "exports": 1979.0,
+     "other": 2231.4
+    },
+    {
+     "month": "2023-05",
+     "demand": 810.2,
+     "domestic": 566.2,
+     "refinery": 566.2,
+     "gas_plants": 0.0,
+     "imports": 115.9,
+     "exports": 1886.9,
+     "other": 2015.0
+    },
+    {
+     "month": "2023-06",
+     "demand": 945.0,
+     "domestic": 589.2,
+     "refinery": 589.2,
+     "gas_plants": 0.0,
+     "imports": 118.5,
+     "exports": 1943.2,
+     "other": 2180.5
+    },
+    {
+     "month": "2023-07",
+     "demand": 930.3,
+     "domestic": 560.3,
+     "refinery": 560.3,
+     "gas_plants": 0.0,
+     "imports": 120.7,
+     "exports": 1953.5,
+     "other": 2202.8
+    },
+    {
+     "month": "2023-08",
+     "demand": 903.1,
+     "domestic": 565.6,
+     "refinery": 565.6,
+     "gas_plants": 0.0,
+     "imports": 132.5,
+     "exports": 1943.1,
+     "other": 2148.1
+    },
+    {
+     "month": "2023-09",
+     "demand": 912.8,
+     "domestic": 365.6,
+     "refinery": 365.6,
+     "gas_plants": 0.0,
+     "imports": 135.1,
+     "exports": 2125.6,
+     "other": 2537.7
+    },
+    {
+     "month": "2023-10",
+     "demand": 1227.8,
+     "domestic": 180.6,
+     "refinery": 180.6,
+     "gas_plants": 0.0,
+     "imports": 142.1,
+     "exports": 2176.8,
+     "other": 3081.9
+    },
+    {
+     "month": "2023-11",
+     "demand": 1368.8,
+     "domestic": 54.2,
+     "refinery": 54.2,
+     "gas_plants": 0.0,
+     "imports": 173.7,
+     "exports": 2249.3,
+     "other": 3390.2
+    },
+    {
+     "month": "2023-12",
+     "demand": 1303.4,
+     "domestic": 60.5,
+     "refinery": 60.5,
+     "gas_plants": 0.0,
+     "imports": 193.0,
+     "exports": 2291.8,
+     "other": 3341.7
+    },
+    {
+     "month": "2024-01",
+     "demand": 1550.0,
+     "domestic": 100.9,
+     "refinery": 100.9,
+     "gas_plants": 0.0,
+     "imports": 185.8,
+     "exports": 2053.1,
+     "other": 3316.4
+    },
+    {
+     "month": "2024-02",
+     "demand": 1267.1,
+     "domestic": 160.2,
+     "refinery": 160.2,
+     "gas_plants": 0.0,
+     "imports": 203.9,
+     "exports": 2330.6,
+     "other": 3233.6
+    },
+    {
+     "month": "2024-03",
+     "demand": 1082.0,
+     "domestic": 375.2,
+     "refinery": 375.2,
+     "gas_plants": 0.0,
+     "imports": 171.3,
+     "exports": 2194.0,
+     "other": 2729.5
+    },
+    {
+     "month": "2024-04",
+     "demand": 843.2,
+     "domestic": 522.8,
+     "refinery": 522.8,
+     "gas_plants": 0.0,
+     "imports": 124.3,
+     "exports": 2228.1,
+     "other": 2424.2
+    },
+    {
+     "month": "2024-05",
+     "demand": 843.3,
+     "domestic": 568.8,
+     "refinery": 568.8,
+     "gas_plants": 0.0,
+     "imports": 139.5,
+     "exports": 2145.5,
+     "other": 2280.5
+    },
+    {
+     "month": "2024-06",
+     "demand": 838.4,
+     "domestic": 570.8,
+     "refinery": 570.8,
+     "gas_plants": 0.0,
+     "imports": 129.4,
+     "exports": 2269.6,
+     "other": 2407.8
+    },
+    {
+     "month": "2024-07",
+     "demand": 781.8,
+     "domestic": 543.8,
+     "refinery": 543.8,
+     "gas_plants": 0.0,
+     "imports": 139.6,
+     "exports": 2137.0,
+     "other": 2235.4
+    },
+    {
+     "month": "2024-08",
+     "demand": 804.5,
+     "domestic": 542.2,
+     "refinery": 542.2,
+     "gas_plants": 0.0,
+     "imports": 143.7,
+     "exports": 2418.9,
+     "other": 2537.5
+    },
+    {
+     "month": "2024-09",
+     "demand": 1004.6,
+     "domestic": 378.1,
+     "refinery": 378.1,
+     "gas_plants": 0.0,
+     "imports": 176.7,
+     "exports": 2322.0,
+     "other": 2771.8
+    },
+    {
+     "month": "2024-10",
+     "demand": 1062.0,
+     "domestic": 134.8,
+     "refinery": 134.8,
+     "gas_plants": 0.0,
+     "imports": 152.9,
+     "exports": 2268.2,
+     "other": 3042.5
+    },
+    {
+     "month": "2024-11",
+     "demand": 1039.6,
+     "domestic": 26.4,
+     "refinery": 26.4,
+     "gas_plants": 0.0,
+     "imports": 187.4,
+     "exports": 2511.0,
+     "other": 3336.8
+    },
+    {
+     "month": "2024-12",
+     "demand": 1456.3,
+     "domestic": 35.4,
+     "refinery": 35.4,
+     "gas_plants": 0.0,
+     "imports": 223.5,
+     "exports": 2369.1,
+     "other": 3566.5
+    },
+    {
+     "month": "2025-01",
+     "demand": 1694.9,
+     "domestic": 43.9,
+     "refinery": 43.9,
+     "gas_plants": 0.0,
+     "imports": 258.5,
+     "exports": 2287.0,
+     "other": 3679.5
+    },
+    {
+     "month": "2025-02",
+     "demand": 1465.0,
+     "domestic": 180.5,
+     "refinery": 180.5,
+     "gas_plants": 0.0,
+     "imports": 232.7,
+     "exports": 2309.9,
+     "other": 3361.7
+    },
+    {
+     "month": "2025-03",
+     "demand": 1123.5,
+     "domestic": 406.6,
+     "refinery": 406.6,
+     "gas_plants": 0.0,
+     "imports": 175.5,
+     "exports": 2362.5,
+     "other": 2903.9
+    },
+    {
+     "month": "2025-04",
+     "demand": 924.2,
+     "domestic": 535.7,
+     "refinery": 535.7,
+     "gas_plants": 0.0,
+     "imports": 163.5,
+     "exports": 2424.4,
+     "other": 2649.4
+    },
+    {
+     "month": "2025-05",
+     "demand": 828.2,
+     "domestic": 568.9,
+     "refinery": 568.9,
+     "gas_plants": 0.0,
+     "imports": 148.6,
+     "exports": 2297.8,
+     "other": 2408.5
+    },
+    {
+     "month": "2025-06",
+     "demand": 892.2,
+     "domestic": 587.1,
+     "refinery": 587.1,
+     "gas_plants": 0.0,
+     "imports": 146.0,
+     "exports": 2316.8,
+     "other": 2475.9
+    },
+    {
+     "month": "2025-07",
+     "demand": 896.8,
+     "domestic": 584.7,
+     "refinery": 584.7,
+     "gas_plants": 0.0,
+     "imports": 139.6,
+     "exports": 2416.1,
+     "other": 2588.6
+    },
+    {
+     "month": "2025-08",
+     "demand": 858.7,
+     "domestic": 569.5,
+     "refinery": 569.5,
+     "gas_plants": 0.0,
+     "imports": 151.1,
+     "exports": 2416.1,
+     "other": 2554.2
+    },
+    {
+     "month": "2025-09",
+     "demand": 1174.4,
+     "domestic": 388.1,
+     "refinery": 388.1,
+     "gas_plants": 0.0,
+     "imports": 153.8,
+     "exports": 2239.9,
+     "other": 2872.4
+    },
+    {
+     "month": "2025-10",
+     "demand": 1101.0,
+     "domestic": 189.4,
+     "refinery": 189.4,
+     "gas_plants": 0.0,
+     "imports": 169.6,
+     "exports": 2330.2,
+     "other": 3072.2
+    },
+    {
+     "month": "2025-11",
+     "demand": 1159.7,
+     "domestic": 103.2,
+     "refinery": 103.2,
+     "gas_plants": 0.0,
+     "imports": 211.4,
+     "exports": 2519.7,
+     "other": 3364.8
+    },
+    {
+     "month": "2025-12",
+     "demand": 1466.9,
+     "domestic": 117.2,
+     "refinery": 117.2,
+     "gas_plants": 0.0,
+     "imports": 238.8,
+     "exports": 2365.0,
+     "other": 3475.9
+    },
+    {
+     "month": "2026-01",
+     "demand": 1769.5,
+     "domestic": 143.3,
+     "refinery": 143.3,
+     "gas_plants": 0.0,
+     "imports": 235.4,
+     "exports": 2339.7,
+     "other": 3730.5
+    },
+    {
+     "month": "2026-02",
+     "demand": 1586.0,
+     "domestic": 221.1,
+     "refinery": 221.1,
+     "gas_plants": 0.0,
+     "imports": 269.5,
+     "exports": 2410.0,
+     "other": 3505.4
+    },
+    {
+     "month": "2026-03",
+     "demand": 872.4,
+     "domestic": 384.8,
+     "refinery": 384.8,
+     "gas_plants": 0.0,
+     "imports": 214.0,
+     "exports": 2608.5,
+     "other": 2882.1
+    },
+    {
+     "month": "2026-04",
+     "demand": 860.1,
+     "domestic": 490.0,
+     "refinery": 490.0,
+     "gas_plants": 0.0,
+     "imports": 182.0,
+     "exports": 2899.3,
+     "other": 3087.4
+    },
+    {
+     "month": "2026-05",
+     "demand": 793.9,
+     "domestic": 542.8,
+     "refinery": 542.8,
+     "gas_plants": 0.0,
+     "imports": 171.4,
+     "exports": 2919.5,
+     "other": 2999.2
+    },
+    {
+     "month": "2026-06",
+     "demand": 746.8,
+     "domestic": 532.7,
+     "refinery": 532.7,
+     "gas_plants": 0.0,
+     "imports": 185.9,
+     "exports": 2780.1,
+     "other": 2808.3
+    },
+    {
+     "month": "2026-07",
+     "demand": 826.5,
+     "domestic": 525.1,
+     "refinery": 525.1,
+     "gas_plants": 0.0,
+     "imports": 180.5,
+     "exports": 2597.5,
+     "other": 2718.4
+    },
+    {
+     "month": "2026-08",
+     "demand": 899.9,
+     "domestic": 489.0,
+     "refinery": 489.0,
+     "gas_plants": 0.0,
+     "imports": 186.5,
+     "exports": 2587.5,
+     "other": 2811.9
+    },
+    {
+     "month": "2026-09",
+     "demand": 894.1,
+     "domestic": 538.8,
+     "refinery": 538.8,
+     "gas_plants": 0.0,
+     "imports": 82.7,
+     "exports": 2170.7,
+     "other": 2443.3
+    }
+   ]
+  },
+  "CN": {
+   "name": "China",
+   "latest": "2026-08",
+   "rows": [
+    {
+     "month": "2022-09",
+     "demand": 2575.0,
+     "domestic": 1520.6,
+     "refinery": 1520.6,
+     "gas_plants": 0,
+     "imports": 1082.2,
+     "exports": 27.9,
+     "other": 0.1
+    },
+    {
+     "month": "2022-10",
+     "demand": 2313.0,
+     "domestic": 1519.9,
+     "refinery": 1519.9,
+     "gas_plants": 0,
+     "imports": 818.9,
+     "exports": 25.8,
+     "other": 0.0
+    },
+    {
+     "month": "2022-11",
+     "demand": 2359.2,
+     "domestic": 1471.8,
+     "refinery": 1471.8,
+     "gas_plants": 0,
+     "imports": 916.4,
+     "exports": 28.9,
+     "other": -0.1
+    },
+    {
+     "month": "2022-12",
+     "demand": 2227.1,
+     "domestic": 1361.3,
+     "refinery": 1361.3,
+     "gas_plants": 0,
+     "imports": 897.8,
+     "exports": 32.1,
+     "other": 0.1
+    },
+    {
+     "month": "2023-01",
+     "demand": 2223.9,
+     "domestic": 1483.1,
+     "refinery": 1483.1,
+     "gas_plants": 0,
+     "imports": 768.6,
+     "exports": 27.8,
+     "other": 0.0
+    },
+    {
+     "month": "2023-02",
+     "demand": 2460.6,
+     "domestic": 1640.9,
+     "refinery": 1640.9,
+     "gas_plants": 0,
+     "imports": 850.5,
+     "exports": 30.8,
+     "other": 0.0
+    },
+    {
+     "month": "2023-03",
+     "demand": 2334.8,
+     "domestic": 1602.0,
+     "refinery": 1602.0,
+     "gas_plants": 0,
+     "imports": 762.5,
+     "exports": 29.8,
+     "other": 0.1
+    },
+    {
+     "month": "2023-04",
+     "demand": 2705.4,
+     "domestic": 1687.2,
+     "refinery": 1687.2,
+     "gas_plants": 0,
+     "imports": 1050.2,
+     "exports": 32.1,
+     "other": 0.1
+    },
+    {
+     "month": "2023-05",
+     "demand": 2866.0,
+     "domestic": 1667.8,
+     "refinery": 1667.8,
+     "gas_plants": 0,
+     "imports": 1224.5,
+     "exports": 26.2,
+     "other": -0.1
+    },
+    {
+     "month": "2023-06",
+     "demand": 2830.0,
+     "domestic": 1598.0,
+     "refinery": 1598.0,
+     "gas_plants": 0,
+     "imports": 1258.3,
+     "exports": 26.2,
+     "other": -0.1
+    },
+    {
+     "month": "2023-07",
+     "demand": 2766.8,
+     "domestic": 1594.4,
+     "refinery": 1594.4,
+     "gas_plants": 0,
+     "imports": 1197.5,
+     "exports": 25.2,
+     "other": 0.1
+    },
+    {
+     "month": "2023-08",
+     "demand": 2673.8,
+     "domestic": 1633.9,
+     "refinery": 1633.9,
+     "gas_plants": 0,
+     "imports": 1069.9,
+     "exports": 29.8,
+     "other": -0.2
+    },
+    {
+     "month": "2023-09",
+     "demand": 2876.5,
+     "domestic": 1674.0,
+     "refinery": 1674.0,
+     "gas_plants": 0,
+     "imports": 1229.0,
+     "exports": 26.2,
+     "other": -0.3
+    },
+    {
+     "month": "2023-10",
+     "demand": 2593.8,
+     "domestic": 1643.5,
+     "refinery": 1643.5,
+     "gas_plants": 0,
+     "imports": 979.0,
+     "exports": 28.8,
+     "other": 0.1
+    },
+    {
+     "month": "2023-11",
+     "demand": 2539.2,
+     "domestic": 1583.5,
+     "refinery": 1583.5,
+     "gas_plants": 0,
+     "imports": 981.2,
+     "exports": 25.6,
+     "other": 0.1
+    },
+    {
+     "month": "2023-12",
+     "demand": 2517.8,
+     "domestic": 1632.3,
+     "refinery": 1632.3,
+     "gas_plants": 0,
+     "imports": 919.3,
+     "exports": 33.9,
+     "other": 0.1
+    },
+    {
+     "month": "2024-01",
+     "demand": 2704.8,
+     "domestic": 1791.6,
+     "refinery": 1791.6,
+     "gas_plants": 0,
+     "imports": 944.5,
+     "exports": 31.2,
+     "other": -0.1
+    },
+    {
+     "month": "2024-02",
+     "demand": 2542.3,
+     "domestic": 1684.0,
+     "refinery": 1684.0,
+     "gas_plants": 0,
+     "imports": 887.7,
+     "exports": 29.3,
+     "other": -0.1
+    },
+    {
+     "month": "2024-03",
+     "demand": 2841.7,
+     "domestic": 1721.5,
+     "refinery": 1721.5,
+     "gas_plants": 0,
+     "imports": 1146.2,
+     "exports": 26.2,
+     "other": 0.2
+    },
+    {
+     "month": "2024-04",
+     "demand": 2636.4,
+     "domestic": 1556.1,
+     "refinery": 1556.1,
+     "gas_plants": 0,
+     "imports": 1118.5,
+     "exports": 38.2,
+     "other": 0.0
+    },
+    {
+     "month": "2024-05",
+     "demand": 2841.3,
+     "domestic": 1685.9,
+     "refinery": 1685.9,
+     "gas_plants": 0,
+     "imports": 1182.2,
+     "exports": 27.0,
+     "other": 0.2
+    },
+    {
+     "month": "2024-06",
+     "demand": 2993.6,
+     "domestic": 1745.1,
+     "refinery": 1745.1,
+     "gas_plants": 0,
+     "imports": 1291.9,
+     "exports": 43.4,
+     "other": 0.0
+    },
+    {
+     "month": "2024-07",
+     "demand": 2902.9,
+     "domestic": 1666.9,
+     "refinery": 1666.9,
+     "gas_plants": 0,
+     "imports": 1283.2,
+     "exports": 47.3,
+     "other": 0.1
+    },
+    {
+     "month": "2024-08",
+     "demand": 2730.6,
+     "domestic": 1672.2,
+     "refinery": 1672.2,
+     "gas_plants": 0,
+     "imports": 1104.1,
+     "exports": 45.7,
+     "other": -0.0
+    },
+    {
+     "month": "2024-09",
+     "demand": 2919.0,
+     "domestic": 1713.1,
+     "refinery": 1713.1,
+     "gas_plants": 0,
+     "imports": 1251.5,
+     "exports": 45.5,
+     "other": -0.1
+    },
+    {
+     "month": "2024-10",
+     "demand": 2752.0,
+     "domestic": 1685.9,
+     "refinery": 1685.9,
+     "gas_plants": 0,
+     "imports": 1110.2,
+     "exports": 44.0,
+     "other": -0.1
+    },
+    {
+     "month": "2024-11",
+     "demand": 2522.2,
+     "domestic": 1684.7,
+     "refinery": 1684.7,
+     "gas_plants": 0,
+     "imports": 876.1,
+     "exports": 38.4,
+     "other": -0.2
+    },
+    {
+     "month": "2024-12",
+     "demand": 2871.3,
+     "domestic": 1731.3,
+     "refinery": 1731.3,
+     "gas_plants": 0,
+     "imports": 1184.9,
+     "exports": 44.6,
+     "other": -0.3
+    },
+    {
+     "month": "2025-01",
+     "demand": 2772.3,
+     "domestic": 1749.6,
+     "refinery": 1749.6,
+     "gas_plants": 0,
+     "imports": 1061.1,
+     "exports": 38.3,
+     "other": -0.1
+    },
+    {
+     "month": "2025-02",
+     "demand": 2785.3,
+     "domestic": 1757.6,
+     "refinery": 1757.6,
+     "gas_plants": 0,
+     "imports": 1066.1,
+     "exports": 38.6,
+     "other": 0.2
+    },
+    {
+     "month": "2025-03",
+     "demand": 2709.0,
+     "domestic": 1665.6,
+     "refinery": 1665.6,
+     "gas_plants": 0,
+     "imports": 1076.7,
+     "exports": 33.3,
+     "other": 0.0
+    },
+    {
+     "month": "2025-04",
+     "demand": 2742.4,
+     "domestic": 1556.7,
+     "refinery": 1556.7,
+     "gas_plants": 0,
+     "imports": 1215.4,
+     "exports": 30.0,
+     "other": 0.3
+    },
+    {
+     "month": "2025-05",
+     "demand": 2788.3,
+     "domestic": 1567.2,
+     "refinery": 1567.2,
+     "gas_plants": 0,
+     "imports": 1254.7,
+     "exports": 33.3,
+     "other": -0.3
+    },
+    {
+     "month": "2025-06",
+     "demand": 2647.1,
+     "domestic": 1661.5,
+     "refinery": 1661.5,
+     "gas_plants": 0,
+     "imports": 1018.9,
+     "exports": 33.5,
+     "other": 0.2
+    },
+    {
+     "month": "2025-07",
+     "demand": 2848.7,
+     "domestic": 1637.9,
+     "refinery": 1637.9,
+     "gas_plants": 0,
+     "imports": 1244.9,
+     "exports": 34.3,
+     "other": 0.2
+    },
+    {
+     "month": "2025-08",
+     "demand": 2833.1,
+     "domestic": 1658.2,
+     "refinery": 1658.2,
+     "gas_plants": 0,
+     "imports": 1206.6,
+     "exports": 31.9,
+     "other": 0.2
+    },
+    {
+     "month": "2025-09",
+     "demand": 2838.8,
+     "domestic": 1701.4,
+     "refinery": 1701.4,
+     "gas_plants": 0,
+     "imports": 1171.5,
+     "exports": 34.0,
+     "other": -0.1
+    },
+    {
+     "month": "2025-10",
+     "demand": 2769.2,
+     "domestic": 1727.9,
+     "refinery": 1727.9,
+     "gas_plants": 0,
+     "imports": 1078.4,
+     "exports": 37.3,
+     "other": 0.2
+    },
+    {
+     "month": "2025-11",
+     "demand": 2717.3,
+     "domestic": 1640.4,
+     "refinery": 1640.4,
+     "gas_plants": 0,
+     "imports": 1111.6,
+     "exports": 34.4,
+     "other": -0.3
+    },
+    {
+     "month": "2025-12",
+     "demand": 2807.0,
+     "domestic": 1715.0,
+     "refinery": 1715.0,
+     "gas_plants": 0,
+     "imports": 1133.5,
+     "exports": 41.8,
+     "other": 0.3
+    },
+    {
+     "month": "2026-01",
+     "demand": 2604.1,
+     "domestic": 1717.5,
+     "refinery": 1717.5,
+     "gas_plants": 0,
+     "imports": 937.6,
+     "exports": 50.9,
+     "other": -0.1
+    },
+    {
+     "month": "2026-02",
+     "demand": 2611.1,
+     "domestic": 1722.1,
+     "refinery": 1722.1,
+     "gas_plants": 0,
+     "imports": 940.1,
+     "exports": 51.2,
+     "other": 0.1
+    },
+    {
+     "month": "2026-03",
+     "demand": 2563.9,
+     "domestic": 1671.5,
+     "refinery": 1671.5,
+     "gas_plants": 0,
+     "imports": 954.4,
+     "exports": 62.3,
+     "other": 0.3
+    },
+    {
+     "month": "2026-04",
+     "demand": 2100.8,
+     "domestic": 1580.5,
+     "refinery": 1580.5,
+     "gas_plants": 0,
+     "imports": 592.9,
+     "exports": 72.5,
+     "other": -0.1
+    },
+    {
+     "month": "2026-05",
+     "demand": 2249.9,
+     "domestic": 1522.6,
+     "refinery": 1522.6,
+     "gas_plants": 0,
+     "imports": 749.7,
+     "exports": 22.1,
+     "other": -0.3
+    },
+    {
+     "month": "2026-06",
+     "demand": 2190.4,
+     "domestic": 1473.7,
+     "refinery": 1473.7,
+     "gas_plants": 0,
+     "imports": 745.8,
+     "exports": 29.1,
+     "other": 0.0
+    },
+    {
+     "month": "2026-07",
+     "demand": 2547.6,
+     "domestic": 1359.8,
+     "refinery": 1359.8,
+     "gas_plants": 0,
+     "imports": 1223.7,
+     "exports": 35.9,
+     "other": 0.0
+    },
+    {
+     "month": "2026-08",
+     "demand": 2454.7,
+     "domestic": 1470.0,
+     "refinery": 1470.0,
+     "gas_plants": 0,
+     "imports": 1032.4,
+     "exports": 47.7,
+     "other": -0.0
+    }
+   ]
+  },
+  "JP": {
+   "name": "Japan",
+   "latest": "2026-09",
+   "rows": [
+    {
+     "month": "2022-10",
+     "demand": 294.5,
+     "domestic": 92.8,
+     "refinery": 92.8,
+     "gas_plants": 0.0,
+     "imports": 254.8,
+     "exports": 0.0,
+     "other": -53.1
+    },
+    {
+     "month": "2022-11",
+     "demand": 375.5,
+     "domestic": 92.0,
+     "refinery": 92.0,
+     "gas_plants": 0.0,
+     "imports": 335.2,
+     "exports": 0.4,
+     "other": -51.3
+    },
+    {
+     "month": "2022-12",
+     "demand": 484.6,
+     "domestic": 85.7,
+     "refinery": 85.7,
+     "gas_plants": 0.0,
+     "imports": 337.1,
+     "exports": 1.1,
+     "other": 62.9
+    },
+    {
+     "month": "2023-01",
+     "demand": 486.5,
+     "domestic": 76.3,
+     "refinery": 76.3,
+     "gas_plants": 0.0,
+     "imports": 409.4,
+     "exports": 1.5,
+     "other": 2.3
+    },
+    {
+     "month": "2023-02",
+     "demand": 526.6,
+     "domestic": 83.3,
+     "refinery": 83.3,
+     "gas_plants": 0.0,
+     "imports": 365.4,
+     "exports": 0.4,
+     "other": 78.3
+    },
+    {
+     "month": "2023-03",
+     "demand": 457.6,
+     "domestic": 83.1,
+     "refinery": 83.1,
+     "gas_plants": 0.0,
+     "imports": 452.4,
+     "exports": 0.7,
+     "other": -77.2
+    },
+    {
+     "month": "2023-04",
+     "demand": 339.5,
+     "domestic": 92.8,
+     "refinery": 92.8,
+     "gas_plants": 0.0,
+     "imports": 325.2,
+     "exports": 0.0,
+     "other": -78.5
+    },
+    {
+     "month": "2023-05",
+     "demand": 320.7,
+     "domestic": 84.9,
+     "refinery": 84.9,
+     "gas_plants": 0.0,
+     "imports": 300.5,
+     "exports": 3.4,
+     "other": -61.3
+    },
+    {
+     "month": "2023-06",
+     "demand": 336.0,
+     "domestic": 70.8,
+     "refinery": 70.8,
+     "gas_plants": 0.0,
+     "imports": 274.5,
+     "exports": 1.9,
+     "other": -7.4
+    },
+    {
+     "month": "2023-07",
+     "demand": 314.3,
+     "domestic": 86.1,
+     "refinery": 86.1,
+     "gas_plants": 0.0,
+     "imports": 322.2,
+     "exports": 0.7,
+     "other": -93.3
+    },
+    {
+     "month": "2023-08",
+     "demand": 316.6,
+     "domestic": 99.5,
+     "refinery": 99.5,
+     "gas_plants": 0.0,
+     "imports": 282.1,
+     "exports": 0.4,
+     "other": -64.6
+    },
+    {
+     "month": "2023-09",
+     "demand": 334.5,
+     "domestic": 93.2,
+     "refinery": 93.2,
+     "gas_plants": 0.0,
+     "imports": 233.2,
+     "exports": 1.9,
+     "other": 10.0
+    },
+    {
+     "month": "2023-10",
+     "demand": 337.5,
+     "domestic": 76.0,
+     "refinery": 76.0,
+     "gas_plants": 0.0,
+     "imports": 217.8,
+     "exports": 1.5,
+     "other": 45.2
+    },
+    {
+     "month": "2023-11",
+     "demand": 410.3,
+     "domestic": 75.8,
+     "refinery": 75.8,
+     "gas_plants": 0.0,
+     "imports": 326.3,
+     "exports": 0.0,
+     "other": 8.2
+    },
+    {
+     "month": "2023-12",
+     "demand": 451.7,
+     "domestic": 75.6,
+     "refinery": 75.6,
+     "gas_plants": 0.0,
+     "imports": 393.7,
+     "exports": 0.0,
+     "other": -17.6
+    },
+    {
+     "month": "2024-01",
+     "demand": 455.4,
+     "domestic": 80.1,
+     "refinery": 80.1,
+     "gas_plants": 0.0,
+     "imports": 446.0,
+     "exports": 0.0,
+     "other": -70.7
+    },
+    {
+     "month": "2024-02",
+     "demand": 474.0,
+     "domestic": 79.6,
+     "refinery": 79.6,
+     "gas_plants": 0.0,
+     "imports": 338.8,
+     "exports": 0.0,
+     "other": 55.6
+    },
+    {
+     "month": "2024-03",
+     "demand": 442.7,
+     "domestic": 77.1,
+     "refinery": 77.1,
+     "gas_plants": 0.0,
+     "imports": 317.3,
+     "exports": 0.0,
+     "other": 48.3
+    },
+    {
+     "month": "2024-04",
+     "demand": 414.5,
+     "domestic": 87.8,
+     "refinery": 87.8,
+     "gas_plants": 0.0,
+     "imports": 360.8,
+     "exports": 0.0,
+     "other": -34.1
+    },
+    {
+     "month": "2024-05",
+     "demand": 370.1,
+     "domestic": 87.6,
+     "refinery": 87.6,
+     "gas_plants": 0.0,
+     "imports": 303.8,
+     "exports": 2.6,
+     "other": -18.7
+    },
+    {
+     "month": "2024-06",
+     "demand": 318.2,
+     "domestic": 70.8,
+     "refinery": 70.8,
+     "gas_plants": 0.0,
+     "imports": 257.5,
+     "exports": 1.9,
+     "other": -8.2
+    },
+    {
+     "month": "2024-07",
+     "demand": 331.2,
+     "domestic": 67.7,
+     "refinery": 67.7,
+     "gas_plants": 0.0,
+     "imports": 283.3,
+     "exports": 0.0,
+     "other": -19.8
+    },
+    {
+     "month": "2024-08",
+     "demand": 276.2,
+     "domestic": 79.7,
+     "refinery": 79.7,
+     "gas_plants": 0.0,
+     "imports": 218.5,
+     "exports": 0.4,
+     "other": -21.6
+    },
+    {
+     "month": "2024-09",
+     "demand": 286.5,
+     "domestic": 78.5,
+     "refinery": 78.5,
+     "gas_plants": 0.0,
+     "imports": 232.8,
+     "exports": 1.9,
+     "other": -22.9
+    },
+    {
+     "month": "2024-10",
+     "demand": 330.0,
+     "domestic": 64.4,
+     "refinery": 64.4,
+     "gas_plants": 0.0,
+     "imports": 258.9,
+     "exports": 0.0,
+     "other": 6.7
+    },
+    {
+     "month": "2024-11",
+     "demand": 388.2,
+     "domestic": 73.1,
+     "refinery": 73.1,
+     "gas_plants": 0.0,
+     "imports": 293.5,
+     "exports": 0.0,
+     "other": 21.6
+    },
+    {
+     "month": "2024-12",
+     "demand": 437.4,
+     "domestic": 71.1,
+     "refinery": 71.1,
+     "gas_plants": 0.0,
+     "imports": 400.8,
+     "exports": 0.0,
+     "other": -34.5
+    },
+    {
+     "month": "2025-01",
+     "demand": 457.3,
+     "domestic": 75.2,
+     "refinery": 75.2,
+     "gas_plants": 0.0,
+     "imports": 400.8,
+     "exports": 0.0,
+     "other": -18.7
+    },
+    {
+     "month": "2025-02",
+     "demand": 457.0,
+     "domestic": 57.2,
+     "refinery": 57.2,
+     "gas_plants": 0.0,
+     "imports": 336.8,
+     "exports": 0.0,
+     "other": 63.0
+    },
+    {
+     "month": "2025-03",
+     "demand": 402.6,
+     "domestic": 69.2,
+     "refinery": 69.2,
+     "gas_plants": 0.0,
+     "imports": 446.0,
+     "exports": 0.0,
+     "other": -112.6
+    },
+    {
+     "month": "2025-04",
+     "demand": 401.4,
+     "domestic": 83.1,
+     "refinery": 83.1,
+     "gas_plants": 0.0,
+     "imports": 292.3,
+     "exports": 0.0,
+     "other": 26.0
+    },
+    {
+     "month": "2025-05",
+     "demand": 355.1,
+     "domestic": 68.5,
+     "refinery": 68.5,
+     "gas_plants": 0.0,
+     "imports": 303.8,
+     "exports": 1.1,
+     "other": -16.1
+    },
+    {
+     "month": "2025-06",
+     "demand": 308.2,
+     "domestic": 66.5,
+     "refinery": 66.5,
+     "gas_plants": 0.0,
+     "imports": 276.5,
+     "exports": 0.0,
+     "other": -34.8
+    },
+    {
+     "month": "2025-07",
+     "demand": 302.7,
+     "domestic": 63.2,
+     "refinery": 63.2,
+     "gas_plants": 0.0,
+     "imports": 290.4,
+     "exports": 0.0,
+     "other": -50.9
+    },
+    {
+     "month": "2025-08",
+     "demand": 293.7,
+     "domestic": 76.0,
+     "refinery": 76.0,
+     "gas_plants": 0.0,
+     "imports": 280.3,
+     "exports": 0.7,
+     "other": -61.9
+    },
+    {
+     "month": "2025-09",
+     "demand": 328.7,
+     "domestic": 87.8,
+     "refinery": 87.8,
+     "gas_plants": 0.0,
+     "imports": 254.0,
+     "exports": 0.0,
+     "other": -13.1
+    },
+    {
+     "month": "2025-10",
+     "demand": 349.1,
+     "domestic": 69.6,
+     "refinery": 69.6,
+     "gas_plants": 0.0,
+     "imports": 306.1,
+     "exports": 0.0,
+     "other": -26.6
+    },
+    {
+     "month": "2025-11",
+     "demand": 367.3,
+     "domestic": 70.4,
+     "refinery": 70.4,
+     "gas_plants": 0.0,
+     "imports": 283.4,
+     "exports": 0.0,
+     "other": 13.5
+    },
+    {
+     "month": "2025-12",
+     "demand": 465.1,
+     "domestic": 69.2,
+     "refinery": 69.2,
+     "gas_plants": 0.0,
+     "imports": 312.1,
+     "exports": 0.0,
+     "other": 83.8
+    },
+    {
+     "month": "2026-01",
+     "demand": 451.7,
+     "domestic": 70.7,
+     "refinery": 70.7,
+     "gas_plants": 0.0,
+     "imports": 375.3,
+     "exports": 0.0,
+     "other": 5.7
+    },
+    {
+     "month": "2026-02",
+     "demand": 440.8,
+     "domestic": 67.1,
+     "refinery": 67.1,
+     "gas_plants": 0.0,
+     "imports": 391.9,
+     "exports": 0.0,
+     "other": -18.2
+    },
+    {
+     "month": "2026-03",
+     "demand": 437.8,
+     "domestic": 61.0,
+     "refinery": 61.0,
+     "gas_plants": 0.0,
+     "imports": 407.9,
+     "exports": 1.1,
+     "other": -30.0
+    },
+    {
+     "month": "2026-04",
+     "demand": 382.4,
+     "domestic": 62.3,
+     "refinery": 62.3,
+     "gas_plants": 0.0,
+     "imports": 314.0,
+     "exports": 0.0,
+     "other": 6.1
+    },
+    {
+     "month": "2026-05",
+     "demand": 313.9,
+     "domestic": 62.1,
+     "refinery": 62.1,
+     "gas_plants": 0.0,
+     "imports": 253.7,
+     "exports": 0.0,
+     "other": -1.9
+    },
+    {
+     "month": "2026-06",
+     "demand": 319.4,
+     "domestic": 64.6,
+     "refinery": 64.6,
+     "gas_plants": 0.0,
+     "imports": 250.2,
+     "exports": 0.0,
+     "other": 4.6
+    },
+    {
+     "month": "2026-07",
+     "demand": 313.9,
+     "domestic": 77.5,
+     "refinery": 77.5,
+     "gas_plants": 0.0,
+     "imports": 263.8,
+     "exports": 0.0,
+     "other": -27.4
+    },
+    {
+     "month": "2026-08",
+     "demand": 320.3,
+     "domestic": 69.2,
+     "refinery": 69.2,
+     "gas_plants": 0.0,
+     "imports": 229.4,
+     "exports": 0.0,
+     "other": 21.7
+    },
+    {
+     "month": "2026-09",
+     "demand": 303.9,
+     "domestic": 73.9,
+     "refinery": 73.9,
+     "gas_plants": 0.0,
+     "imports": 221.6,
+     "exports": 3.1,
+     "other": 11.5
+    }
+   ]
+  },
+  "KR": {
+   "name": "South Korea",
+   "latest": "2026-09",
+   "rows": [
+    {
+     "month": "2022-10",
+     "demand": 329.3,
+     "domestic": 84.9,
+     "refinery": 59.5,
+     "gas_plants": 25.4,
+     "imports": 299.0,
+     "exports": 1.9,
+     "other": -52.7
+    },
+    {
+     "month": "2022-11",
+     "demand": 367.3,
+     "domestic": 82.4,
+     "refinery": 55.7,
+     "gas_plants": 26.7,
+     "imports": 252.5,
+     "exports": 1.2,
+     "other": 33.6
+    },
+    {
+     "month": "2022-12",
+     "demand": 380.6,
+     "domestic": 79.4,
+     "refinery": 54.3,
+     "gas_plants": 25.1,
+     "imports": 266.8,
+     "exports": 2.6,
+     "other": 37.0
+    },
+    {
+     "month": "2023-01",
+     "demand": 369.0,
+     "domestic": 72.6,
+     "refinery": 47.9,
+     "gas_plants": 24.7,
+     "imports": 300.5,
+     "exports": 1.5,
+     "other": -2.6
+    },
+    {
+     "month": "2023-02",
+     "demand": 384.0,
+     "domestic": 86.2,
+     "refinery": 60.1,
+     "gas_plants": 26.1,
+     "imports": 252.7,
+     "exports": 2.1,
+     "other": 47.2
+    },
+    {
+     "month": "2023-03",
+     "demand": 313.2,
+     "domestic": 95.8,
+     "refinery": 70.7,
+     "gas_plants": 25.1,
+     "imports": 288.5,
+     "exports": 1.5,
+     "other": -69.6
+    },
+    {
+     "month": "2023-04",
+     "demand": 319.8,
+     "domestic": 100.2,
+     "refinery": 78.5,
+     "gas_plants": 21.7,
+     "imports": 207.3,
+     "exports": 1.5,
+     "other": 13.8
+    },
+    {
+     "month": "2023-05",
+     "demand": 308.3,
+     "domestic": 119.7,
+     "refinery": 98.4,
+     "gas_plants": 21.3,
+     "imports": 221.5,
+     "exports": 2.2,
+     "other": -30.7
+    },
+    {
+     "month": "2023-06",
+     "demand": 293.9,
+     "domestic": 104.0,
+     "refinery": 85.1,
+     "gas_plants": 18.9,
+     "imports": 233.9,
+     "exports": 4.3,
+     "other": -39.7
+    },
+    {
+     "month": "2023-07",
+     "demand": 331.9,
+     "domestic": 103.3,
+     "refinery": 82.3,
+     "gas_plants": 21.0,
+     "imports": 251.1,
+     "exports": 1.9,
+     "other": -20.6
+    },
+    {
+     "month": "2023-08",
+     "demand": 389.5,
+     "domestic": 95.1,
+     "refinery": 73.0,
+     "gas_plants": 22.1,
+     "imports": 326.3,
+     "exports": 0.4,
+     "other": -31.5
+    },
+    {
+     "month": "2023-09",
+     "demand": 356.1,
+     "domestic": 98.2,
+     "refinery": 75.0,
+     "gas_plants": 23.2,
+     "imports": 209.6,
+     "exports": 1.2,
+     "other": 49.5
+    },
+    {
+     "month": "2023-10",
+     "demand": 340.1,
+     "domestic": 99.2,
+     "refinery": 76.7,
+     "gas_plants": 22.5,
+     "imports": 256.7,
+     "exports": 1.1,
+     "other": -14.7
+    },
+    {
+     "month": "2023-11",
+     "demand": 342.2,
+     "domestic": 97.8,
+     "refinery": 77.3,
+     "gas_plants": 20.5,
+     "imports": 293.5,
+     "exports": 0.8,
+     "other": -48.3
+    },
+    {
+     "month": "2023-12",
+     "demand": 321.8,
+     "domestic": 93.1,
+     "refinery": 74.8,
+     "gas_plants": 18.3,
+     "imports": 251.5,
+     "exports": 1.5,
+     "other": -21.3
+    },
+    {
+     "month": "2024-01",
+     "demand": 338.3,
+     "domestic": 89.5,
+     "refinery": 70.0,
+     "gas_plants": 19.5,
+     "imports": 237.6,
+     "exports": 2.2,
+     "other": 13.4
+    },
+    {
+     "month": "2024-02",
+     "demand": 354.8,
+     "domestic": 101.2,
+     "refinery": 80.8,
+     "gas_plants": 20.4,
+     "imports": 249.6,
+     "exports": 4.4,
+     "other": 8.4
+    },
+    {
+     "month": "2024-03",
+     "demand": 398.9,
+     "domestic": 95.5,
+     "refinery": 76.0,
+     "gas_plants": 19.5,
+     "imports": 249.2,
+     "exports": 0.0,
+     "other": 54.2
+    },
+    {
+     "month": "2024-04",
+     "demand": 389.4,
+     "domestic": 112.1,
+     "refinery": 90.1,
+     "gas_plants": 22.0,
+     "imports": 358.1,
+     "exports": 0.8,
+     "other": -80.0
+    },
+    {
+     "month": "2024-05",
+     "demand": 401.1,
+     "domestic": 115.7,
+     "refinery": 93.2,
+     "gas_plants": 22.5,
+     "imports": 329.3,
+     "exports": 0.0,
+     "other": -43.9
+    },
+    {
+     "month": "2024-06",
+     "demand": 411.4,
+     "domestic": 107.5,
+     "refinery": 85.1,
+     "gas_plants": 22.4,
+     "imports": 266.8,
+     "exports": 0.0,
+     "other": 37.1
+    },
+    {
+     "month": "2024-07",
+     "demand": 390.3,
+     "domestic": 107.8,
+     "refinery": 86.8,
+     "gas_plants": 21.0,
+     "imports": 297.1,
+     "exports": 0.7,
+     "other": -13.9
+    },
+    {
+     "month": "2024-08",
+     "demand": 365.2,
+     "domestic": 106.6,
+     "refinery": 84.9,
+     "gas_plants": 21.7,
+     "imports": 261.2,
+     "exports": 3.0,
+     "other": 0.4
+    },
+    {
+     "month": "2024-09",
+     "demand": 354.2,
+     "domestic": 101.7,
+     "refinery": 80.8,
+     "gas_plants": 20.9,
+     "imports": 234.3,
+     "exports": 1.5,
+     "other": 19.7
+    },
+    {
+     "month": "2024-10",
+     "demand": 335.7,
+     "domestic": 94.3,
+     "refinery": 72.6,
+     "gas_plants": 21.7,
+     "imports": 288.9,
+     "exports": 1.9,
+     "other": -45.6
+    },
+    {
+     "month": "2024-11",
+     "demand": 339.5,
+     "domestic": 94.8,
+     "refinery": 73.1,
+     "gas_plants": 21.7,
+     "imports": 298.1,
+     "exports": 1.5,
+     "other": -51.9
+    },
+    {
+     "month": "2024-12",
+     "demand": 337.5,
+     "domestic": 96.9,
+     "refinery": 78.6,
+     "gas_plants": 18.3,
+     "imports": 232.7,
+     "exports": 4.1,
+     "other": 12.0
+    },
+    {
+     "month": "2025-01",
+     "demand": 331.2,
+     "domestic": 101.8,
+     "refinery": 84.2,
+     "gas_plants": 17.6,
+     "imports": 236.1,
+     "exports": 1.9,
+     "other": -4.8
+    },
+    {
+     "month": "2025-02",
+     "demand": 335.2,
+     "domestic": 103.1,
+     "refinery": 82.0,
+     "gas_plants": 21.1,
+     "imports": 257.3,
+     "exports": 0.4,
+     "other": -24.8
+    },
+    {
+     "month": "2025-03",
+     "demand": 325.2,
+     "domestic": 100.3,
+     "refinery": 78.6,
+     "gas_plants": 21.7,
+     "imports": 202.4,
+     "exports": 0.0,
+     "other": 22.5
+    },
+    {
+     "month": "2025-04",
+     "demand": 337.9,
+     "domestic": 102.1,
+     "refinery": 82.0,
+     "gas_plants": 20.1,
+     "imports": 211.5,
+     "exports": 7.7,
+     "other": 32.0
+    },
+    {
+     "month": "2025-05",
+     "demand": 326.7,
+     "domestic": 105.9,
+     "refinery": 87.6,
+     "gas_plants": 18.3,
+     "imports": 306.5,
+     "exports": 25.8,
+     "other": -59.9
+    },
+    {
+     "month": "2025-06",
+     "demand": 361.9,
+     "domestic": 107.1,
+     "refinery": 87.8,
+     "gas_plants": 19.3,
+     "imports": 346.5,
+     "exports": 17.4,
+     "other": -74.3
+    },
+    {
+     "month": "2025-07",
+     "demand": 367.5,
+     "domestic": 102.2,
+     "refinery": 80.5,
+     "gas_plants": 21.7,
+     "imports": 245.1,
+     "exports": 4.1,
+     "other": 24.3
+    },
+    {
+     "month": "2025-08",
+     "demand": 338.3,
+     "domestic": 99.9,
+     "refinery": 80.8,
+     "gas_plants": 19.1,
+     "imports": 287.4,
+     "exports": 0.0,
+     "other": -49.0
+    },
+    {
+     "month": "2025-09",
+     "demand": 384.0,
+     "domestic": 98.2,
+     "refinery": 78.9,
+     "gas_plants": 19.3,
+     "imports": 326.3,
+     "exports": 3.1,
+     "other": -37.4
+    },
+    {
+     "month": "2025-10",
+     "demand": 360.0,
+     "domestic": 105.5,
+     "refinery": 81.9,
+     "gas_plants": 23.6,
+     "imports": 201.3,
+     "exports": 1.1,
+     "other": 54.3
+    },
+    {
+     "month": "2025-11",
+     "demand": 365.0,
+     "domestic": 116.8,
+     "refinery": 93.2,
+     "gas_plants": 23.6,
+     "imports": 270.7,
+     "exports": 0.8,
+     "other": -21.7
+    },
+    {
+     "month": "2025-12",
+     "demand": 404.1,
+     "domestic": 119.7,
+     "refinery": 95.8,
+     "gas_plants": 23.9,
+     "imports": 258.6,
+     "exports": 2.2,
+     "other": 28.0
+    },
+    {
+     "month": "2026-01",
+     "demand": 391.8,
+     "domestic": 121.3,
+     "refinery": 97.7,
+     "gas_plants": 23.6,
+     "imports": 269.4,
+     "exports": 4.9,
+     "other": 6.0
+    },
+    {
+     "month": "2026-02",
+     "demand": 348.8,
+     "domestic": 124.7,
+     "refinery": 94.5,
+     "gas_plants": 30.2,
+     "imports": 275.1,
+     "exports": 2.9,
+     "other": -48.1
+    },
+    {
+     "month": "2026-03",
+     "demand": 301.2,
+     "domestic": 104.4,
+     "refinery": 84.2,
+     "gas_plants": 20.2,
+     "imports": 175.1,
+     "exports": 4.1,
+     "other": 25.8
+    },
+    {
+     "month": "2026-04",
+     "demand": 285.0,
+     "domestic": 88.9,
+     "refinery": 71.9,
+     "gas_plants": 17.0,
+     "imports": 186.4,
+     "exports": 2.3,
+     "other": 12.0
+    },
+    {
+     "month": "2026-05",
+     "demand": 265.3,
+     "domestic": 91.0,
+     "refinery": 74.5,
+     "gas_plants": 16.5,
+     "imports": 213.3,
+     "exports": 1.5,
+     "other": -37.5
+    },
+    {
+     "month": "2026-06",
+     "demand": 293.1,
+     "domestic": 87.7,
+     "refinery": 71.1,
+     "gas_plants": 16.6,
+     "imports": 259.8,
+     "exports": 1.2,
+     "other": -53.2
+    },
+    {
+     "month": "2026-07",
+     "demand": 315.1,
+     "domestic": 94.6,
+     "refinery": 74.8,
+     "gas_plants": 19.8,
+     "imports": 240.2,
+     "exports": 1.1,
+     "other": -18.6
+    },
+    {
+     "month": "2026-08",
+     "demand": 349.5,
+     "domestic": 100.3,
+     "refinery": 79.7,
+     "gas_plants": 20.6,
+     "imports": 258.2,
+     "exports": 0.7,
+     "other": -8.3
+    },
+    {
+     "month": "2026-09",
+     "demand": 362.7,
+     "domestic": 97.5,
+     "refinery": 76.6,
+     "gas_plants": 20.9,
+     "imports": 220.4,
+     "exports": 0.8,
+     "other": 45.6
+    }
+   ]
+  },
+  "IN": {
+   "name": "India",
+   "latest": "2026-03",
+   "rows": [
+    {
+     "month": "2022-04",
+     "demand": 839.4,
+     "domestic": 424.0,
+     "refinery": 424.0,
+     "gas_plants": 0,
+     "imports": 604.3,
+     "exports": 18.2,
+     "other": -170.7
+    },
+    {
+     "month": "2022-05",
+     "demand": 812.7,
+     "domestic": 424.6,
+     "refinery": 424.6,
+     "gas_plants": 0,
+     "imports": 518.8,
+     "exports": 17.6,
+     "other": -113.1
+    },
+    {
+     "month": "2022-06",
+     "demand": 865.8,
+     "domestic": 413.1,
+     "refinery": 413.1,
+     "gas_plants": 0,
+     "imports": 507.0,
+     "exports": 19.0,
+     "other": -35.3
+    },
+    {
+     "month": "2022-07",
+     "demand": 904.7,
+     "domestic": 405.4,
+     "refinery": 405.4,
+     "gas_plants": 0,
+     "imports": 535.3,
+     "exports": 15.4,
+     "other": -20.6
+    },
+    {
+     "month": "2022-08",
+     "demand": 898.7,
+     "domestic": 357.0,
+     "refinery": 357.0,
+     "gas_plants": 0,
+     "imports": 591.6,
+     "exports": 14.6,
+     "other": -35.3
+    },
+    {
+     "month": "2022-09",
+     "demand": 949.2,
+     "domestic": 405.0,
+     "refinery": 405.0,
+     "gas_plants": 0,
+     "imports": 564.4,
+     "exports": 15.5,
+     "other": -4.7
+    },
+    {
+     "month": "2022-10",
+     "demand": 900.9,
+     "domestic": 433.2,
+     "refinery": 433.2,
+     "gas_plants": 0,
+     "imports": 518.0,
+     "exports": 16.1,
+     "other": -34.2
+    },
+    {
+     "month": "2022-11",
+     "demand": 957.3,
+     "domestic": 380.1,
+     "refinery": 380.1,
+     "gas_plants": 0,
+     "imports": 674.6,
+     "exports": 15.9,
+     "other": -81.5
+    },
+    {
+     "month": "2022-12",
+     "demand": 967.0,
+     "domestic": 381.8,
+     "refinery": 381.8,
+     "gas_plants": 0,
+     "imports": 647.2,
+     "exports": 16.5,
+     "other": -45.5
+    },
+    {
+     "month": "2023-01",
+     "demand": 943.3,
+     "domestic": 420.1,
+     "refinery": 420.1,
+     "gas_plants": 0,
+     "imports": 641.9,
+     "exports": 17.6,
+     "other": -101.1
+    },
+    {
+     "month": "2023-02",
+     "demand": 993.7,
+     "domestic": 417.7,
+     "refinery": 417.7,
+     "gas_plants": 0,
+     "imports": 647.9,
+     "exports": 17.5,
+     "other": -54.4
+    },
+    {
+     "month": "2023-03",
+     "demand": 903.2,
+     "domestic": 431.3,
+     "refinery": 431.3,
+     "gas_plants": 0,
+     "imports": 529.3,
+     "exports": 19.1,
+     "other": -38.3
+    },
+    {
+     "month": "2023-04",
+     "demand": 835.5,
+     "domestic": 431.7,
+     "refinery": 431.7,
+     "gas_plants": 0,
+     "imports": 389.5,
+     "exports": 15.5,
+     "other": 29.8
+    },
+    {
+     "month": "2023-05",
+     "demand": 881.0,
+     "domestic": 429.8,
+     "refinery": 429.8,
+     "gas_plants": 0,
+     "imports": 542.1,
+     "exports": 17.3,
+     "other": -73.6
+    },
+    {
+     "month": "2023-06",
+     "demand": 866.2,
+     "domestic": 421.3,
+     "refinery": 421.3,
+     "gas_plants": 0,
+     "imports": 512.0,
+     "exports": 15.9,
+     "other": -51.2
+    },
+    {
+     "month": "2023-07",
+     "demand": 896.8,
+     "domestic": 413.3,
+     "refinery": 413.3,
+     "gas_plants": 0,
+     "imports": 511.7,
+     "exports": 15.4,
+     "other": -12.8
+    },
+    {
+     "month": "2023-08",
+     "demand": 923.8,
+     "domestic": 369.4,
+     "refinery": 369.4,
+     "gas_plants": 0,
+     "imports": 589.0,
+     "exports": 17.6,
+     "other": -17.0
+    },
+    {
+     "month": "2023-09",
+     "demand": 989.5,
+     "domestic": 341.0,
+     "refinery": 341.0,
+     "gas_plants": 0,
+     "imports": 626.5,
+     "exports": 15.5,
+     "other": 37.5
+    },
+    {
+     "month": "2023-10",
+     "demand": 937.0,
+     "domestic": 360.0,
+     "refinery": 360.0,
+     "gas_plants": 0,
+     "imports": 714.4,
+     "exports": 16.1,
+     "other": -121.3
+    },
+    {
+     "month": "2023-11",
+     "demand": 964.3,
+     "domestic": 415.1,
+     "refinery": 415.1,
+     "gas_plants": 0,
+     "imports": 666.8,
+     "exports": 17.1,
+     "other": -100.5
+    },
+    {
+     "month": "2023-12",
+     "demand": 986.5,
+     "domestic": 438.1,
+     "refinery": 438.1,
+     "gas_plants": 0,
+     "imports": 587.1,
+     "exports": 16.9,
+     "other": -21.8
+    },
+    {
+     "month": "2024-01",
+     "demand": 1012.8,
+     "domestic": 418.2,
+     "refinery": 418.2,
+     "gas_plants": 0,
+     "imports": 605.9,
+     "exports": 16.9,
+     "other": 5.6
+    },
+    {
+     "month": "2024-02",
+     "demand": 1040.9,
+     "domestic": 404.9,
+     "refinery": 404.9,
+     "gas_plants": 0,
+     "imports": 696.2,
+     "exports": 18.1,
+     "other": -42.1
+    },
+    {
+     "month": "2024-03",
+     "demand": 980.5,
+     "domestic": 420.1,
+     "refinery": 420.1,
+     "gas_plants": 0,
+     "imports": 596.5,
+     "exports": 18.0,
+     "other": -18.1
+    },
+    {
+     "month": "2024-04",
+     "demand": 914.7,
+     "domestic": 400.3,
+     "refinery": 400.3,
+     "gas_plants": 0,
+     "imports": 702.9,
+     "exports": 17.1,
+     "other": -171.4
+    },
+    {
+     "month": "2024-05",
+     "demand": 898.3,
+     "domestic": 403.2,
+     "refinery": 403.2,
+     "gas_plants": 0,
+     "imports": 631.4,
+     "exports": 16.5,
+     "other": -119.8
+    },
+    {
+     "month": "2024-06",
+     "demand": 894.1,
+     "domestic": 418.2,
+     "refinery": 418.2,
+     "gas_plants": 0,
+     "imports": 508.9,
+     "exports": 17.8,
+     "other": -15.2
+    },
+    {
+     "month": "2024-07",
+     "demand": 987.3,
+     "domestic": 414.1,
+     "refinery": 414.1,
+     "gas_plants": 0,
+     "imports": 677.6,
+     "exports": 16.9,
+     "other": -87.5
+    },
+    {
+     "month": "2024-08",
+     "demand": 994.4,
+     "domestic": 393.0,
+     "refinery": 393.0,
+     "gas_plants": 0,
+     "imports": 661.8,
+     "exports": 16.5,
+     "other": -43.9
+    },
+    {
+     "month": "2024-09",
+     "demand": 1005.0,
+     "domestic": 389.1,
+     "refinery": 389.1,
+     "gas_plants": 0,
+     "imports": 636.2,
+     "exports": 15.9,
+     "other": -4.4
+    },
+    {
+     "month": "2024-10",
+     "demand": 1023.7,
+     "domestic": 390.4,
+     "refinery": 390.4,
+     "gas_plants": 0,
+     "imports": 748.1,
+     "exports": 17.6,
+     "other": -97.2
+    },
+    {
+     "month": "2024-11",
+     "demand": 1037.2,
+     "domestic": 410.4,
+     "refinery": 410.4,
+     "gas_plants": 0,
+     "imports": 761.8,
+     "exports": 17.1,
+     "other": -117.9
+    },
+    {
+     "month": "2024-12",
+     "demand": 1044.0,
+     "domestic": 434.3,
+     "refinery": 434.3,
+     "gas_plants": 0,
+     "imports": 699.3,
+     "exports": 18.4,
+     "other": -71.2
+    },
+    {
+     "month": "2025-01",
+     "demand": 1067.6,
+     "domestic": 456.1,
+     "refinery": 456.1,
+     "gas_plants": 0,
+     "imports": 683.2,
+     "exports": 18.4,
+     "other": -53.3
+    },
+    {
+     "month": "2025-02",
+     "demand": 1069.4,
+     "domestic": 431.4,
+     "refinery": 431.4,
+     "gas_plants": 0,
+     "imports": 634.2,
+     "exports": 20.4,
+     "other": 24.2
+    },
+    {
+     "month": "2025-03",
+     "demand": 1021.8,
+     "domestic": 383.6,
+     "refinery": 383.6,
+     "gas_plants": 0,
+     "imports": 697.1,
+     "exports": 18.8,
+     "other": -40.1
+    },
+    {
+     "month": "2025-04",
+     "demand": 977.5,
+     "domestic": 391.0,
+     "refinery": 391.0,
+     "gas_plants": 0,
+     "imports": 613.3,
+     "exports": 17.8,
+     "other": -9.0
+    },
+    {
+     "month": "2025-05",
+     "demand": 998.5,
+     "domestic": 402.8,
+     "refinery": 402.8,
+     "gas_plants": 0,
+     "imports": 624.3,
+     "exports": 19.5,
+     "other": -9.1
+    },
+    {
+     "month": "2025-06",
+     "demand": 980.6,
+     "domestic": 410.0,
+     "refinery": 410.0,
+     "gas_plants": 0,
+     "imports": 722.3,
+     "exports": 18.2,
+     "other": -133.5
+    },
+    {
+     "month": "2025-07",
+     "demand": 1041.7,
+     "domestic": 421.2,
+     "refinery": 421.2,
+     "gas_plants": 0,
+     "imports": 707.2,
+     "exports": 17.6,
+     "other": -69.1
+    },
+    {
+     "month": "2025-08",
+     "demand": 1053.7,
+     "domestic": 427.2,
+     "refinery": 427.2,
+     "gas_plants": 0,
+     "imports": 715.5,
+     "exports": 16.1,
+     "other": -72.9
+    },
+    {
+     "month": "2025-09",
+     "demand": 1087.3,
+     "domestic": 369.7,
+     "refinery": 369.7,
+     "gas_plants": 0,
+     "imports": 719.9,
+     "exports": 18.6,
+     "other": 16.3
+    },
+    {
+     "month": "2025-10",
+     "demand": 1078.5,
+     "domestic": 399.4,
+     "refinery": 399.4,
+     "gas_plants": 0,
+     "imports": 720.4,
+     "exports": 16.1,
+     "other": -25.2
+    },
+    {
+     "month": "2025-11",
+     "demand": 1110.2,
+     "domestic": 401.9,
+     "refinery": 401.9,
+     "gas_plants": 0,
+     "imports": 711.8,
+     "exports": 18.6,
+     "other": 15.1
+    },
+    {
+     "month": "2025-12",
+     "demand": 1157.3,
+     "domestic": 418.6,
+     "refinery": 418.6,
+     "gas_plants": 0,
+     "imports": 754.9,
+     "exports": 18.4,
+     "other": 2.2
+    },
+    {
+     "month": "2026-01",
+     "demand": 1138.5,
+     "domestic": 434.7,
+     "refinery": 434.7,
+     "gas_plants": 0,
+     "imports": 822.8,
+     "exports": 18.0,
+     "other": -101.0
+    },
+    {
+     "month": "2026-02",
+     "demand": 1172.8,
+     "domestic": 441.4,
+     "refinery": 441.4,
+     "gas_plants": 0,
+     "imports": 715.3,
+     "exports": 20.8,
+     "other": 36.9
+    },
+    {
+     "month": "2026-03",
+     "demand": 893.0,
+     "domestic": 523.3,
+     "refinery": 523.3,
+     "gas_plants": 0,
+     "imports": 310.8,
+     "exports": 16.9,
+     "other": 75.8
+    }
+   ]
+  }
+ },
+ "asia": {
+  "month": "2026-08",
+  "countries": [
+   "CN",
+   "JP",
+   "KR"
+  ],
+  "lagging": {
+   "IN": "2026-03"
+  },
+  "now": {
+   "demand": 3124.5,
+   "domestic": 1639.5,
+   "imports": 1520.0,
+   "exports": 48.4,
+   "other": 13.4
+  },
+  "year_ago": {
+   "demand": 3465.1,
+   "domestic": 1834.1,
+   "imports": 1774.3,
+   "exports": 32.6,
+   "other": -110.7
+  },
+  "year_ago_month": "2025-08"
+ },
+ "latest": {
+  "CN": {
+   "now": {
+    "month": "2026-08",
+    "demand": 2454.7,
+    "domestic": 1470.0,
+    "refinery": 1470.0,
+    "gas_plants": 0,
+    "imports": 1032.4,
+    "exports": 47.7,
+    "other": -0.0
+   },
+   "year_ago": {
+    "month": "2025-08",
+    "demand": 2833.1,
+    "domestic": 1658.2,
+    "refinery": 1658.2,
+    "gas_plants": 0,
+    "imports": 1206.6,
+    "exports": 31.9,
+    "other": 0.2
+   }
+  },
+  "JP": {
+   "now": {
+    "month": "2026-09",
+    "demand": 303.9,
+    "domestic": 73.9,
+    "refinery": 73.9,
+    "gas_plants": 0.0,
+    "imports": 221.6,
+    "exports": 3.1,
+    "other": 11.5
+   },
+   "year_ago": {
+    "month": "2025-09",
+    "demand": 328.7,
+    "domestic": 87.8,
+    "refinery": 87.8,
+    "gas_plants": 0.0,
+    "imports": 254.0,
+    "exports": 0.0,
+    "other": -13.1
+   }
+  },
+  "KR": {
+   "now": {
+    "month": "2026-09",
+    "demand": 362.7,
+    "domestic": 97.5,
+    "refinery": 76.6,
+    "gas_plants": 20.9,
+    "imports": 220.4,
+    "exports": 0.8,
+    "other": 45.6
+   },
+   "year_ago": {
+    "month": "2025-09",
+    "demand": 384.0,
+    "domestic": 98.2,
+    "refinery": 78.9,
+    "gas_plants": 19.3,
+    "imports": 326.3,
+    "exports": 3.1,
+    "other": -37.4
+   }
+  },
+  "IN": {
+   "now": {
+    "month": "2026-03",
+    "demand": 893.0,
+    "domestic": 523.3,
+    "refinery": 523.3,
+    "gas_plants": 0,
+    "imports": 310.8,
+    "exports": 16.9,
+    "other": 75.8
+   },
+   "year_ago": {
+    "month": "2025-03",
+    "demand": 1021.8,
+    "domestic": 383.6,
+    "refinery": 383.6,
+    "gas_plants": 0,
+    "imports": 697.1,
+    "exports": 18.8,
+    "other": -40.1
+   }
+  }
+ },
+ "us_exports_12m_kbd": 2544.0,
+ "us_exports_prior12_kbd": 2351.6,
+ "imports_by_origin": {
+  "JP": {
+   "name": "Japan",
+   "rows": [
+    {
+     "month": "2024-01",
+     "total_kbd": 476.5,
+     "by_origin_kbd": {
+      "US": 296.5,
+      "Canada": 91.9,
+      "Australia": 68.2,
+      "Qatar": 19.0,
+      "Other": 0.9
+     }
+    },
+    {
+     "month": "2024-02",
+     "total_kbd": 339.9,
+     "by_origin_kbd": {
+      "US": 252.7,
+      "Australia": 43.5,
+      "Kuwait": 23.1,
+      "Canada": 18.8,
+      "UAE": 1.1,
+      "Other": 0.7
+     }
+    },
+    {
+     "month": "2024-03",
+     "total_kbd": 339.9,
+     "by_origin_kbd": {
+      "US": 195.1,
+      "Canada": 69.0,
+      "Australia": 37.1,
+      "Kuwait": 29.1,
+      "Saudi Arabia": 9.0,
+      "Other": 0.6
+     }
+    },
+    {
+     "month": "2024-04",
+     "total_kbd": 373.2,
+     "by_origin_kbd": {
+      "US": 207.5,
+      "Canada": 82.8,
+      "Kuwait": 36.2,
+      "Australia": 35.6,
+      "Qatar": 10.5,
+      "Other": 0.5
+     }
+    },
+    {
+     "month": "2024-05",
+     "total_kbd": 324.9,
+     "by_origin_kbd": {
+      "US": 213.1,
+      "Canada": 84.9,
+      "Australia": 22.9,
+      "Qatar": 3.5,
+      "Other": 0.4
+     }
+    },
+    {
+     "month": "2024-06",
+     "total_kbd": 265.1,
+     "by_origin_kbd": {
+      "US": 132.4,
+      "Canada": 61.6,
+      "Australia": 37.8,
+      "Kuwait": 29.8,
+      "Qatar": 3.0,
+      "Other": 0.5
+     }
+    },
+    {
+     "month": "2024-07",
+     "total_kbd": 301.8,
+     "by_origin_kbd": {
+      "US": 202.6,
+      "Canada": 67.2,
+      "Australia": 29.5,
+      "Kuwait": 2.0,
+      "Other": 0.5
+     }
+    },
+    {
+     "month": "2024-08",
+     "total_kbd": 233.2,
+     "by_origin_kbd": {
+      "US": 166.9,
+      "Canada": 46.7,
+      "Australia": 16.7,
+      "Kuwait": 2.5,
+      "Other": 0.4
+     }
+    },
+    {
+     "month": "2024-09",
+     "total_kbd": 240.4,
+     "by_origin_kbd": {
+      "US": 140.6,
+      "Canada": 61.8,
+      "Australia": 35.3,
+      "Kuwait": 1.9,
+      "Other": 0.8
+     }
+    },
+    {
+     "month": "2024-10",
+     "total_kbd": 279.3,
+     "by_origin_kbd": {
+      "US": 194.5,
+      "Canada": 72.2,
+      "Australia": 11.7,
+      "Other": 0.9
+     }
+    },
+    {
+     "month": "2024-11",
+     "total_kbd": 306.1,
+     "by_origin_kbd": {
+      "US": 202.5,
+      "Canada": 79.7,
+      "Australia": 22.5,
+      "Other": 1.2,
+      "Saudi Arabia": 0.2
+     }
+    },
+    {
+     "month": "2024-12",
+     "total_kbd": 428.9,
+     "by_origin_kbd": {
+      "US": 274.2,
+      "Canada": 105.6,
+      "Australia": 48.0,
+      "Other": 1.0,
+      "Saudi Arabia": 0.1
+     }
+    },
+    {
+     "month": "2025-01",
+     "total_kbd": 429.7,
+     "by_origin_kbd": {
+      "US": 306.9,
+      "Canada": 73.8,
+      "Australia": 24.8,
+      "Qatar": 15.4,
+      "UAE": 8.0,
+      "Other": 0.7
+     }
+    },
+    {
+     "month": "2025-02",
+     "total_kbd": 325.5,
+     "by_origin_kbd": {
+      "US": 169.3,
+      "Canada": 80.2,
+      "Australia": 57.2,
+      "Other": 16.1,
+      "Qatar": 2.7
+     }
+    },
+    {
+     "month": "2025-03",
+     "total_kbd": 478.6,
+     "by_origin_kbd": {
+      "US": 336.5,
+      "Canada": 90.2,
+      "Australia": 22.3,
+      "Qatar": 17.5,
+      "UAE": 9.5,
+      "Other": 2.6
+     }
+    },
+    {
+     "month": "2025-04",
+     "total_kbd": 303.0,
+     "by_origin_kbd": {
+      "US": 208.5,
+      "Canada": 68.3,
+      "Australia": 20.2,
+      "UAE": 5.4,
+      "Other": 0.6
+     }
+    },
+    {
+     "month": "2025-05",
+     "total_kbd": 324.0,
+     "by_origin_kbd": {
+      "US": 263.6,
+      "Canada": 30.6,
+      "Australia": 20.6,
+      "Qatar": 7.9,
+      "Other": 0.7,
+      "UAE": 0.7
+     }
+    },
+    {
+     "month": "2025-06",
+     "total_kbd": 287.5,
+     "by_origin_kbd": {
+      "US": 276.0,
+      "Australia": 9.4,
+      "UAE": 1.4,
+      "Other": 0.8
+     }
+    },
+    {
+     "month": "2025-07",
+     "total_kbd": 310.3,
+     "by_origin_kbd": {
+      "US": 295.0,
+      "Australia": 14.7,
+      "Other": 0.5,
+      "Saudi Arabia": 0.1
+     }
+    },
+    {
+     "month": "2025-08",
+     "total_kbd": 299.7,
+     "by_origin_kbd": {
+      "US": 286.3,
+      "Australia": 12.9,
+      "Other": 0.5
+     }
+    },
+    {
+     "month": "2025-09",
+     "total_kbd": 261.6,
+     "by_origin_kbd": {
+      "US": 251.6,
+      "Other": 9.0,
+      "Australia": 1.1
+     }
+    },
+    {
+     "month": "2025-10",
+     "total_kbd": 327.8,
+     "by_origin_kbd": {
+      "US": 326.1,
+      "Australia": 1.1,
+      "Other": 0.7
+     }
+    },
+    {
+     "month": "2025-11",
+     "total_kbd": 293.4,
+     "by_origin_kbd": {
+      "US": 285.4,
+      "Australia": 7.0,
+      "Other": 1.0
+     }
+    },
+    {
+     "month": "2025-12",
+     "total_kbd": 334.8,
+     "by_origin_kbd": {
+      "US": 316.4,
+      "Australia": 9.4,
+      "Saudi Arabia": 7.8,
+      "Other": 1.2
+     }
+    },
+    {
+     "month": "2026-01",
+     "total_kbd": 402.6,
+     "by_origin_kbd": {
+      "US": 379.2,
+      "Australia": 11.8,
+      "Saudi Arabia": 6.7,
+      "Qatar": 4.0,
+      "Other": 0.9
+     }
+    },
+    {
+     "month": "2026-02",
+     "total_kbd": 380.8,
+     "by_origin_kbd": {
+      "US": 372.8,
+      "Australia": 7.3,
+      "Other": 0.7,
+      "Kuwait": 0.1
+     }
+    },
+    {
+     "month": "2026-03",
+     "total_kbd": 434.8,
+     "by_origin_kbd": {
+      "US": 421.9,
+      "Australia": 11.1,
+      "Saudi Arabia": 1.1,
+      "Other": 0.7
+     }
+    },
+    {
+     "month": "2026-04",
+     "total_kbd": 327.1,
+     "by_origin_kbd": {
+      "US": 315.0,
+      "Australia": 11.7,
+      "Other": 0.5
+     }
+    },
+    {
+     "month": "2026-05",
+     "total_kbd": 271.5,
+     "by_origin_kbd": {
+      "US": 263.1,
+      "Australia": 7.8,
+      "Other": 0.5
+     }
+    },
+    {
+     "month": "2026-06",
+     "total_kbd": 258.8,
+     "by_origin_kbd": {
+      "US": 244.5,
+      "Australia": 13.7,
+      "Other": 0.7
+     }
+    },
+    {
+     "month": "2026-07",
+     "total_kbd": 280.5,
+     "by_origin_kbd": {
+      "US": 259.2,
+      "Australia": 20.5,
+      "Other": 0.8
+     }
+    },
+    {
+     "month": "2026-08",
+     "total_kbd": 245.2,
+     "by_origin_kbd": {
+      "US": 234.8,
+      "Australia": 10.0,
+      "Other": 0.4
+     }
+    },
+    {
+     "month": "2026-09",
+     "total_kbd": 251.4,
+     "by_origin_kbd": {
+      "US": 230.6,
+      "Australia": 20.3,
+      "Other": 0.5
+     }
+    },
+    {
+     "month": "2026-10",
+     "total_kbd": 298.4,
+     "by_origin_kbd": {
+      "US": 297.4,
+      "Other": 0.8,
+      "Australia": 0.2,
+      "Kuwait": 0.1
+     }
+    }
+   ]
+  },
+  "KR": {
+   "name": "South Korea",
+   "rows": [
+    {
+     "month": "2024-01",
+     "total_kbd": 256.4,
+     "by_origin_kbd": {
+      "US": 193.5,
+      "Other": 31.4,
+      "Canada": 14.0,
+      "Australia": 9.4,
+      "Saudi Arabia": 8.1
+     }
+    },
+    {
+     "month": "2024-02",
+     "total_kbd": 273.6,
+     "by_origin_kbd": {
+      "US": 251.8,
+      "Canada": 14.2,
+      "Australia": 6.4,
+      "Other": 1.2
+     }
+    },
+    {
+     "month": "2024-03",
+     "total_kbd": 281.0,
+     "by_origin_kbd": {
+      "US": 260.6,
+      "Canada": 18.7,
+      "Australia": 1.7
+     }
+    },
+    {
+     "month": "2024-04",
+     "total_kbd": 331.3,
+     "by_origin_kbd": {
+      "US": 270.3,
+      "Saudi Arabia": 24.1,
+      "Canada": 18.7,
+      "Kuwait": 18.3,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2024-05",
+     "total_kbd": 315.6,
+     "by_origin_kbd": {
+      "US": 238.0,
+      "Saudi Arabia": 39.3,
+      "UAE": 19.7,
+      "Canada": 9.3,
+      "Other": 9.2
+     }
+    },
+    {
+     "month": "2024-06",
+     "total_kbd": 244.2,
+     "by_origin_kbd": {
+      "US": 173.6,
+      "Canada": 40.1,
+      "Other": 18.4,
+      "Saudi Arabia": 9.1,
+      "Australia": 3.0
+     }
+    },
+    {
+     "month": "2024-07",
+     "total_kbd": 320.1,
+     "by_origin_kbd": {
+      "US": 276.9,
+      "Canada": 42.6,
+      "Saudi Arabia": 0.3,
+      "Other": 0.2
+     }
+    },
+    {
+     "month": "2024-08",
+     "total_kbd": 264.1,
+     "by_origin_kbd": {
+      "US": 228.0,
+      "Canada": 18.6,
+      "Australia": 16.7,
+      "Saudi Arabia": 0.8,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2024-09",
+     "total_kbd": 237.4,
+     "by_origin_kbd": {
+      "US": 220.9,
+      "Canada": 14.0,
+      "Saudi Arabia": 1.4,
+      "Other": 1.1
+     }
+    },
+    {
+     "month": "2024-10",
+     "total_kbd": 261.0,
+     "by_origin_kbd": {
+      "US": 228.1,
+      "Canada": 27.6,
+      "Saudi Arabia": 5.2,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2024-11",
+     "total_kbd": 275.9,
+     "by_origin_kbd": {
+      "US": 246.0,
+      "Canada": 17.3,
+      "Saudi Arabia": 12.6,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2024-12",
+     "total_kbd": 275.1,
+     "by_origin_kbd": {
+      "US": 240.8,
+      "Saudi Arabia": 16.7,
+      "Canada": 9.0,
+      "UAE": 8.6,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-01",
+     "total_kbd": 256.5,
+     "by_origin_kbd": {
+      "US": 228.6,
+      "Saudi Arabia": 16.8,
+      "Canada": 11.2,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-02",
+     "total_kbd": 270.5,
+     "by_origin_kbd": {
+      "US": 225.5,
+      "Saudi Arabia": 35.6,
+      "Canada": 9.4,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-03",
+     "total_kbd": 197.4,
+     "by_origin_kbd": {
+      "US": 153.4,
+      "Canada": 23.5,
+      "Saudi Arabia": 20.5,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-04",
+     "total_kbd": 245.8,
+     "by_origin_kbd": {
+      "US": 197.8,
+      "Kuwait": 18.1,
+      "Canada": 14.0,
+      "Australia": 8.9,
+      "Saudi Arabia": 7.0,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-05",
+     "total_kbd": 255.3,
+     "by_origin_kbd": {
+      "US": 242.3,
+      "Saudi Arabia": 8.3,
+      "Canada": 4.7
+     }
+    },
+    {
+     "month": "2025-06",
+     "total_kbd": 287.7,
+     "by_origin_kbd": {
+      "US": 260.7,
+      "Saudi Arabia": 27.1,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-07",
+     "total_kbd": 272.2,
+     "by_origin_kbd": {
+      "US": 234.5,
+      "Saudi Arabia": 32.8,
+      "Canada": 4.7,
+      "Other": 0.2
+     }
+    },
+    {
+     "month": "2025-08",
+     "total_kbd": 259.1,
+     "by_origin_kbd": {
+      "US": 240.3,
+      "Saudi Arabia": 18.8,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-09",
+     "total_kbd": 289.8,
+     "by_origin_kbd": {
+      "US": 263.4,
+      "Saudi Arabia": 26.3,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-10",
+     "total_kbd": 255.2,
+     "by_origin_kbd": {
+      "US": 230.1,
+      "Saudi Arabia": 15.7,
+      "Canada": 9.4
+     }
+    },
+    {
+     "month": "2025-11",
+     "total_kbd": 283.5,
+     "by_origin_kbd": {
+      "US": 260.8,
+      "Canada": 14.1,
+      "Saudi Arabia": 8.6,
+      "Other": 0.0
+     }
+    },
+    {
+     "month": "2025-12",
+     "total_kbd": 273.0,
+     "by_origin_kbd": {
+      "US": 259.0,
+      "Canada": 14.0,
+      "Other": 0.0
+     }
+    }
+   ]
+  },
+  "IN": {
+   "name": "India",
+   "rows": [
+    {
+     "month": "2024-01",
+     "total_kbd": 755.4,
+     "by_origin_kbd": {
+      "UAE": 275.6,
+      "Qatar": 217.3,
+      "Kuwait": 113.0,
+      "Saudi Arabia": 95.7,
+      "Other": 17.8,
+      "Oman": 14.4,
+      "US": 8.7,
+      "Bahrain": 8.4,
+      "Australia": 4.5
+     }
+    },
+    {
+     "month": "2024-02",
+     "total_kbd": 729.7,
+     "by_origin_kbd": {
+      "UAE": 279.5,
+      "Qatar": 224.5,
+      "Saudi Arabia": 128.6,
+      "Kuwait": 79.4,
+      "Oman": 9.3,
+      "Other": 8.3
+     }
+    },
+    {
+     "month": "2024-03",
+     "total_kbd": 807.1,
+     "by_origin_kbd": {
+      "UAE": 311.0,
+      "Qatar": 210.6,
+      "Saudi Arabia": 156.1,
+      "Kuwait": 109.5,
+      "Bahrain": 14.8,
+      "Oman": 4.1,
+      "Other": 1.1,
+      "US": 0.0
+     }
+    }
+   ]
+  }
+ },
+ "origin_shares": {
+  "JP": {
+   "last12": {
+    "US": 95.8,
+    "Canada": 0.0,
+    "Middle East": 0.5,
+    "Russia": 0.0,
+    "Other": 3.7
+   },
+   "prior12": {
+    "US": 78.3,
+    "Canada": 12.9,
+    "Middle East": 1.7,
+    "Russia": 0.0,
+    "Other": 7.1
+   },
+   "last12_from": "2025-11",
+   "last12_to": "2026-10"
+  },
+  "KR": {
+   "last12": {
+    "US": 88.9,
+    "Canada": 3.3,
+    "Middle East": 7.5,
+    "Russia": 0.0,
+    "Other": 0.3
+   },
+   "prior12": {
+    "US": 84.8,
+    "Canada": 7.3,
+    "Middle East": 4.9,
+    "Russia": 0.0,
+    "Other": 3.0
+   },
+   "last12_from": "2025-01",
+   "last12_to": "2025-12"
+  },
+  "IN": {
+   "last12": {
+    "US": 0.4,
+    "Canada": 0.0,
+    "Middle East": 98.2,
+    "Russia": 0.0,
+    "Other": 1.4
+   },
+   "prior12": null,
+   "last12_from": "2024-01",
+   "last12_to": "2024-03"
+  }
+ },
+ "mideast": [
+  "Bahrain",
+  "Iran",
+  "Iraq",
+  "Kuwait",
+  "Oman",
+  "Qatar",
+  "Saudi Arabia",
+  "UAE"
+ ],
+ "coverage": {
+  "jodi_missing": [
+   "Qatar",
+   "Russia",
+   "UAE",
+   "Iran"
+  ],
+  "jodi_partial": {
+   "Saudi Arabia": "refinery LPG only; gas-plant output and exports not reported"
+  },
+  "comtrade_monthly": {
+   "JP": "2026-10",
+   "KR": "2025-12",
+   "IN": "2024-03"
+  },
+  "comtrade_note": "Comtrade daily quota exceeded"
+ }
+}

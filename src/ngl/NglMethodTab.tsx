@@ -155,6 +155,20 @@ export default function NglMethodTab({ d, arb, inputs }: { d: NglData; arb: ArbR
           </div>
         </Section>
 
+        <Section title="World balance: how the Asian buyers and the sellers are measured">
+          <p>
+            Each buyer&rsquo;s balance (China, Japan, Korea, India, plus the US) comes from its own monthly submission to JODI, the Joint Organisations Data
+            Initiative: demand, refinery output, receipts from gas plants, imports and exports, in kb/d. Stock change and statistical difference is the
+            residual: demand − (domestic supply + imports − exports).
+          </p>
+          <p>
+            The big sellers (Qatar, the UAE, Iran, Russia) report nothing to JODI, and Saudi Arabia reports refinery LPG only. So sellers are measured
+            &ldquo;mirror&rdquo; style: from the buyers&rsquo; customs records of imports by country of origin (UN Comtrade, HS 271112 propane and 271113
+            butanes), converted at 12.4 bbl/t for propane and 10.8 for butanes. Japan and India report monthly; Korea has gaps, so its averages use only the
+            months it reported; China&rsquo;s monthly detail is not in the free data.
+          </p>
+        </Section>
+
         <Section title="Conversions">
           <p>1 bbl = 42 US gal, so ¢/gal × 0.42 = $/bbl. Propane: 1 metric tonne ≈ {a.conversions.bbl_per_tonne_propane} bbl (the factor used throughout).</p>
           <p>CER export volumes are reported in m³ at 15 °C and converted at 6.2898 bbl/m³.</p>
@@ -180,6 +194,8 @@ export default function NglMethodTab({ d, arb, inputs }: { d: NglData; arb: ArbR
 
         <Section title="Sources">
           <ul className="space-y-1.5">
+            <li>JODI Oil World Database (secondary products, LPG): monthly balances for the US, China, Japan, Korea and India.</li>
+            <li>UN Comtrade: monthly LPG imports by origin for Japan, Korea and India (customs records).</li>
             <li>NOAA Climate Prediction Center: daily heating degree days weighted by households heating with bottled/tank LP gas (CONUS).</li>
             <li>Statistics Canada: marketable natural gas production (25-10-0086-01) and propane from gas processing plants (25-10-0036-01).</li>
             <li>Panama Canal costs: GoShips (toll), Panama Canal Authority auction results via Maritime Executive and OPIS.</li>
@@ -199,6 +215,7 @@ export default function NglMethodTab({ d, arb, inputs }: { d: NglData; arb: ArbR
             <li>Freight, terminal fees and rail are assumptions from public reporting, not live assessments. The arb history holds fees and rail at today&rsquo;s values.</li>
             <li>The CP for June and July 2026 is pending: public reports conflict, so those months are left blank rather than guessed.</li>
             <li>CER monthly export data lags about two months. EIA weekly data is preliminary and revised.</li>
+            <li>World balance: JODI data lags 2 to 3 months and quality varies by country; customs data lags 2 to 4 months. Russian LPG moving by rail to China and Europe is not captured.</li>
             <li>Map routes are schematic; some facility markers sit at the nearest town.</li>
           </ul>
         </Section>

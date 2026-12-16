@@ -32,6 +32,8 @@ The weekly GitHub Action (`.github/workflows/ngl-refresh.yml`) runs the same bui
 | Heating degree days | NOAA CPC daily degree days weighted by households heating with bottled/tank LP gas (`BottledTankLPGas.Heating.txt`, CONUS) | Summed to EIA weeks; normal = 10-year average; drives the weather scenarios |
 | Canadian gas and propane production | Statistics Canada 25-10-0086-01 (marketable gas) and 25-10-0036-01 (propane from gas plants) | Monthly, WDS API, no key; BC propane is not published |
 | Panama Canal costs | GoShips (normal laden toll ~$455k), Panama Canal Authority auctions via Maritime Executive / OPIS | The Houston to Chiba freight benchmark is treated as quoted before tolls |
+| LPG balances: US, China, Japan, Korea, India | JODI Oil World Database, secondary products CSV (LPG, kb/d) | Domestic supply = refinery output + receipts from gas plants; stock change and other = residual. Qatar, UAE, Iran, Russia do not report; Saudi reports refinery LPG only |
+| LPG imports by origin (Japan, Korea, India) | UN Comtrade public preview API, HS 271112 + 271113, monthly | Mirror trade: sellers measured from buyers' customs. Tonnes at 12.4 bbl/t propane, 10.8 butanes. China's monthly detail is not in the free data |
 | Terminal fees, rail, Conway spread | OPIS, RBN Energy, AltaGas RIPET presentation (GPAC 2019), Hedge Solutions | Illustrative assumptions with basis and date in `assumptions.json` |
 
 No Argus, OPIS, Platts or Baltic paid data is used directly; only figures those firms published or that others reported publicly.

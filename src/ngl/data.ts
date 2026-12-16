@@ -142,6 +142,42 @@ export interface Drivers {
   }
   facts: { mideast: Fact[]; panama: Fact[]; other: Fact[] }
 }
+export interface BuyerRow {
+  month: string
+  demand: number
+  domestic: number
+  refinery: number
+  gas_plants: number
+  imports: number
+  exports: number
+  other: number
+}
+export type Bal = Pick<BuyerRow, 'demand' | 'domestic' | 'imports' | 'exports' | 'other'>
+export interface OriginRow {
+  month: string
+  total_kbd: number
+  by_origin_kbd: Record<string, number>
+}
+export interface GlobalLpg {
+  retrieved_at: string
+  source: string
+  countries: Record<string, { name: string; latest: string | null; rows: BuyerRow[] }>
+  asia: { month: string; countries: string[]; lagging: Record<string, string | null>; now: Bal; year_ago: Bal | null; year_ago_month: string } | null
+  latest: Record<string, { now: BuyerRow; year_ago: BuyerRow | null }>
+  us_exports_12m_kbd: number | null
+  us_exports_prior12_kbd: number | null
+  imports_by_origin: Record<string, { name: string; rows: OriginRow[] }>
+  origin_shares: Record<string, { last12: Record<string, number>; prior12: Record<string, number> | null; last12_from: string; last12_to: string }>
+  mideast: string[]
+  sellers: {
+    window: [string, string]
+    prior_window: [string, string]
+    months_reported: Record<string, { last12: number; prior12: number }>
+    included: string[]
+    rows: { origin: string; group: string; last12: number; prior12: number; by_buyer: Record<string, number> }[]
+  }
+  coverage: { jodi_missing: string[]; jodi_partial: Record<string, string>; comtrade_monthly: Record<string, string | null>; comtrade_note: string | null }
+}
 export interface NglData {
   weekly: Weekly
   prices: Prices
@@ -151,6 +187,8 @@ export interface NglData {
   content: Content
   meta: Meta
   drivers: Drivers
+  /** Optional: the World tab says so if this file is missing */
+  global: GlobalLpg | null
 }
 
 const BASE = `${import.meta.env.BASE_URL}ngl-data/`
@@ -170,7 +208,8 @@ export async function loadNgl(): Promise<NglData> {
     get<Meta>('meta.json'),
     get<Drivers>('drivers.json'),
   ])
-  return { weekly, prices, projection, exports, arb, content, meta, drivers }
+  const global = await get<GlobalLpg>('global_lpg.json').catch(() => null)
+  return { weekly, prices, projection, exports, arb, content, meta, drivers, global }
 }
 
 // ── Conversions (one place; mirrored in ngl/scripts/arb.py) ──────────────────

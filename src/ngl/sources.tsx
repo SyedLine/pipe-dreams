@@ -11,6 +11,12 @@ export function NglSourceList({ d }: { d: NglData }) {
     { what: 'Saudi Aramco propane CP', src: 'Public announcements (Argaam, Argus and others)', asOf: fmtMonth(d.arb.latest.cp_month) },
     { what: 'VLGC freight', src: 'OPIS and Baltic via RBN Energy and Alupetra; Clarksons via Splash247', asOf: d.content.assumptions.arb.freight_usgc_japan_usd_t.as_of ?? '' },
     { what: 'Terminal fees, rail, Conway spread', src: 'OPIS, RBN Energy, AltaGas (GPAC 2019), Hedge Solutions; illustrative assumptions', asOf: 'see Method' },
+    ...(d.global
+      ? [
+          { what: 'LPG balances: US, China, Japan, Korea, India', src: 'JODI Oil World Database (secondary products)', asOf: fmtMonth(Object.values(d.global.countries).map((c) => c.latest ?? '').sort().at(-1) ?? '') },
+          { what: 'LPG imports by origin (Japan, Korea, India)', src: 'UN Comtrade, buyers’ customs records', asOf: fmtMonth(Object.values(d.global.coverage.comtrade_monthly).filter(Boolean).sort().at(-1) ?? '') },
+        ]
+      : []),
     { what: 'Stock projection and back-test', src: 'Author’s model on EIA data', asOf: fmtDate(d.projection.as_of) },
   ]
   return (

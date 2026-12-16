@@ -14,6 +14,7 @@ import traceback
 import arb
 import cer_exports
 import drivers
+import global_lpg
 import noaa_hdd
 import statcan_gas
 import eia_prices
@@ -30,6 +31,7 @@ STEPS = [
     ("propane_projection.json", projection.build),
     ("arb.json", arb.build),
     ("drivers.json", drivers.build),
+    ("global_lpg.json", global_lpg.build),
 ]
 
 

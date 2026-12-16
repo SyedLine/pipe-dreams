@@ -23,10 +23,11 @@ import BalanceTab from './ngl/BalanceTab'
 import ExportsTab from './ngl/ExportsTab'
 import NglMethodTab from './ngl/NglMethodTab'
 import DriversTab from './ngl/DriversTab'
+import WorldTab from './ngl/WorldTab'
 import { NglSourceList } from './ngl/sources'
 
 const CRUDE_TABS = ['map', 'netbacks', 'rankings', 'demand', 'egress', 'outlook', 'method'] as const
-const NGL_TABS = ['ngl', 'ngl-arb', 'ngl-balance', 'ngl-drivers', 'ngl-exports', 'ngl-method'] as const
+const NGL_TABS = ['ngl', 'ngl-arb', 'ngl-balance', 'ngl-drivers', 'ngl-world', 'ngl-exports', 'ngl-method'] as const
 const TABS = [...CRUDE_TABS, ...NGL_TABS] as const
 type Tab = (typeof TABS)[number]
 type Desk = 'crude' | 'ngl'
@@ -43,6 +44,7 @@ const TAB_LABEL: Record<Tab, string> = {
   'ngl-arb': 'Arb',
   'ngl-balance': 'Balance',
   'ngl-drivers': 'Drivers',
+  'ngl-world': 'World',
   'ngl-exports': 'Exports',
   'ngl-method': 'Method',
 }
@@ -307,6 +309,7 @@ function Shell({ data }: { data: Data }) {
                 {tab === 'ngl-arb' && <ArbTab d={ngl} theme={theme} arb={nglArb} />}
                 {tab === 'ngl-balance' && <BalanceTab d={ngl} theme={theme} />}
                 {tab === 'ngl-drivers' && <DriversTab d={ngl} theme={theme} inputs={nglInputs} />}
+                {tab === 'ngl-world' && <WorldTab d={ngl} theme={theme} />}
                 {tab === 'ngl-exports' && <ExportsTab d={ngl} theme={theme} />}
                 {tab === 'ngl-method' && <NglMethodTab d={ngl} arb={nglArb} inputs={nglInputs} />}
               </>
