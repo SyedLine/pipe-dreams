@@ -1,7 +1,7 @@
 {
  "source": "Derived from EIA, Saudi Aramco CP, Statistics Canada; facts hand-curated with sources",
  "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
- "retrieved_at": "2026-12-16T16:48:33Z",
+ "retrieved_at": "2026-12-17T01:19:58Z",
  "units": "see each block",
  "crop_drying": {
   "harvest": [
@@ -543,6 +543,11 @@
     "week": 35,
     "date": "2026-12-04",
     "value": 23.52
+   },
+   {
+    "week": 36,
+    "date": "2026-12-11",
+    "value": 22.7
    }
   ],
   "season_start": "2026-04-03",
@@ -687,8 +692,8 @@
    {
     "month": "2026-12",
     "cp_usd_t": 730.0,
-    "belvieu_usd_t": 512.5,
-    "premium_usd_t": 217.5
+    "belvieu_usd_t": 506.4,
+    "premium_usd_t": 223.6
    }
   ],
   "source": "Saudi Aramco propane CP (public announcements) minus EIA Mont Belvieu monthly average converted at 12.4 bbl/t"

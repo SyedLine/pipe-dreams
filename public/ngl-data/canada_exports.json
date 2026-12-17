@@ -1,7 +1,7 @@
 {
  "source": "Canada Energy Regulator, Commodity Statistics: NGL export volume by transport mode and by destination (Propane)",
  "source_url": "https://apps.cer-rec.gc.ca/CommodityStatistics/Statistics.aspx?language=english",
- "retrieved_at": "2026-12-16T16:48:28Z",
+ "retrieved_at": "2026-12-17T01:19:52Z",
  "units": "thousand barrels per day (converted from m3 at 15 C; 6.2898 bbl/m3)",
  "as_of": "2026-10",
  "by_mode": [
@@ -556,14 +556,6 @@
    "truck": 8.1,
    "marine": 113.3,
    "total": 208.0
-  },
-  {
-   "month": "2026-10",
-   "rail": 97.8,
-   "pipeline": 12.6,
-   "truck": 7.4,
-   "marine": 75.1,
-   "total": 192.9
   }
  ],
  "destination_columns": [
@@ -1265,16 +1257,6 @@
    "PADD V": 41.76,
    "Total U.S.": 89.32,
    "Total Non-USA": 118.65
-  },
-  {
-   "month": "2026-10",
-   "PADD I": 21.72,
-   "PADD II": 37.49,
-   "PADD III": 2.89,
-   "PADD IV": 2.83,
-   "PADD V": 44.26,
-   "Total U.S.": 109.19,
-   "Total Non-USA": 83.76
   }
  ]
 }

@@ -1,41 +1,41 @@
 {
- "built_at": "2026-12-16T16:47:21Z",
+ "built_at": "2026-12-17T01:14:51Z",
  "sources": {
   "propane_weekly.json": {
    "ok": true,
-   "updated_at": "2026-12-16T16:47:21Z"
+   "updated_at": "2026-12-17T01:14:51Z"
   },
   "propane_prices.json": {
    "ok": true,
-   "updated_at": "2026-12-16T16:47:21Z"
+   "updated_at": "2026-12-17T01:14:51Z"
   },
   "canada_exports.json": {
    "ok": true,
-   "updated_at": "2026-12-16T16:47:21Z"
+   "updated_at": "2026-12-17T01:14:51Z"
   },
   "hdd.json": {
    "ok": true,
-   "updated_at": "2026-12-16T16:47:21Z"
+   "updated_at": "2026-12-17T01:14:51Z"
   },
   "canada_gas.json": {
    "ok": true,
-   "updated_at": "2026-12-16T16:47:21Z"
+   "updated_at": "2026-12-17T01:14:51Z"
   },
   "propane_projection.json": {
    "ok": true,
-   "updated_at": "2026-12-16T16:47:21Z"
+   "updated_at": "2026-12-17T01:14:51Z"
   },
   "arb.json": {
    "ok": true,
-   "updated_at": "2026-12-16T16:47:21Z"
+   "updated_at": "2026-12-17T01:14:51Z"
   },
   "drivers.json": {
    "ok": true,
-   "updated_at": "2026-12-16T16:47:21Z"
+   "updated_at": "2026-12-17T01:14:51Z"
   },
   "global_lpg.json": {
    "ok": true,
-   "updated_at": "2026-12-16T16:47:21Z"
+   "updated_at": "2026-12-17T01:14:51Z"
   }
  },
  "desk_note": "",
