@@ -1,14 +1,14 @@
 {
  "source": "Derived from EIA weekly propane/propylene data (see propane_weekly.json)",
  "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
- "retrieved_at": "2026-12-17T01:19:58Z",
+ "retrieved_at": "2026-12-23T23:56:01Z",
  "units": "million barrels",
- "as_of": "2026-12-11",
+ "as_of": "2026-12-18",
  "season": "2026/27",
  "season_start": "2026-04-03",
  "band_seasons": "2021/22 to 2025/26",
- "latest_mmb": 97.22,
- "vs_5yr_avg_mmb": 8.21,
+ "latest_mmb": 91.01,
+ "vs_5yr_avg_mmb": 5.56,
  "band": [
   {
    "week": 0,
@@ -514,253 +514,243 @@
    "week": 36,
    "date": "2026-12-11",
    "value": 97.22
+  },
+  {
+   "week": 37,
+   "date": "2026-12-18",
+   "value": 91.01
   }
  ],
  "projection": {
   "base": [
    {
-    "week": 36,
-    "date": "2026-12-11",
-    "value": 97.22
-   },
-   {
     "week": 37,
     "date": "2026-12-18",
-    "value": 94.12
+    "value": 91.01
    },
    {
     "week": 38,
     "date": "2026-12-25",
-    "value": 91.96
+    "value": 88.09
    },
    {
     "week": 39,
     "date": "2027-01-01",
-    "value": 89.02
+    "value": 84.54
    },
    {
     "week": 40,
     "date": "2027-01-08",
-    "value": 85.64
+    "value": 80.68
    },
    {
     "week": 41,
     "date": "2027-01-15",
-    "value": 81.42
+    "value": 76.06
    },
    {
     "week": 42,
     "date": "2027-01-22",
-    "value": 76.52
+    "value": 70.85
    },
    {
     "week": 43,
     "date": "2027-01-29",
-    "value": 72.39
+    "value": 66.48
    },
    {
     "week": 44,
     "date": "2027-02-05",
-    "value": 68.68
+    "value": 62.57
    },
    {
     "week": 45,
     "date": "2027-02-12",
-    "value": 65.09
+    "value": 58.81
    },
    {
     "week": 46,
     "date": "2027-02-19",
-    "value": 61.87
+    "value": 55.47
    },
    {
     "week": 47,
     "date": "2027-02-26",
-    "value": 60.67
+    "value": 54.17
    },
    {
     "week": 48,
     "date": "2027-03-05",
-    "value": 59.31
+    "value": 52.72
    },
    {
     "week": 49,
     "date": "2027-03-12",
-    "value": 58.86
+    "value": 52.21
    },
    {
     "week": 50,
     "date": "2027-03-19",
-    "value": 58.47
+    "value": 51.77
    },
    {
     "week": 51,
     "date": "2027-03-26",
-    "value": 58.92
+    "value": 52.18
    }
   ],
   "tight": [
    {
-    "week": 36,
-    "date": "2026-12-11",
-    "value": 97.22
-   },
-   {
     "week": 37,
     "date": "2026-12-18",
-    "value": 93.12
+    "value": 91.01
    },
    {
     "week": 38,
     "date": "2026-12-25",
-    "value": 90.04
+    "value": 87.1
    },
    {
     "week": 39,
     "date": "2027-01-01",
-    "value": 86.25
+    "value": 82.63
    },
    {
     "week": 40,
     "date": "2027-01-08",
-    "value": 81.95
+    "value": 77.78
    },
    {
     "week": 41,
     "date": "2027-01-15",
-    "value": 76.88
+    "value": 72.25
    },
    {
     "week": 42,
     "date": "2027-01-22",
-    "value": 71.13
+    "value": 66.13
    },
    {
     "week": 43,
     "date": "2027-01-29",
-    "value": 66.15
+    "value": 60.83
    },
    {
     "week": 44,
     "date": "2027-02-05",
-    "value": 61.67
+    "value": 56.09
    },
    {
     "week": 45,
     "date": "2027-02-12",
-    "value": 57.21
+    "value": 51.41
    },
    {
     "week": 46,
     "date": "2027-02-19",
-    "value": 53.21
+    "value": 47.23
    },
    {
     "week": 47,
     "date": "2027-02-26",
-    "value": 51.22
+    "value": 45.09
    },
    {
     "week": 48,
     "date": "2027-03-05",
-    "value": 49.12
+    "value": 42.86
    },
    {
     "week": 49,
     "date": "2027-03-12",
-    "value": 47.9
+    "value": 41.54
    },
    {
     "week": 50,
     "date": "2027-03-19",
-    "value": 46.75
+    "value": 40.29
    },
    {
     "week": 51,
     "date": "2027-03-26",
-    "value": 46.52
+    "value": 39.99
    }
   ],
   "loose": [
    {
-    "week": 36,
-    "date": "2026-12-11",
-    "value": 97.22
-   },
-   {
     "week": 37,
     "date": "2026-12-18",
-    "value": 95.22
+    "value": 91.01
    },
    {
     "week": 38,
     "date": "2026-12-25",
-    "value": 94.1
+    "value": 89.21
    },
    {
     "week": 39,
     "date": "2027-01-01",
-    "value": 92.13
+    "value": 86.71
    },
    {
     "week": 40,
     "date": "2027-01-08",
-    "value": 89.77
+    "value": 83.95
    },
    {
     "week": 41,
     "date": "2027-01-15",
-    "value": 86.53
+    "value": 80.4
    },
    {
     "week": 42,
     "date": "2027-01-22",
-    "value": 82.6
+    "value": 76.24
    },
    {
     "week": 43,
     "date": "2027-01-29",
-    "value": 79.46
+    "value": 72.93
    },
    {
     "week": 44,
     "date": "2027-02-05",
-    "value": 76.62
+    "value": 69.98
    },
    {
     "week": 45,
     "date": "2027-02-12",
-    "value": 74.01
+    "value": 67.28
    },
    {
     "week": 46,
     "date": "2027-02-19",
-    "value": 71.7
+    "value": 64.91
    },
    {
     "week": 47,
     "date": "2027-02-26",
-    "value": 71.38
+    "value": 64.55
    },
    {
     "week": 48,
     "date": "2027-03-05",
-    "value": 70.85
+    "value": 63.99
    },
    {
     "week": 49,
     "date": "2027-03-12",
-    "value": 71.24
+    "value": 64.36
    },
    {
     "week": 50,
     "date": "2027-03-19",
-    "value": 71.71
+    "value": 64.83
    },
    {
     "week": 51,
     "date": "2027-03-26",
-    "value": 72.9
+    "value": 66.02
    }
   ]
  },
@@ -769,26 +759,26 @@
    "label": "Normal weather (10-year average degree days)"
   },
   "tight": {
-   "label": "Coldest rest-of-winter of the last 10 (2017/18, +5% degree days) and exports +5%",
-   "hdd_ratio": 1.046,
+   "label": "Coldest rest-of-winter of the last 10 (2018/19, +6% degree days) and exports +5%",
+   "hdd_ratio": 1.059,
    "exports_pct": 5,
-   "weather_mmb": -2.8,
-   "exports_mmb": -9.6
+   "weather_mmb": -3.3,
+   "exports_mmb": -8.9
   },
   "loose": {
-   "label": "Mildest rest-of-winter of the last 10 (2019/20, -7% degree days) and exports -5%",
-   "hdd_ratio": 0.928,
+   "label": "Mildest rest-of-winter of the last 10 (2019/20, -9% degree days) and exports -5%",
+   "hdd_ratio": 0.912,
    "exports_pct": -5,
-   "weather_mmb": 4.4,
-   "exports_mmb": 9.6
+   "weather_mmb": 5.0,
+   "exports_mmb": 8.9
   }
  },
  "end_of_march": {
   "date": "2027-03-26",
   "five_year_avg_mmb": 52.59,
-  "base": 58.92,
-  "tight": 46.52,
-  "loose": 72.9
+  "base": 52.18,
+  "tight": 39.99,
+  "loose": 66.02
  },
  "anomaly_decay": 0.8,
  "weather": {
@@ -800,12 +790,12 @@
   "normal_seasons": "2016/17 to 2025/26",
   "season_to_date": {
    "from": "2026-10-02",
-   "to": "2026-12-11",
-   "hdd": 910,
-   "normal": 1144,
-   "pct_vs_normal": -20.4
+   "to": "2026-12-18",
+   "hdd": 1090,
+   "normal": 1327,
+   "pct_vs_normal": -17.9
   },
-  "rest_of_winter_normal_hdd": 2728,
+  "rest_of_winter_normal_hdd": 2545,
   "weekly": [
    {
     "week": 26,
@@ -872,13 +862,15 @@
     "date": "2026-12-11",
     "hdd": 139.0,
     "normal": 183.7
+   },
+   {
+    "week": 37,
+    "date": "2026-12-18",
+    "hdd": 180.0,
+    "normal": 183.1
    }
   ],
   "normal_rest": [
-   {
-    "week": 37,
-    "normal": 183.1
-   },
    {
     "week": 38,
     "normal": 192.9
@@ -939,31 +931,31 @@
   "winters": [
    {
     "season": "2016/17",
-    "ratio": 0.947
+    "ratio": 0.924
    },
    {
     "season": "2017/18",
-    "ratio": 1.046
+    "ratio": 1.055
    },
    {
     "season": "2018/19",
-    "ratio": 1.046
+    "ratio": 1.059
    },
    {
     "season": "2019/20",
-    "ratio": 0.928
+    "ratio": 0.912
    },
    {
     "season": "2020/21",
-    "ratio": 1.044
+    "ratio": 1.041
    },
    {
     "season": "2021/22",
-    "ratio": 1.023
+    "ratio": 1.043
    },
    {
     "season": "2022/23",
-    "ratio": 1.013
+    "ratio": 1.016
    },
    {
     "season": "2023/24",
@@ -971,44 +963,44 @@
    },
    {
     "season": "2024/25",
-    "ratio": 1.039
+    "ratio": 1.049
    },
    {
     "season": "2025/26",
-    "ratio": 0.985
+    "ratio": 0.973
    }
   ]
  },
  "backtest": [
   {
    "season": "2023/24",
-   "week": 36,
-   "start": "2023-12-15",
-   "start_stocks_mmb": 93.73,
-   "projected_mmb": 60.11,
+   "week": 37,
+   "start": "2023-12-22",
+   "start_stocks_mmb": 84.68,
+   "projected_mmb": 51.6,
    "actual_mmb": 51.81,
-   "error_mmb": 8.3
+   "error_mmb": -0.21
   },
   {
    "season": "2024/25",
-   "week": 36,
-   "start": "2024-12-13",
-   "start_stocks_mmb": 90.1,
-   "projected_mmb": 50.73,
+   "week": 37,
+   "start": "2024-12-20",
+   "start_stocks_mmb": 85.59,
+   "projected_mmb": 47.58,
    "actual_mmb": 44.14,
-   "error_mmb": 6.58
+   "error_mmb": 3.44
   },
   {
    "season": "2025/26",
-   "week": 36,
-   "start": "2025-12-12",
-   "start_stocks_mmb": 100.0,
-   "projected_mmb": 59.63,
+   "week": 37,
+   "start": "2025-12-19",
+   "start_stocks_mmb": 99.54,
+   "projected_mmb": 65.09,
    "actual_mmb": 77.03,
-   "error_mmb": -17.4
+   "error_mmb": -11.93
   }
  ],
- "backtest_mean_abs_error_mmb": 10.76,
+ "backtest_mean_abs_error_mmb": 5.19,
  "method_comparison": {
   "anomaly": {
    "label": "Published method (seasonal flows + fading anomaly)",

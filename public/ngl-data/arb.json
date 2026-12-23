@@ -1,7 +1,7 @@
 {
  "source": "Derived: Saudi Aramco propane CP (public announcements) and EIA Mont Belvieu propane spot; freight, fees and rail from assumptions.json",
  "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
- "retrieved_at": "2026-12-17T01:19:58Z",
+ "retrieved_at": "2026-12-23T23:56:01Z",
  "units": "US$/bbl",
  "conversions": {
   "gal_per_bbl": 42,
@@ -157,15 +157,15 @@
  "latest": {
   "cp_month": "2026-12",
   "cp_usd_t": 730.0,
-  "belvieu_date": "2026-12-15",
-  "belvieu_cpg": 93.5,
+  "belvieu_date": "2026-12-22",
+  "belvieu_cpg": 113.0,
   "asia_usd_bbl": 58.871,
-  "belvieu_usd_bbl": 39.27,
+  "belvieu_usd_bbl": 47.46,
   "a_netback": 28.76,
-  "a_spread": -10.51,
+  "a_spread": -18.7,
   "b_netback": 37.74,
-  "b_domestic": 27.864,
-  "b_spread": 9.876,
+  "b_domestic": 36.054,
+  "b_spread": 1.686,
   "winner": "west_coast",
   "margin": 20.387
  },
@@ -395,11 +395,11 @@
   {
    "month": "2026-12",
    "cp_usd_t": 730.0,
-   "belvieu_cpg": 97.227,
+   "belvieu_cpg": 98.713,
    "freight_usgc_usd_t": 311.0,
    "freight_interpolated": false,
-   "a_spread": -12.076,
-   "b_spread": 8.311,
+   "a_spread": -12.7,
+   "b_spread": 7.687,
    "winner": "west_coast"
   }
  ],

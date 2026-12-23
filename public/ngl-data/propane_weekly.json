@@ -1,7 +1,7 @@
 {
  "source": "U.S. Energy Information Administration, Weekly Petroleum Status Report (API v2)",
  "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
- "retrieved_at": "2026-12-17T01:14:51Z",
+ "retrieved_at": "2026-12-23T23:55:34Z",
  "units": "stocks in thousand barrels; flows in thousand barrels per day",
  "series": {
   "stocks": {
@@ -1875,6 +1875,10 @@
     {
      "period": "2026-12-11",
      "value": 97216.0
+    },
+    {
+     "period": "2026-12-18",
+     "value": 91010.0
     }
    ]
   },
@@ -3749,6 +3753,10 @@
     {
      "period": "2026-12-11",
      "value": 22703.0
+    },
+    {
+     "period": "2026-12-18",
+     "value": 22303.0
     }
    ]
   },
@@ -5619,6 +5627,14 @@
     {
      "period": "2026-12-04",
      "value": 62124.0
+    },
+    {
+     "period": "2026-12-11",
+     "value": 59903.0
+    },
+    {
+     "period": "2026-12-18",
+     "value": 54720.0
     }
    ]
   },
@@ -7493,6 +7509,10 @@
     {
      "period": "2026-12-11",
      "value": 2962.0
+    },
+    {
+     "period": "2026-12-18",
+     "value": 2963.0
     }
    ]
   },
@@ -9367,6 +9387,10 @@
     {
      "period": "2026-12-11",
      "value": 188.0
+    },
+    {
+     "period": "2026-12-18",
+     "value": 169.0
     }
    ]
   },
@@ -11241,6 +11265,10 @@
     {
      "period": "2026-12-11",
      "value": 2357.0
+    },
+    {
+     "period": "2026-12-18",
+     "value": 2370.0
     }
    ]
   },
@@ -13115,9 +13143,13 @@
     {
      "period": "2026-12-11",
      "value": 1253.0
+    },
+    {
+     "period": "2026-12-18",
+     "value": 1649.0
     }
    ]
   }
  },
- "as_of": "2026-12-11"
+ "as_of": "2026-12-18"
 }

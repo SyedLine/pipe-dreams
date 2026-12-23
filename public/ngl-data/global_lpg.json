@@ -356,20 +356,20 @@
    }
   ],
   "last12": {
-   "Mexico": 10.5,
+   "US": 374.2,
    "Japan": 65.8,
-   "China": 89.2,
    "Other": 0.0,
+   "China": 89.2,
    "Korea": 47.2,
-   "US": 374.2
+   "Mexico": 10.5
   },
   "prior12": {
-   "Mexico": 9.8,
+   "US": 352.1,
    "Japan": 122.5,
-   "China": 45.2,
    "Other": 0.2,
+   "China": 45.2,
    "Korea": 24.8,
-   "US": 352.1
+   "Mexico": 9.8
   },
   "last12_from": "2025-10",
   "last12_to": "2026-09",
@@ -377,23 +377,13 @@
  },
  "source": "JODI Oil World Database (secondary products, LPG, kb/d); UN Comtrade monthly imports by origin, HS 271112 + 271113 (buyers' customs records)",
  "source_url": "https://www.jodidata.org/oil/database/data-downloads.aspx",
- "retrieved_at": "2026-12-17T01:23:01Z",
+ "retrieved_at": "2026-12-23T23:59:01Z",
  "units": "thousand barrels per day (Comtrade tonnes converted at 12.4 bbl/t propane, 10.8 bbl/t butanes)",
  "countries": {
   "US": {
    "name": "United States",
-   "latest": "2026-09",
+   "latest": "2026-10",
    "rows": [
-    {
-     "month": "2022-10",
-     "demand": 966.5,
-     "domestic": 181.0,
-     "refinery": 181.0,
-     "gas_plants": 0.0,
-     "imports": 171.9,
-     "exports": 1847.6,
-     "other": 2461.2
-    },
     {
      "month": "2022-11",
      "demand": 1211.7,
@@ -856,40 +846,30 @@
     },
     {
      "month": "2026-09",
-     "demand": 894.1,
-     "domestic": 538.8,
-     "refinery": 538.8,
+     "demand": 1080.8,
+     "domestic": 279.7,
+     "refinery": 279.7,
      "gas_plants": 0.0,
-     "imports": 82.7,
-     "exports": 2170.7,
-     "other": 2443.3
+     "imports": 161.8,
+     "exports": 2743.5,
+     "other": 3382.8
+    },
+    {
+     "month": "2026-10",
+     "demand": 1083.1,
+     "domestic": 496.2,
+     "refinery": 496.2,
+     "gas_plants": 0.0,
+     "imports": 99.3,
+     "exports": 2054.5,
+     "other": 2542.1
     }
    ]
   },
   "CN": {
    "name": "China",
-   "latest": "2026-08",
+   "latest": "2026-10",
    "rows": [
-    {
-     "month": "2022-09",
-     "demand": 2575.0,
-     "domestic": 1520.6,
-     "refinery": 1520.6,
-     "gas_plants": 0,
-     "imports": 1082.2,
-     "exports": 27.9,
-     "other": 0.1
-    },
-    {
-     "month": "2022-10",
-     "demand": 2313.0,
-     "domestic": 1519.9,
-     "refinery": 1519.9,
-     "gas_plants": 0,
-     "imports": 818.9,
-     "exports": 25.8,
-     "other": 0.0
-    },
     {
      "month": "2022-11",
      "demand": 2359.2,
@@ -1349,23 +1329,33 @@
      "imports": 1032.4,
      "exports": 47.7,
      "other": -0.0
+    },
+    {
+     "month": "2026-09",
+     "demand": 2387.3,
+     "domestic": 1583.5,
+     "refinery": 1583.5,
+     "gas_plants": 0,
+     "imports": 840.8,
+     "exports": 37.1,
+     "other": 0.1
+    },
+    {
+     "month": "2026-10",
+     "demand": 2404.3,
+     "domestic": 1574.1,
+     "refinery": 1574.1,
+     "gas_plants": 0,
+     "imports": 870.5,
+     "exports": 40.2,
+     "other": -0.1
     }
    ]
   },
   "JP": {
    "name": "Japan",
-   "latest": "2026-09",
+   "latest": "2026-10",
    "rows": [
-    {
-     "month": "2022-10",
-     "demand": 294.5,
-     "domestic": 92.8,
-     "refinery": 92.8,
-     "gas_plants": 0.0,
-     "imports": 254.8,
-     "exports": 0.0,
-     "other": -53.1
-    },
     {
      "month": "2022-11",
      "demand": 375.5,
@@ -1828,30 +1818,30 @@
     },
     {
      "month": "2026-09",
-     "demand": 303.9,
+     "demand": 307.8,
      "domestic": 73.9,
      "refinery": 73.9,
      "gas_plants": 0.0,
-     "imports": 221.6,
-     "exports": 3.1,
-     "other": 11.5
+     "imports": 244.4,
+     "exports": 0.0,
+     "other": -10.5
+    },
+    {
+     "month": "2026-10",
+     "demand": 324.1,
+     "domestic": 61.0,
+     "refinery": 61.0,
+     "gas_plants": 0.0,
+     "imports": 290.7,
+     "exports": 7.1,
+     "other": -20.5
     }
    ]
   },
   "KR": {
    "name": "South Korea",
-   "latest": "2026-09",
+   "latest": "2026-10",
    "rows": [
-    {
-     "month": "2022-10",
-     "demand": 329.3,
-     "domestic": 84.9,
-     "refinery": 59.5,
-     "gas_plants": 25.4,
-     "imports": 299.0,
-     "exports": 1.9,
-     "other": -52.7
-    },
     {
      "month": "2022-11",
      "demand": 367.3,
@@ -2321,6 +2311,16 @@
      "imports": 220.4,
      "exports": 0.8,
      "other": 45.6
+    },
+    {
+     "month": "2026-10",
+     "demand": 347.3,
+     "domestic": 83.4,
+     "refinery": 63.2,
+     "gas_plants": 20.2,
+     "imports": 304.6,
+     "exports": 2.2,
+     "other": -38.5
     }
    ]
   },
@@ -2812,7 +2812,7 @@
   }
  },
  "asia": {
-  "month": "2026-08",
+  "month": "2026-10",
   "countries": [
    "CN",
    "JP",
@@ -2822,86 +2822,86 @@
    "IN": "2026-03"
   },
   "now": {
-   "demand": 3124.5,
-   "domestic": 1639.5,
-   "imports": 1520.0,
-   "exports": 48.4,
-   "other": 13.4
+   "demand": 3075.7,
+   "domestic": 1718.5,
+   "imports": 1465.8,
+   "exports": 49.5,
+   "other": -59.1
   },
   "year_ago": {
-   "demand": 3465.1,
-   "domestic": 1834.1,
-   "imports": 1774.3,
-   "exports": 32.6,
-   "other": -110.7
+   "demand": 3478.3,
+   "domestic": 1903.0,
+   "imports": 1585.8,
+   "exports": 38.4,
+   "other": 27.9
   },
-  "year_ago_month": "2025-08"
+  "year_ago_month": "2025-10"
  },
  "latest": {
   "CN": {
    "now": {
-    "month": "2026-08",
-    "demand": 2454.7,
-    "domestic": 1470.0,
-    "refinery": 1470.0,
+    "month": "2026-10",
+    "demand": 2404.3,
+    "domestic": 1574.1,
+    "refinery": 1574.1,
     "gas_plants": 0,
-    "imports": 1032.4,
-    "exports": 47.7,
-    "other": -0.0
+    "imports": 870.5,
+    "exports": 40.2,
+    "other": -0.1
    },
    "year_ago": {
-    "month": "2025-08",
-    "demand": 2833.1,
-    "domestic": 1658.2,
-    "refinery": 1658.2,
+    "month": "2025-10",
+    "demand": 2769.2,
+    "domestic": 1727.9,
+    "refinery": 1727.9,
     "gas_plants": 0,
-    "imports": 1206.6,
-    "exports": 31.9,
+    "imports": 1078.4,
+    "exports": 37.3,
     "other": 0.2
    }
   },
   "JP": {
    "now": {
-    "month": "2026-09",
-    "demand": 303.9,
-    "domestic": 73.9,
-    "refinery": 73.9,
+    "month": "2026-10",
+    "demand": 324.1,
+    "domestic": 61.0,
+    "refinery": 61.0,
     "gas_plants": 0.0,
-    "imports": 221.6,
-    "exports": 3.1,
-    "other": 11.5
+    "imports": 290.7,
+    "exports": 7.1,
+    "other": -20.5
    },
    "year_ago": {
-    "month": "2025-09",
-    "demand": 328.7,
-    "domestic": 87.8,
-    "refinery": 87.8,
+    "month": "2025-10",
+    "demand": 349.1,
+    "domestic": 69.6,
+    "refinery": 69.6,
     "gas_plants": 0.0,
-    "imports": 254.0,
+    "imports": 306.1,
     "exports": 0.0,
-    "other": -13.1
+    "other": -26.6
    }
   },
   "KR": {
    "now": {
-    "month": "2026-09",
-    "demand": 362.7,
-    "domestic": 97.5,
-    "refinery": 76.6,
-    "gas_plants": 20.9,
-    "imports": 220.4,
-    "exports": 0.8,
-    "other": 45.6
+    "month": "2026-10",
+    "demand": 347.3,
+    "domestic": 83.4,
+    "refinery": 63.2,
+    "gas_plants": 20.2,
+    "imports": 304.6,
+    "exports": 2.2,
+    "other": -38.5
    },
    "year_ago": {
-    "month": "2025-09",
-    "demand": 384.0,
-    "domestic": 98.2,
-    "refinery": 78.9,
-    "gas_plants": 19.3,
-    "imports": 326.3,
-    "exports": 3.1,
-    "other": -37.4
+    "month": "2025-10",
+    "demand": 360.0,
+    "domestic": 105.5,
+    "refinery": 81.9,
+    "gas_plants": 23.6,
+    "imports": 201.3,
+    "exports": 1.1,
+    "other": 54.3
    }
   },
   "IN": {
@@ -2927,8 +2927,8 @@
    }
   }
  },
- "us_exports_12m_kbd": 2544.0,
- "us_exports_prior12_kbd": 2351.6,
+ "us_exports_12m_kbd": 2568.7,
+ "us_exports_prior12_kbd": 2356.7,
  "imports_by_origin": {
   "JP": {
    "name": "Japan",
