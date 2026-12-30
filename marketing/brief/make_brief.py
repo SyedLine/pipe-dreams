@@ -181,76 +181,64 @@ def main() -> None:
         y -= h + 3
     y -= 5
 
-    # Map (crop off the zoom controls and legend strip at the bottom)
+    gap = 0.22 * inch
+    # Row 1: map with refineries (left) | route cost table (right)
     raw = plt.imread(HERE / "assets" / "crude_map.png")
     h0, w0 = raw.shape[:2]
-    crop = raw[0 : int(h0 * 0.915), 0 : w0]
+    crop = raw[int(h0 * 0.21) : int(h0 * 0.86), 0 : int(w0 * 0.6)]  # routes + refineries; drops empty Arctic and Atlantic
     map_png = HERE / "assets" / "crude_map_crop.png"
     plt.imsave(map_png, crop)
     img = Image(str(map_png))
-    mw = W - 2 * M
-    mh = mw * img.imageHeight / img.imageWidth
-    if mh > 2.8 * inch:  # keep the page to one sheet: shrink and centre
-        mh = 2.8 * inch
-    iw = mh * img.imageWidth / img.imageHeight
-    ix = M + (mw - iw) / 2
-    y = para(f"Netback to Hardisty by route, best first · as of {fmonth(wti['asOf'])} prices", st(7.5, SUBTLE), M, y, mw)
-    cv.drawImage(str(map_png), ix, y - mh - 2, iw, mh)
-    cv.setStrokeColor(colors.HexColor(LINE))
-    cv.rect(ix, y - mh - 2, iw, mh, stroke=1, fill=0)
-    y -= mh + 4
-    y = para(
-        "Netback = destination benchmark (WTI, ANS or Brent) + heavy-sour discount − filed toll − freight. Routes schematic. "
-        "Basemap © OpenStreetMap contributors © CARTO.",
-        st(6.6, SUBTLE, 8.2), M, y, mw,
-    )
-    y -= 8
-
-    # Two columns: egress chart | toll table
-    gap = 0.22 * inch
-    lw = (W - 2 * M) * 0.5
+    lw = (W - 2 * M) * 0.555
     rw = W - 2 * M - lw - gap
+    mh = lw * img.imageHeight / img.imageWidth
     top = y
-    chart = HERE / "assets" / "egress.png"
-    egress_chart(th, chart)
-    yl = para("How close are the pipes to full?", st(10, FG, 12.5, True), M, top, lw)
-    yl = para(f"Throughput vs available capacity, monthly, Mb/d · to {fmonth(ml['month'])}", st(7.2, SUBTLE), M, yl - 1, lw)
-    chh = lw * 1.75 / 4.6
-    cv.drawImage(str(chart), M, yl - chh - 2, lw, chh)
-    yl -= chh + 4
-    yl = para("Source: Canada Energy Regulator throughput and capacity open data (Mainline ex-Gretna, all products; TMX system).", st(6.5, SUBTLE, 8), M, yl, lw)
+    yl = para("The routes, and the heavy-crude refineries at the end of them", st(10, FG, 12.5, True), M, top, lw)
+    yl = para("Largest coking refineries per PADD, sized by crude capacity (kb/d), with operator", st(7.2, SUBTLE), M, yl - 1, lw)
+    cv.drawImage(str(map_png), M, yl - mh - 2, lw, mh)
+    cv.setStrokeColor(colors.HexColor(LINE))
+    cv.rect(M, yl - mh - 2, lw, mh, stroke=1, fill=0)
+    yl -= mh + 4
+    yl = para(
+        "Solid: pipeline; dotted: tanker; ticked: rail. Refineries from the EIA Refinery Capacity Report 2026; amber ring = coker; locations "
+        "approximate. Routes schematic. Basemap © OpenStreetMap contributors © CARTO.",
+        st(6.4, SUBTLE, 7.9), M, yl, lw,
+    )
 
     xr = M + lw + gap
-    yr = para("What each route costs to move", st(10, FG, 12.5, True), xr, top, rw)
-    yr = para("US$/bbl, heavy crude, uncommitted or term rate as filed", st(7.2, SUBTLE), xr, yr - 1, rw)
+    yr = para("What each route costs, and nets", st(10, FG, 12.5, True), xr, top, rw)
+    yr = para(f"US$/bbl, heavy crude · {fmonth(wti['asOf'])} prices", st(7.2, SUBTLE), xr, yr - 1, rw)
     nb = {r["lane"]: r for r in lb}
+    short = {"Keystone → Cushing / Gulf Coast": "Keystone → Cushing*", "Mainline → US Gulf Coast": "Mainline → USGC", "Rail → US Gulf Coast": "Rail → USGC",
+             "TMX → US West Coast": "TMX → US West Coast", "Express → Wood River": "Express → Wood River†"}
 
-    def row(lane: str, cost: float, note: str) -> list:
+    def row(lane: str, cost: float) -> list:
         r = nb[lane]
-        return [lane.replace(" / Gulf Coast", ""), money(cost), money(r["netback"]), money(r["vs"], True), note]
+        return [short.get(lane, lane), money(cost), money(r["netback"]), money(r["vs"], True)]
 
-    rows = [["Route", "Toll/freight", "Netback", "vs Hardisty", ""]]
-    rows += [
-        row("Keystone → Cushing / Gulf Coast", tolls["keystoneCushing"]["usdPerBbl"], "mostly contracted"),
-        row("Mainline → Chicago", tolls["mainlineChicago"]["usdPerBbl"], ""),
-        row("Express → Wood River", tolls["expressWoodRiver"]["usdPerBbl"], "term rate"),
-        row("Mainline → US Gulf Coast", tolls["mainlineUsgc"]["usdPerBbl"], "via Flanagan South"),
-        row("TMX → Asia", tolls["tmxWestridge"]["cadPerBbl"] / fx + d["assumptions"]["hardistyToEdmontonUsd"]["value"], "+ tanker"),
-        row("Rail → US Gulf Coast", rail, "all-in unit train"),
-    ]
-    t = Table(rows, colWidths=[rw * 0.35, rw * 0.15, rw * 0.13, rw * 0.16, rw * 0.21])
+    tmx = tolls["tmxWestridge"]["cadPerBbl"] / fx + d["assumptions"]["hardistyToEdmontonUsd"]["value"]
+    order = {
+        "Keystone → Cushing / Gulf Coast": tolls["keystoneCushing"]["usdPerBbl"],
+        "Mainline → Chicago": tolls["mainlineChicago"]["usdPerBbl"],
+        "Express → Wood River": tolls["expressWoodRiver"]["usdPerBbl"],
+        "TMX → US West Coast": tmx,
+        "TMX → Asia": tmx,
+        "Mainline → US Gulf Coast": tolls["mainlineUsgc"]["usdPerBbl"],
+        "Rail → US Gulf Coast": rail,
+    }
+    rows = [["Route (best first)", "Toll", "Netback", "vs Hardisty"]]
+    rows += [row(r["lane"], order[r["lane"]]) for r in lb if r["lane"] in order]
+    t = Table(rows, colWidths=[rw * 0.43, rw * 0.17, rw * 0.19, rw * 0.21])
     style = [
-        ("FONT", (0, 0), (-1, -1), "Helvetica", 6.9),
-        ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 6.6),
+        ("FONT", (0, 0), (-1, -1), "Helvetica", 7.2),
+        ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 6.7),
         ("TEXTCOLOR", (0, 0), (-1, -1), colors.HexColor(FG)),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor(MUTED)),
-        ("TEXTCOLOR", (4, 1), (4, -1), colors.HexColor(SUBTLE)),
-        ("FONT", (4, 1), (4, -1), "Helvetica", 5.9),
-        ("ALIGN", (1, 0), (3, -1), "RIGHT"),
+        ("ALIGN", (1, 0), (-1, -1), "RIGHT"),
         ("LINEBELOW", (0, 0), (-1, 0), 0.6, colors.HexColor(LINE)),
         ("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#fdf3e3")),
-        ("TOPPADDING", (0, 0), (-1, -1), 2.1),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.1),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.4),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.4),
         ("LEFTPADDING", (0, 0), (-1, -1), 2.5),
         ("RIGHTPADDING", (0, 0), (-1, -1), 2.5),
     ]
@@ -261,11 +249,23 @@ def main() -> None:
     t.drawOn(cv, xr, yr - tht - 3)
     yr -= tht + 6
     yr = para(
-        f"Tolls hand-entered from CER and FERC tariff filings with effective dates (Enbridge IJT and Flanagan South, South Bow Keystone, "
-        f"Express/Platte, Trans Mountain at C${fx:.4f}/US$ plus a Hardisty to Edmonton transfer); flagged stale after 6 months. "
-        f"Rail: PFL Railcar Report, {d['assumptions']['railAllInUsd']['asOf']}.",
-        st(6.5, SUBTLE, 8), xr, yr, rw,
+        "Toll = filed pipeline toll (TMX: Edmonton to Westridge at "
+        f"C${fx:.4f}/US$ plus a Hardisty transfer, before tanker freight); rail = all-in unit train (PFL, {d['assumptions']['railAllInUsd']['asOf']}). "
+        "Mainline to USGC runs via Flanagan South. *Mostly contracted, little spot space. †Express term rate. Tolls from CER and FERC "
+        "filings with effective dates, flagged stale after 6 months. Netback = benchmark + heavy-sour discount − toll − freight.",
+        st(6.4, SUBTLE, 7.9), xr, yr, rw,
     )
+    yr -= 8
+
+    # Egress chart under the table
+    chart = HERE / "assets" / "egress.png"
+    egress_chart(th, chart)
+    yr = para("How close are the pipes to full?", st(10, FG, 12.5, True), xr, yr, rw)
+    yr = para(f"Throughput vs available capacity, Mb/d · to {fmonth(ml['month'])}", st(7.2, SUBTLE), xr, yr - 1, rw)
+    chh = rw * 1.75 / 4.6
+    cv.drawImage(str(chart), xr, yr - chh - 2, rw, chh)
+    yr -= chh + 4
+    yr = para("Source: CER throughput and capacity open data (Mainline ex-Gretna, all products; TMX system).", st(6.4, SUBTLE, 7.9), xr, yr, rw)
     y = min(yl, yr) - 9
 
     # Three columns: how it maps to the scheduling job
@@ -289,15 +289,15 @@ def main() -> None:
         cv.setStrokeColor(colors.HexColor(FG))
         cv.setLineWidth(1.2)
         cv.line(x, y, x + cw, y)
-        yy = para(h, st(8.8, FG, 11, True), x, y - 4, cw)
-        yy = para(body, st(7.3, MUTED, 9.3), x, yy - 1, cw)
+        yy = para(h, st(9.4, FG, 11.8, True), x, y - 5, cw)
+        yy = para(body, st(8, MUTED, 10.4), x, yy - 1.5, cw)
         tops.append(yy)
-    y = min(tops) - 7
+    y = min(tops) - 10
     y = para(
         "<b>How it's built.</b> React, TypeScript and MapLibre on GitHub Pages. A scheduled GitHub Action refreshes EIA prices, CER throughput, "
         "Bank of Canada FX and CrudeMonitor quality every 3 days; the Alberta WCS differential refreshes daily from my machine. A failed source keeps "
         "its last good value and is flagged stale. A companion NGL desk (Python pipeline: EIA, CER, StatCan, NOAA, JODI, UN Comtrade) runs weekly.",
-        st(7.3, FG, 9.3), M, y, W - 2 * M,
+        st(8, FG, 10.4), M, y, W - 2 * M,
     )
     if y < M - 2:
         raise SystemExit(f"Layout overflows the page by {M - y:.0f} pt")
