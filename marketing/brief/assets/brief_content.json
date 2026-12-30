@@ -1,0 +1,71 @@
+{
+ "bullets": [
+  "<b>Best exit this month: Keystone → Cushing / Gulf Coast</b> nets <b>$76.13/bbl</b> back to Hardisty (+$8.36 over WCS at Hardisty). Mainline → Chicago is only <b>$0.40</b> behind, so the Midwest-bound pipes are effectively tied and the call comes down to space, not price.",
+  "<b>The export pipes ran 88% (Mainline) and 88% (TMX) full in Sep 2026</b>: Mainline 2,793 of 3,182 kb/d, Trans Mountain 802 of 912. The Mainline ran at 95% or more in <b>12 of the last 24 months</b>, when apportionment typically bites.",
+  "<b>The Gulf via Mainline ranks 6th of 7</b> ($56.52) because heavy barrels at Houston are discounted $23 to WTI, a record (freight-driven; normal is about $4.50). Here the destination discount, not the toll, decides the route.",
+  "<b>WCS trades −$21.61 to WTI</b> (Oct 2026), 31% of the way from pipe parity (−$13.25) to the rail breakeven (−$40.26). With TMX offline, its barrels compete for Mainline and rail space and the model pushes the differential to the rail breakeven."
+ ],
+ "rows": [
+  [
+   "Route (best first)",
+   "Toll",
+   "Netback",
+   "vs Hardisty"
+  ],
+  [
+   "Keystone → Cushing*",
+   "$6.75",
+   "$76.13",
+   "+$8.36"
+  ],
+  [
+   "Mainline → Chicago",
+   "$3.40",
+   "$75.73",
+   "+$7.96"
+  ],
+  [
+   "Express → Wood River†",
+   "$7.15",
+   "$73.23",
+   "+$5.46"
+  ],
+  [
+   "TMX → US West Coast",
+   "$10.65",
+   "$60.24",
+   "−$7.53"
+  ],
+  [
+   "TMX → Asia",
+   "$10.65",
+   "$58.47",
+   "−$9.30"
+  ],
+  [
+   "Mainline → USGC",
+   "$9.86",
+   "$56.52",
+   "−$11.25"
+  ],
+  [
+   "Rail → USGC",
+   "$17.26",
+   "$49.12",
+   "−$18.65"
+  ]
+ ],
+ "marathon": [
+  "Robinson",
+  "Galveston Bay",
+  "Garyville",
+  "Los Angeles"
+ ],
+ "prices_month": "Nov 2026",
+ "throughput_month": "Sep 2026",
+ "fx": 1.4203,
+ "rail_asof": "2026-11",
+ "full_months": "12",
+ "url": "https://syedline.github.io/pipe-dreams",
+ "link": "syedline.github.io/pipe-dreams"
+}

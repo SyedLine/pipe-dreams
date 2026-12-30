@@ -307,6 +307,12 @@ def main() -> None:
     cv.drawRightString(W - M, M - 14, LINK)
     cv.showPage()
     cv.save()
+    # Same content for the Word version (make_brief_docx.mjs)
+    (HERE / "assets" / "brief_content.json").write_text(json.dumps({
+        "bullets": bullets, "rows": rows, "marathon": names, "prices_month": fmonth(wti["asOf"]),
+        "throughput_month": fmonth(ml["month"]), "fx": fx, "rail_asof": d["assumptions"]["railAllInUsd"]["asOf"],
+        "full_months": full_months[0], "url": URL, "link": LINK,
+    }, indent=1, ensure_ascii=False))
     print(f"wrote {OUT} (bottom at {y:.0f} pt, margin {M:.0f})")
     for b in bullets:
         print(" -", Paragraph(b, bstyle).getPlainText())
