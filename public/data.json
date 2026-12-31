@@ -203,7 +203,7 @@
       "label": "WTI Cushing spot (monthly average)",
       "source": "U.S. EIA, series RWTC",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RWTC&f=M",
-      "fetchedAt": "2026-12-28T22:15:19.018Z",
+      "fetchedAt": "2026-12-31T19:42:47.944Z",
       "stale": false
     },
     "brent": {
@@ -263,10 +263,10 @@
       "label": "Brent spot (monthly average)",
       "source": "U.S. EIA, series RBRTE",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=M",
-      "fetchedAt": "2026-12-28T22:15:19.018Z",
+      "fetchedAt": "2026-12-31T19:42:47.944Z",
       "stale": false,
-      "spreadToWti": 9.44,
-      "spreadMonth": "2026-12-01..2026-12-22"
+      "spreadToWti": 9.02,
+      "spreadMonth": "2026-12-01..2026-12-29"
     },
     "ans": {
       "value": 90.36,
@@ -325,7 +325,7 @@
       "label": "Alaska North Slope first purchase price",
       "source": "U.S. EIA, series F005071__3",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=F005071__3&f=M",
-      "fetchedAt": "2026-12-28T22:15:19.018Z",
+      "fetchedAt": "2026-12-31T19:42:47.944Z",
       "stale": false,
       "spreadToWti": -6.95,
       "spreadMonth": "2026-09"
@@ -353,7 +353,7 @@
       "label": "Crude oil imports by PADD of processing, annual (from Canada vs all countries)",
       "source": "U.S. EIA, PAD District Imports by Country of Origin",
       "sourceUrl": "",
-      "fetchedAt": "2026-12-28T22:15:19.018Z",
+      "fetchedAt": "2026-12-31T19:42:47.944Z",
       "stale": false
     }
   },
@@ -370,13 +370,13 @@
     "stale": false
   },
   "fx": {
-    "value": 1.4203,
+    "value": 1.4353,
     "unit": "C$ per US$",
-    "asOf": "2026-11",
+    "asOf": "2026-12",
     "label": "USD/CAD (monthly average)",
     "source": "Bank of Canada, Valet API series FXMUSDCAD",
     "sourceUrl": "https://www.bankofcanada.ca/rates/exchange/monthly-exchange-rates/",
-    "fetchedAt": "2026-12-28T22:15:19.018Z",
+    "fetchedAt": "2026-12-31T19:42:47.944Z",
     "stale": false
   },
   "quality": {
@@ -390,7 +390,7 @@
     "label": "Western Canadian Select, most recent sample",
     "source": "Crude Quality Inc., CrudeMonitor.ca",
     "sourceUrl": "https://www.crudemonitor.ca/crudes/crude.php?acr=WCS",
-    "fetchedAt": "2026-12-28T22:15:19.018Z",
+    "fetchedAt": "2026-12-31T19:42:47.944Z",
     "stale": false
   },
   "throughput": {
@@ -581,10 +581,8 @@
       "label": "Enbridge Mainline, ex-Gretna (all products) vs available capacity",
       "source": "Canada Energy Regulator, Pipeline Throughput and Capacity open data",
       "sourceUrl": "https://www.cer-rec.gc.ca/open/energy/throughput-capacity/enbridge-mainline-throughput-and-capacity.csv",
-      "fetchedAt": "2026-12-25T18:36:01.794Z",
-      "stale": true,
-      "error": "fetch failed",
-      "lastAttempt": "2026-12-28T22:15:19.018Z"
+      "fetchedAt": "2026-12-31T19:42:47.944Z",
+      "stale": false
     },
     "tmx": {
       "history": [
@@ -738,25 +736,23 @@
       "label": "Trans Mountain, system throughput vs available capacity",
       "source": "Canada Energy Regulator, Pipeline Throughput and Capacity open data",
       "sourceUrl": "https://www.cer-rec.gc.ca/open/energy/throughput-capacity/trans-mountain-throughput-and-capacity.csv",
-      "fetchedAt": "2026-12-25T18:36:01.794Z",
-      "stale": true,
-      "error": "fetch failed",
-      "lastAttempt": "2026-12-28T22:15:19.018Z"
+      "fetchedAt": "2026-12-31T19:42:47.944Z",
+      "stale": false
     }
   },
-  "generatedAt": "2026-12-28T22:15:19.018Z",
+  "generatedAt": "2026-12-31T19:42:47.944Z",
   "spreads": {
     "brentWti": {
-      "value": 9.44,
+      "value": 9.02,
       "unit": "US$/bbl",
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-29",
       "from": "2026-12-01",
-      "to": "2026-12-22",
-      "days": 16,
-      "label": "Dated Brent − WTI Cushing spot, average of 16 daily spreads 2026-12-01 to 2026-12-22",
+      "to": "2026-12-29",
+      "days": 19,
+      "label": "Dated Brent − WTI Cushing spot, average of 19 daily spreads 2026-12-01 to 2026-12-29",
       "source": "U.S. EIA daily spot prices, series RBRTE − RWTC",
       "sourceUrl": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
-      "fetchedAt": "2026-12-28T22:15:19.018Z",
+      "fetchedAt": "2026-12-31T19:42:47.944Z",
       "stale": false
     }
   },
@@ -996,10 +992,10 @@
         "date": "2026-12-25"
       },
       {
-        "projectId": "prairie-connector",
-        "title": "South Bow faces U.S. permit delay on Keystone XL successor",
-        "outlet": "Financial Post",
-        "date": "2026-12-17"
+        "projectId": "pacific-link",
+        "title": "Proposed West Coast pipeline could cut new path through Surrey, Langley, B.C.",
+        "outlet": "CBC.ca",
+        "date": "2026-12-23"
       },
       {
         "projectId": "prairie-connector",
@@ -1015,8 +1011,8 @@
       },
       {
         "projectId": "tmx-opt",
-        "title": "Trans Mountain Reports Q3 2026 Results",
-        "outlet": "The Globe and Mail",
+        "title": "After Trans Mountain’s costly, delayed expansion, oil pipeline returns $3 billion to Ottawa",
+        "outlet": "Edmonton Journal",
         "date": "2026-11-27"
       },
       {
@@ -1029,18 +1025,6 @@
         "projectId": "tmx-opt",
         "title": "Canada's Trans Mountain to gauge shipping interest by early January in oil pipeline expansion",
         "outlet": "Reuters",
-        "date": "2026-11-27"
-      },
-      {
-        "projectId": "tmx-opt",
-        "title": "THE BIG ADD – Trans Mountain Adds 90,000 Barrels a Day of Pipeline Capacity Ahead of Schedule",
-        "outlet": "EnergyNow",
-        "date": "2026-11-27"
-      },
-      {
-        "projectId": "tmx-opt",
-        "title": "After Trans Mountain’s costly, delayed expansion, oil pipeline returns $3 billion to Ottawa",
-        "outlet": "Edmonton Journal",
         "date": "2026-11-27"
       },
       {
@@ -1075,12 +1059,6 @@
       },
       {
         "projectId": "pacific-link",
-        "title": "Pacific Link Welcomes Project of National Interest Listing as Next Step to Connect Canada to Global Energy Markets",
-        "outlet": "Yahoo Finance",
-        "date": "2026-10-01"
-      },
-      {
-        "projectId": "pacific-link",
         "title": "Canada designates Pacific Link oil pipeline as project of national interest",
         "outlet": "Yahoo Finance",
         "date": "2026-10-01"
@@ -1092,11 +1070,11 @@
         "date": "2026-09-29"
       }
     ],
-    "asOf": "2026-12-28",
+    "asOf": "2026-12-31",
     "label": "Recent headlines about proposed egress projects",
     "source": "Bing News search, filtered by project",
     "sourceUrl": "",
-    "fetchedAt": "2026-12-28T22:15:19.018Z",
+    "fetchedAt": "2026-12-31T19:42:47.944Z",
     "stale": false
   },
   "markets": {
