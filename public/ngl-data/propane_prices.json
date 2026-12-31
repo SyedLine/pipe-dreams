@@ -1,27 +1,11 @@
 {
  "source": "U.S. Energy Information Administration, spot prices: Mont Belvieu, TX propane FOB",
  "source_url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
- "retrieved_at": "2026-12-23T23:55:42Z",
+ "retrieved_at": "2026-12-31T00:53:27Z",
  "units": "US cents per gallon",
  "id": "EER_EPLLPA_PF4_Y44MB_DPG",
- "as_of": "2026-12-22",
+ "as_of": "2026-12-29",
  "daily": [
-  {
-   "period": "2026-07-06",
-   "value": 67.6
-  },
-  {
-   "period": "2026-07-07",
-   "value": 68.3
-  },
-  {
-   "period": "2026-07-08",
-   "value": 72.5
-  },
-  {
-   "period": "2026-07-09",
-   "value": 70.0
-  },
   {
    "period": "2026-07-10",
    "value": 68.3
@@ -485,6 +469,22 @@
   {
    "period": "2026-12-22",
    "value": 113.0
+  },
+  {
+   "period": "2026-12-23",
+   "value": 113.5
+  },
+  {
+   "period": "2026-12-24",
+   "value": 114.0
+  },
+  {
+   "period": "2026-12-28",
+   "value": 108.3
+  },
+  {
+   "period": "2026-12-29",
+   "value": 109.5
   }
  ],
  "monthly": [
@@ -785,8 +785,8 @@
   },
   {
    "month": "2026-12",
-   "value": 98.713,
-   "days": 16
+   "value": 101.235,
+   "days": 20
   }
  ]
 }

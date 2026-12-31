@@ -1,7 +1,7 @@
 {
  "source": "Derived from EIA, Saudi Aramco CP, Statistics Canada; facts hand-curated with sources",
  "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
- "retrieved_at": "2026-12-23T23:56:01Z",
+ "retrieved_at": "2026-12-31T00:53:46Z",
  "units": "see each block",
  "crop_drying": {
   "harvest": [
@@ -553,6 +553,11 @@
     "week": 37,
     "date": "2026-12-18",
     "value": 22.3
+   },
+   {
+    "week": 38,
+    "date": "2026-12-25",
+    "value": 21.32
    }
   ],
   "season_start": "2026-04-03",
@@ -697,8 +702,8 @@
    {
     "month": "2026-12",
     "cp_usd_t": 730.0,
-    "belvieu_usd_t": 514.1,
-    "premium_usd_t": 215.9
+    "belvieu_usd_t": 527.2,
+    "premium_usd_t": 202.8
    }
   ],
   "source": "Saudi Aramco propane CP (public announcements) minus EIA Mont Belvieu monthly average converted at 12.4 bbl/t"
@@ -710,9 +715,9 @@
    "yoy_pct": 5.2
   },
   "propane_last": {
-   "month": "2026-09",
-   "kbd": 276.7,
-   "yoy_pct": -4.8
+   "month": "2026-10",
+   "kbd": 345.7,
+   "yoy_pct": 7.2
   },
   "gas": [
    {
@@ -861,11 +866,6 @@
    }
   ],
   "propane": [
-   {
-    "month": "2023-10",
-    "canada_kbd": 318.3,
-    "alberta_kbd": 208.4
-   },
    {
     "month": "2023-11",
     "canada_kbd": 319.8,
@@ -1040,6 +1040,11 @@
     "month": "2026-09",
     "canada_kbd": 276.7,
     "alberta_kbd": 169.5
+   },
+   {
+    "month": "2026-10",
+    "canada_kbd": 345.7,
+    "alberta_kbd": 235.6
    }
   ],
   "source": "Statistics Canada, tables 25-10-0086-01 (marketable natural gas production) and 25-10-0036-01 (propane from gas processing plants)"

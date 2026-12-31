@@ -1,7 +1,7 @@
 {
  "source": "Statistics Canada, tables 25-10-0086-01 (marketable natural gas production) and 25-10-0036-01 (propane from gas processing plants)",
  "source_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510008601",
- "retrieved_at": "2026-12-23T23:56:01Z",
+ "retrieved_at": "2026-12-31T00:53:46Z",
  "units": "gas: billion cubic feet per day; propane: thousand barrels per day",
  "as_of": "2026-10",
  "gas": [
@@ -343,11 +343,6 @@
   }
  ],
  "propane": [
-  {
-   "month": "2019-10",
-   "canada_kbd": 255.5,
-   "alberta_kbd": 165.0
-  },
   {
    "month": "2019-11",
    "canada_kbd": 265.5,
@@ -762,6 +757,11 @@
    "month": "2026-09",
    "canada_kbd": 276.7,
    "alberta_kbd": 169.5
+  },
+  {
+   "month": "2026-10",
+   "canada_kbd": 345.7,
+   "alberta_kbd": 235.6
   }
  ]
 }

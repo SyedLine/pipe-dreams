@@ -356,20 +356,20 @@
    }
   ],
   "last12": {
-   "US": 374.2,
    "Japan": 65.8,
-   "Other": 0.0,
    "China": 89.2,
-   "Korea": 47.2,
-   "Mexico": 10.5
+   "Mexico": 10.5,
+   "Other": 0.0,
+   "US": 374.2,
+   "Korea": 47.2
   },
   "prior12": {
-   "US": 352.1,
    "Japan": 122.5,
-   "Other": 0.2,
    "China": 45.2,
-   "Korea": 24.8,
-   "Mexico": 9.8
+   "Mexico": 9.8,
+   "Other": 0.2,
+   "US": 352.1,
+   "Korea": 24.8
   },
   "last12_from": "2025-10",
   "last12_to": "2026-09",
@@ -377,7 +377,7 @@
  },
  "source": "JODI Oil World Database (secondary products, LPG, kb/d); UN Comtrade monthly imports by origin, HS 271112 + 271113 (buyers' customs records)",
  "source_url": "https://www.jodidata.org/oil/database/data-downloads.aspx",
- "retrieved_at": "2026-12-23T23:59:01Z",
+ "retrieved_at": "2026-12-31T00:58:27Z",
  "units": "thousand barrels per day (Comtrade tonnes converted at 12.4 bbl/t propane, 10.8 bbl/t butanes)",
  "countries": {
   "US": {
